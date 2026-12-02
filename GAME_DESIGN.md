@@ -232,11 +232,11 @@ R 的供給 S_R = Σ_commerce Q_c
 2. 關戶前必須把餘額轉到零，之後才能刪除帳戶。
 3. 城內帳戶不得為負，**唯一例外是 `city`**（允許透支，透支會觸發 §7.4 的發債/託管規則）。企業餘額不足時，支付會被截斷到餘額為止，未付部分記為該企業的負債欄位，不會造成帳戶為負。
 
-**資金流向全表**（`reason` 碼即帳本原因碼，測試逐條覆蓋）：
+**資金流向全表**（`reason` 碼即帳本原因碼，測試逐條覆蓋）。「系統」欄是唯一可以發起該流量的系統，執行期由 `LedgerPort` 強制；權威來源是 `ledger-reasons.ts` 的 `systems` 欄，兩者必須一致：
 
 | # | reason | from → to | 觸發 | 系統 |
 |---|---|---|---|---|
-| F1 | `init.city` | outsideWorld → city | 新遊戲 | kernel |
+| F1 | `init.city` | outsideWorld → city | 新遊戲 | finance（init） |
 | F2 | `hh.immigrate` | outsideWorld → household | 遷入家庭開戶（儲蓄依外部分布抽樣） | population |
 | F3 | `hh.emigrate` | household → outsideWorld | 遷出，餘額全數帶走後關戶 | population |
 | F4 | `hh.split` | household → household | 分家：父家庭轉 `min(10%, 6 個月必要支出)` 給新家庭 | population |
@@ -245,14 +245,14 @@ R 的供給 S_R = Σ_commerce Q_c
 | F7 | `wage` | firm / city → household | 薪資（市府雇員由 city 支付） | economy / finance |
 | F8 | `pension` | city → household | 退休金 | finance |
 | F9 | `consume.retail` | household → firm(commerce) | 零售消費 | economy |
-| F10 | `rent` | household → landlords | 月租 | landValue / population |
+| F10 | `rent` | household → landlords | 月租（landValue 計算並發布租金，population 付款） | population |
 | F11 | `rent.commercial` | firm → landlords | 非住宅租金 | economy |
 | F12 | `landlords.remit` | landlords → outsideWorld | 月底扣除稅與維護後，餘額的 50% 匯出（外地業主） | finance |
 | F13 | `trade.input` | firm(commerce) → firm(industry) | 城內購買原料 G | economy |
 | F14 | `trade.import` | firm → outsideWorld | 進口 G | economy |
 | F15 | `trade.export` | outsideWorld → firm | 出口 G | economy |
 | F16 | `firm.open` | outsideWorld → firm | 企業開業：開戶並注入資本 K（開發商/投資人） | development |
-| F17 | `firm.close` | firm → outsideWorld | 企業廢棄：餘額轉出；若有負債，由 outsideWorld（債權人）吸收，不再流動 | development |
+| F17 | `firm.close` | firm → outsideWorld | 企業廢棄：餘額轉出；若有負債，由 outsideWorld（債權人）吸收，不再流動 | development / economy（BuildingRemoved） |
 | F18 | `dev.construct` | outsideWorld → outsideWorld | 分區自然成長的造價：開發商出資、承包商收款，兩端皆為邊界 → **不記帳**，只記在 stats | development |
 | F19 | `city.construct` | city → outsideWorld | 玩家建設造價 | grid |
 | F20 | `city.demolishRefund` | outsideWorld → city | 拆除退還 20% | grid |
@@ -275,6 +275,22 @@ R 的供給 S_R = Σ_commerce Q_c
 每個部門的營收來源：Industry = F13 + F15；Agri/Forestry = F13 + F15（產品為 G）；Commerce = F9；Office = F33 + F34。任何部門若沒有營收流量，視為規格缺陷。
 
 新增流量必須先加進此表（含 reason 碼與測試），否則 `Ledger.transfer` 會以「未知 reason」拒絕。
+
+**付款不足規則**（每條流量都屬於下列三種 API 之一）：
+
+| API | 語意 | 使用者 |
+|---|---|---|
+| `transfer`（嚴格） | 付款方不足就拋錯，代表呼叫端有 bug | city 與邊界帳戶付款；呼叫端已先限制金額的流量：F9 消費（上限 = min(§6.4 消費預算, 餘額)）、F26 票價（出行前檢查）、F3 / F5 / F6 / F17 清空餘額 |
+| `transferUpTo` | 付到餘額為 0，回報短缺，不拋錯；短缺的意義由呼叫端定義 | 家庭與 landlords 的經常性支出 |
+| `transferCapped` | 同 `transferUpTo`，但短缺記入企業的 liability | 所有企業付款 |
+
+家庭短缺的後果：
+- **F10 租金**：短缺記入家庭的 `rentArrears`（population 狀態）。連續 2 個月有欠租就驅逐，家庭進入 homeless（§5.5）。家庭遷出或搬家時，欠租一筆勾銷，記入 stats 的 `rentWrittenOff`（landlords 少收的部分）。
+- **F22 / F23 稅、F25 規費**：短缺不追繳，記入 stats 的 `taxUncollected`，並計入當月遵從率。
+- **F26 票價**：出行前若 `餘額 < 票價`，該家庭當日的運具選擇排除需付費的運具（§8.3），旅次改為步行或不成行，因此不會發生短缺。
+- 任何短缺都會讓家庭進入「財務困難」旗標（§6.4），持續到連續 1 個月沒有短缺為止。
+
+稅率、利率、規費一律以**整數 basis point**（1 bp = 0.01%）儲存，以 `mulRateBp` 計算，真正的十進位銀行家捨入。`mulRate`（浮點比例）只用於非財政的比例分配。
 
 ### 7.2 稅收
 ```
@@ -639,9 +655,13 @@ terrain ─► grid ─► utilities ─► economy ─► population ─► lan
 ## 19. 存檔、讀檔、版本遷移與重播（SAV）
 
 - 存檔格式：`{ format: "vmsave", schemaVersion, gameVersion, seed, tick, systems: { [id]: { v, data } }, commandLog, checksum }`。
+  - `seed` 以 16 位十六進位字串存放（u64，可達 2⁶⁴−1）；RNG 狀態存成 4 個 u32（stateHi、stateLo、incHi、incLo）。
+  - 數值陣列（含 Float64Array）一律以原始位元組（little-endian）經 base64 存放，不轉成 JSON number，因此 `-0`、subnormal、NaN 位元型樣都能位元級往返。
+  - JSON 外殼只放「保證是安全整數」的純量；其他數值走位元組區段。
 - 遷移：`migrations[n]: (save_n) => save_{n+1}`，為純函式；讀檔時從存檔版本依序套用到最新版。每個發佈過的 schema 版本都會凍結一份樣本存檔放在 `fixtures/saves/`。
 - 重播：`replay(seed, commandLog, untilTick)` 必須在每個檢核點與原始執行雜湊相同；不同時回報**第一個分歧 tick 與系統 id**。
 - 自動存檔：每遊戲月一次，保留最近 5 份（IndexedDB）。
+- 存檔是內部格式：檔頭 24 bytes（magic、版本、旗標、儲存長度、未壓縮長度、未壓縮 checksum、外層 checksum），payload 是 canonical 二進位編碼，可選 gzip。字串以 UTF-16 code unit 原樣儲存，不做 Unicode 正規化。若之後要提供給外部工具讀取，另外定義匯出格式（例如 JSON），不直接開放這個格式。
 
 ---
 

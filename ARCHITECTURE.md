@@ -123,6 +123,17 @@ sim-headless ──────────────► sim-core
 | 17 | `stats` | 日 / 月 | 取樣、熱力圖 |
 | — | *(kernel)* `hash` | 檢核點 | 狀態雜湊 |
 
+**系統內的 step 順序**：同一個系統在同一 tick 有多個 step 到期時，固定依 `tick → yearly → monthly → daily → band` 執行（`CADENCE_RANK`），與註冊順序無關；每個系統每種 cadence 最多只能有一個 step。理由：
+- tick 最先：先處理本 tick 的請求與 `BuildingRemoved`，避免後面的步驟讀到懸空參照。
+- 再由粗到細：先結算上一個年度、月份，新一天的工作才開始（只適用於同一個系統內部的狀態）。
+
+**期間切換由 kernel 負責（跨系統）**：在 `isMonthStart` 的 tick，kernel 於 `commands` 之前呼叫 `ledger.closePeriod()`，把上個月的 per-reason 流量放進 `ctx.closedPeriod`（只在月初 tick 非 null）。finance 的月結只讀這份資料，不自己關期間。否則 economy(10)、population(11) 在月初 hour 0 的 daily 轉帳，會先寫進 periodFlows，再被排在後面的 finance(15) 算進上個月。年度彙總由 stats 從各月的 closedPeriod 累加。
+- band 最後：交通指派要用到 daily 剛重建的 OD。
+
+**tick 必須連續**：Scheduler 持有 `nextTick`，`runTick(t)` 只接受 `t === nextTick`，跳號、重複、倒退都拋錯。起始值由新遊戲（0）或讀檔設定。任何 step 拋錯都會讓 Scheduler 進入 failed 狀態，之後的 `runTick` 一律拒絕，直到從 snapshot 重建（對應 §12 的「安全暫停」）。
+
+**禁止讀取自己的 published 值**：系統自己的 state 不經過 world，因此 `ReadDecl` 的 reader 不得等於 writer；推導時遇到就拋 `ScheduleError`。
+
 **循環切斷規則**：系統 *i* 讀取系統 *j* 的 published 值時：
 - `order(j) < order(i)`：`lagged = false`，讀到 *j* **本 tick** 若有執行則為本 tick 的值。
 - `order(j) ≥ order(i)`：`lagged = true`，讀到 *j* 在**之前的 tick** 最後一次發布的值。
@@ -136,7 +147,11 @@ maxStaleness(i ← j.field) = period(cadence of j.field) + (lagged ? 1 : 0)
 
 `onDemand` 欄位（`terrain`、`roads`、各系統的設定類欄位）不以 tick 判定過期，改用版本號：擁有者在套用指令或請求的那一拍讓 `version` +1；讀者在下一次執行時必須看到新版本（`maxStalenessTicks = null`）。
 
-所有跨系統回饋迴路因此至少有一步延遲，不會在同一 tick 內無限遞迴。延遲不會造成震盪，靠的是 GAME_DESIGN §17 的阻尼設計。測試：(1) 遍歷所有 `ReadDecl`，斷言 `lagged === (order(j) >= order(i))`；(2) 執行期在讀取時間型欄位時斷言 `tick − publishedAtTick ≤ maxStaleness`；(3) 每日系統在月中讀 population 的月更新欄位，斷言不誤報；(4) 對 `onDemand` 欄位，指令後下一拍讀者看到 `version` +1。
+**為什麼 lagged 讀取不需要 double buffer**：`order(j) ≥ order(i)` 時，本 tick 內 *i* 先於 *j* 執行，*i* 讀到的 *j* 的 view 必然仍是 *j* 上一次執行後留下的值。只要系統只改自己的狀態（§4.4 規則 1，並由 dev 模式雜湊比對把關），「讀上一拍」就由執行順序自然成立。
+
+`lagged` 與 `maxStalenessTicks` 由 kernel 依 `SYSTEM_ORDER` 和各系統的 `publishes` 推導，`ReadDecl` 只寫 `{ system, field }`。
+
+所有跨系統回饋迴路因此至少有一步延遲，不會在同一 tick 內無限遞迴。延遲不會造成震盪，靠的是 GAME_DESIGN §17 的阻尼設計。測試：(1) kernel 推導出的依賴表（含 lagged）以 snapshot 鎖定，且必須等於 §6 的表；(2) 執行期在讀取時間型欄位時斷言 `tick − publishedAtTick ≤ maxStaleness`；(3) 每日系統在月中讀 population 的月更新欄位，斷言不誤報；(4) 對 `onDemand` 欄位，指令後下一拍讀者看到 `version` +1。
 
 ### 4.4 系統介面（資料契約）
 
@@ -155,7 +170,8 @@ export interface System<State, Published> {
   readonly version: number;               // state schema version of this system
   readonly steps: readonly StepDecl[];    // { cadence: Cadence; run: (state, ctx) => void } — a system may have several
   readonly publishes: readonly PublishDecl[]; // { field: string; cadence: Cadence } — per-field update cadence
-  readonly reads: readonly ReadDecl[];    // { system: SystemId; field: string; lagged: boolean; maxStalenessTicks: number | null }
+  readonly reads: readonly ReadDecl[];    // { system: SystemId; field: string } — lagged / maxStalenessTicks are
+                                          // DERIVED by the kernel from SYSTEM_ORDER + publishes, never hand-written
   // Cadence = 'tick' | 'band' | 'daily' | 'monthly' | 'yearly' | 'onDemand'
   // Each published field carries { publishedAtTick: number; version: number }
   //   time-based fields: staleness checked by tick; 'onDemand' fields: checked by version
@@ -170,7 +186,10 @@ export interface System<State, Published> {
 
 規則：
 1. 系統只能改自己的 `State`；跨系統的影響只能透過 `publish`、`events`、`ledger`、跨系統寫入請求（§4.5）傳遞。
-2. `Published` 是唯讀結構（TypedArray 以唯讀包裝傳出，開發模式下凍結並檢查）。
+2. `Published` 以 zero-copy view 傳出（不複製、不 double buffer）。對有元素的 TypedArray 呼叫 `Object.freeze` 會拋 TypeError，因此不凍結；改由 dev 模式的寫入防護：kernel 在每個 step 執行前後，對**其他系統**的 published arrays 計算雜湊並比對，不一致就拋 `InvariantViolation { offender: SystemId, victim: SystemId, field }`。
+   - **比對範圍**：所有 published 欄位，包括 TypedArray、Map、物件與純量。直接重用 §5 狀態雜湊的原始位元組序列化器，不另寫一套。
+   - **開啟範圍**：單元與整合測試（≤ 1 遊戲年）開啟。另設一個閘門測試：開著防護跑 1 年的黃金重播。bench、長期模擬與正式版都關閉。
+   - **view 的生命週期**：published view 只能在 step 內透過 `ctx.world` 取得，**不得存進 State 或閉包**。SoA 擴容（§8）會換掉底層 ArrayBuffer，留下的舊 view 會讀到過時資料，而且不會報錯。dev 模式下，`ctx.world` 會用 Proxy 包裝每個 view，並標記取得當下的 `epoch`。擁有者擴容時 `epoch` +1，之後讀取舊 epoch 的 view 會拋 `StaleViewError`。正式版不包 Proxy。
 3. 所有金錢流動走 `ledger.transfer(from, to, cents, reason)`，用來保證守恆（§4.6）。
 4. 每個系統提供 `invariants()`，測試與長期模擬每月呼叫一次。
 
@@ -221,9 +240,12 @@ export interface System<State, Published> {
 | 迭代順序 | 只用陣列或 insertion-ordered `Map`；禁止依賴 `Object.keys` 對數字鍵的排序或 `Set` 的刪除後重插行為 |
 | 排序穩定性 | `Array.prototype.sort` 自 ES2019 起穩定；比較器一律含 id tie-break |
 | 時間 | 核心不讀取實際時間；UI 端的「速度」只決定每秒送幾個 tick |
+| 週期性輸入（日夜、季節） | 一律寫成 `sin(phase(tick, period))`：`dmath.phase` 先做整數取模再換算角度，參數恆在 [0, 2π)。禁止 `sin(2π·tick/period)`，否則約第 4.4 遊戲年就會超過 10⁴，第 100 年會超過 `TRIG_MAX_ARG` 而拋錯 |
 | Worker 與 Node 的差異 | CI 在 Node 及 Chromium / Firefox / WebKit（Playwright）跑同一黃金重播，比對雜湊 |
 
-狀態雜湊：對每個系統的 `serialize()` 輸出做標準化（鍵排序）後計算 **xxHash32 風格（自製）** 雜湊，再以系統順序組合。檢核點預設每 720 tick（30 天）一次。
+狀態雜湊：直接讀每個系統狀態的**原始位元組**：TypedArray 經 `DataView` 一律以 little-endian 讀取；純量欄位依宣告順序寫入同一個位元組串流。數值**不先經 JSON 序列化**，因為 JSON 會讓超過 2⁵³ 的整數失真，並把 `-0` 變成 `0`。之後計算 **xxHash32 風格（自製）** 雜湊，再以系統順序組合。`-0` 與 `+0` 視為不同狀態，位元不同、雜湊就不同。檢核點預設每 720 tick（30 天）一次。
+
+所有 `DataView` 存取（含 dmath 的位元操作）一律明確指定 `littleEndian = true`。
 
 ---
 
@@ -381,7 +403,9 @@ Main thread                              Worker
 ## 12. 錯誤處理
 
 - 指令驗證失敗 → `CommandRejected` 事件（含原因碼），不拋例外。
-- 不變量違反 → 開發/測試模式拋 `InvariantViolation`（附 tick、系統、欄位）；正式版記錄後進入「安全暫停」，讓玩家另存檔案。
+- 不變量違反或任何 step 拋錯 → 開發/測試模式拋 `InvariantViolation`（附 tick、系統、欄位）；正式版進入「安全暫停」。
+  - **失敗後禁止從目前狀態存檔**：tick 中途失敗時，部分系統已經改完、部分還沒，這個半成品狀態不得被保存，`kernel.snapshot()` 會拋 `KernelError('failed')`。
+  - **只能從失敗前最後一個完整的狀態恢復**：採用最近的自動存檔或檢核點（每遊戲月一份，§19）。UI 顯示「回到 x 年 x 月 x 日的存檔」，並附上失敗的 tick、系統與 cadence，供回報。
 - 讀檔失敗 → 回傳 `Result<SaveGame, LoadError>`，並區分 `UnsupportedVersion`、`Corrupted`、`ChecksumMismatch`。
 - Worker 崩潰 → UI 顯示錯誤，提供「從最後自動存檔恢復」。
 

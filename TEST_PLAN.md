@@ -29,6 +29,8 @@
 - 每個測試要能追溯到需求：`describe('FR-TRF-2 A* pathfinding', ...)`。
 - 隨機性一律來自 seeded RNG；fast-check 固定 `seed` 並把失敗的 seed 與 `path` 輸出到證據檔。
 - 不允許 `test.skip` / `it.only` 留在主幹（lint 規則）。
+- **宣稱規模的 property 測試**：只要測試名稱、註解或 ROADMAP 驗收條件宣稱了規模（步數、序列長度、樣本數、runs），就必須：(1) 明寫 `numRuns`；(2) 明寫 `minLength`（或明確的 `size`），因為 fast-check 預設的 size 會把陣列壓到約 10 個元素；(3) 在測試內**實測並斷言**達到的規模（例如 `longestRun ≥ 10⁴`）。這條規則納入 G6 的「斷言不得放寬」檢查：規模斷言被刪除或調低，一律視同放寬驗收條件。
+- 測試分層：`commit`（預設，也是 Stryker 使用的層）與 `gate`（`VM_TEST_TIER=gate`，閘門與夜間）。驗收條件本身一律在 gate 層判定；commit 層的縮小版必須在名稱或註解中標明是煙霧測試。
 
 ---
 
@@ -102,6 +104,12 @@
 - `test/golden/*.json`：`{ seed, params, commandLog, checkpoints: [{ tick, hash, perSystem: {...} }] }`。
 - 至少 10 組：空城、小鎮、中型城市、含大量指令、含每種災害、含所有政策切換。
 - 參數變更（balance change）時以 `npm run golden:update` 重新產生，**必須**在 commit 訊息標註，審查時比對變更原因。
+
+### 6.1b 存檔損壞的分層責任（P18 義務）
+- 系統層（例如 `Ledger.restore`）的位元組 fuzz 性質是：翻轉後只能得到「結構化錯誤」或「通過所有不變量的狀態」。結構合法但數值不同的翻轉（例如 periodFlows），系統層無從分辨。
+- **save 層必須維持嚴格性質**：任意位元組翻轉、截斷或版本號偽造，結果只能是「還原後與原本位元相同」或「結構化 `LoadError`」。這由存檔外殼的 checksum 負責保證。此條是 P18 的驗收義務，不得以系統層的較弱性質替代。
+- checksum（xxh32）只保證偵測**意外**損壞，擋不住刻意竄改。對刻意構造的檔案，保證的是「不崩潰、不耗盡記憶體」：未壓縮長度的上限（預設 256 MB）、解壓時以檔頭宣告的 rawLength 為上限、rawChecksum 驗證解壓結果，再加上有界的 canonical 解碼。
+- **「存檔位元相同」的適用範圍**：只對未壓縮檔，或同一種壓縮實作成立；Node zlib 與瀏覽器 CompressionStream 的壓縮輸出不同。`fixtures/saves` 的相容性比較一律比對**解壓後的 payload** 或 **stateHash**，不比壓縮後的檔案位元組。
 
 ### 6.2 跨引擎一致性
 - Playwright 在 Chromium / Firefox / WebKit 中以 Worker 執行黃金重播的前 360 日，雜湊需與 Node 相同。

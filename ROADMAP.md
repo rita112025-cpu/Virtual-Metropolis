@@ -70,9 +70,9 @@
 ### P1 工程骨架與決定性基礎
 - 內容：npm workspaces、tsconfig strict、lint（含禁用 API 規則）、vitest/fast-check/stryker/playwright 設定；`rng`（PCG32 + splitmix64 子串流）、`dmath`、整數金錢工具、`Ledger`、tick 排程器、Command/Event 匯流排、狀態雜湊、`System` 介面、存檔骨架、headless CLI `vm run --seed --days`。
 - 驗收：
-  - [ ] PCG32 輸出與參考向量前 1,000 個值完全一致；子串流兩兩間前 10⁶ 值的皮爾森相關 |r| < 0.002。
+  - [ ] PCG32 輸出與參考向量前 1,000 個值完全一致；子串流兩兩間前 10⁷ 值的皮爾森相關 |r| < 0.002（A-001～A-003 見 docs/CHANGELOG-acceptance.md）。
   - [ ] RNG 卡方均勻性檢定（100 桶、10⁶ 樣本）p > 0.01，連續 5 個 seed 中至少 4 個通過。
-  - [ ] `dmath` 精度以**離線高精度參考表**為基準（`scripts/gen-dmath-ref.mjs` 用 BigInt 256-bit 定點級數自行產生，不引入依賴；`Math.*` 不作為基準）。誤差界採 ULP：`exp/log/tanh/sigmoid` ≤ 2 ULP；`sin/cos` 在 |x| ≤ 10⁴ 內 `|err| ≤ 2 ULP(ref) + 2⁻⁶⁰`（混合界，處理零點附近）；`log` 在 x ∈ [0.5, 2] 內 `|err| ≤ 2 ULP(ref) + 2⁻⁶⁰`。
+  - [ ] `dmath` 精度以 **BigInt 高精度參考實作**為基準（`test/support/bigref.ts`，320-bit 定點/有理數，測試時即時計算；先以 e、π、ln 2、sin 1、cos 1 的 ≥ 39 位公開值自我驗證；`Math.*` 不作為基準）。樣本數：commit 組每函數 1,000、閘門每函數 10,000。誤差界採 ULP：`exp/log/tanh/sigmoid` ≤ 2 ULP；`sin/cos` 在 |x| ≤ 2¹⁹·π/2（≈ 823,550）內 `|err| ≤ 2 ULP(ref) + 2⁻⁶⁰`（混合界，處理零點附近；分 |x| ≤ 10⁴ 與 10⁴ < |x| ≤ 2¹⁹·π/2 兩段取樣），超過此範圍拋 `DomainError`（A-004）；週期性輸入一律經 `dmath.phase`；`log` 在 x ∈ [0.5, 2] 內 `|err| ≤ 2 ULP(ref) + 2⁻⁶⁰`；`pow` 相對誤差 ≤ (3|z| + 4)·2⁻⁵³（z = y·ln x），小整數次方用 `powInt`；所有 dmath 函數對定義域外輸入拋 `DomainError`，不回傳非有限值。
   - [ ] 決定性另外驗證：Node 與 3 個瀏覽器引擎對 10,000 個樣本的輸出位元級相同（Playwright 比對雜湊）。
   - [ ] Lint 規則可攔截 `Math.random`、`Date.now`、`Math.exp` 在 sim-core 的使用（測試用錯誤樣本檔驗證）。
   - [ ] 排程器：模擬 1 年，各頻率系統被呼叫次數 = 8,640 / 2,160 / 360 / 12 / 1。
