@@ -11,13 +11,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "typecheck": "tsc -b packages/sim-core packages/sim-headless apps/web",
+    "typecheck": "tsc -b packages/sim-core packages/sim-headless apps/web && tsc -p test/tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "mutation": "stryker run",
     "check:deps": "node scripts/check-deps.mjs",
+    "build:cli": "tsc -p packages/sim-core/tsconfig.build.json && tsc -b packages/sim-headless/tsconfig.build.json",
+    "vm": "node packages/sim-headless/build/bin.js",
     "verify": "npm run typecheck && npm run lint && npm run check:deps && npm test"
   },
   "devDependencies": {

@@ -1,0 +1,23 @@
+$ npx vitest run --coverage
+# started 2026-12-13T06:04:10.231Z  HEAD df686e03df251d6feea1918aed45d36cf3912f3f  worktree fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311
+
+
+ RUN  v5.1.2 D:/github/Virtual Metropolis
+      Coverage enabled with v8
+
+
+ Test Files  24 passed (24)
+      Tests  453 passed (453)
+   Start at  14:04:12
+   Duration  13.86s (tests 86%, import 8%, worker 4%, transform 1%)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 98.32% ( 1466/1491 )
+Branches     : 97.85% ( 776/793 )
+Functions    : 98.24% ( 224/228 )
+Lines        : 98.71% ( 1227/1243 )
+================================================================================
+
+# ended 2026-12-13T06:04:26.584Z  exit 0

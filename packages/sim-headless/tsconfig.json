@@ -4,13 +4,9 @@
     "composite": true,
     "emitDeclarationOnly": true,
     "outDir": "./dist",
-    "rootDir": "../..",
+    "rootDir": ".",
     "types": ["node"]
   },
-  "include": [
-    "src/**/*.ts",
-    "test/**/*.ts",
-    "../../apps/web/src/platform/compression-web.ts"
-  ],
+  "include": ["src/**/*.ts", "test/**/*.ts"],
   "references": [{ "path": "../sim-core" }]
 }

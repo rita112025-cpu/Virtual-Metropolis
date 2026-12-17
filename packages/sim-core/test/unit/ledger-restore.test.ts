@@ -43,48 +43,96 @@ describe('Ledger.restore rejects every structural corruption (table-driven, ROAD
   const openFirm = 6; // f1 (has liability)
   const closedSlot = base.freeList[0] as number;
 
-  const cases: Array<[string, Mut]> = [
-    ['count below the singleton block', (s) => ({ ...s, count: 3 })],
-    ['count not an integer', (s) => ({ ...s, count: 4.5 })],
-    ['array length mismatch', (s) => ({ ...s, gen: s.gen.slice(0, s.count - 1) })],
-    ['periodFlows length mismatch', (s) => ({ ...s, periodFlows: new Float64Array(3) })],
-    ['singleton kind changed', (s) => ({ ...s, kind: setU8(s.kind, 0, AccountKind.Household) })],
-    ['singleton closed', (s) => ({ ...s, open: setU8(s.open, 1, 0) })],
-    ['open flag not 0/1', (s) => ({ ...s, open: setU8(s.open, openHousehold, 2) })],
-    ['open slot with invalid kind', (s) => ({ ...s, kind: setU8(s.kind, openHousehold, 9) })],
-    ['open slot posing as a singleton kind', (s) => ({ ...s, kind: setU8(s.kind, openHousehold, AccountKind.City) })],
-    ['household with a sector', (s) => ({ ...s, sector: setU8(s.sector, openHousehold, FirmSector.Office) })],
-    ['firm with invalid sector', (s) => ({ ...s, sector: setU8(s.sector, openFirm, 7) })],
-    ['household with liability', (s) => ({ ...s, liability: setF64(s.liability, openHousehold, 5) })],
-    ['negative liability', (s) => ({ ...s, liability: setF64(s.liability, openFirm, -1) })],
-    ['fractional balance', (s) => ({ ...s, balance: setF64(s.balance, openHousehold, 0.5) })],
-    ['money from nowhere (INV-MONEY)', (s) => ({ ...s, balance: setF64(s.balance, openHousehold, (s.balance[openHousehold] as number) + 1) })],
-    ['closed slot with residual kind', (s) => ({ ...s, kind: setU8(s.kind, closedSlot, AccountKind.Household) })],
-    ['closed slot with residual balance', (s) => ({ ...s, balance: setF64(s.balance, closedSlot, 1) })],
-    ['generation above MAX_GEN', (s) => ({ ...s, gen: Object.assign(s.gen.slice(), { [openHousehold]: MAX_GEN + 1 }) })],
-    ['freeList lists an open slot', (s) => ({ ...s, freeList: [...s.freeList, openHousehold] })],
-    ['freeList duplicates a slot', (s) => ({ ...s, freeList: [...s.freeList, closedSlot] })],
-    ['freeList entry out of range', (s) => ({ ...s, freeList: [...s.freeList, s.count + 3] })],
-    ['freeList lists a singleton', (s) => ({ ...s, freeList: [...s.freeList, 0] })],
-    ['closed slot missing from freeList and not retired', (s) => ({ ...s, freeList: s.freeList.slice(1) })],
-    ['negative period flow', (s) => ({ ...s, periodFlows: setF64(s.periodFlows, 0, -1) })],
-    ['non-integer period flow', (s) => ({ ...s, periodFlows: setF64(s.periodFlows, 0, 0.25) })],
-    ['negative writtenOff', (s) => ({ ...s, writtenOff: -1 })],
-    ['count above maxSlots', (s) => ({ ...s, count: SLOT_BITS + 1 })],
+  const setU32 = (a: Uint32Array, i: number, v: number): Uint32Array => Object.assign(a.slice(), { [i]: v });
+  const n = base.count;
+
+  // [name, mutation, the specific check that must fire]
+  const cases: Array<[string, Mut, RegExp]> = [
+    ['count below the singleton block', (s) => ({ ...s, count: 3 }), /count 3 out of range \[4, 16777216\]/],
+    ['count not an integer', (s) => ({ ...s, count: 4.5 }), /count 4\.5 out of range/],
+    ['count above maxSlots', (s) => ({ ...s, count: SLOT_BITS + 1 }), /count 16777217 out of range/],
+    ['array length mismatch', (s) => ({ ...s, gen: s.gen.slice(0, s.count - 1) }), /inconsistent array lengths/],
+    ['periodFlows length mismatch', (s) => ({ ...s, periodFlows: new Float64Array(3) }), /periodFlows length does not match the reason table/],
+    ['singleton kind changed', (s) => ({ ...s, kind: setU8(s.kind, 0, AccountKind.Household) }), /slot 0 is not the expected singleton/],
+    ['singleton closed', (s) => ({ ...s, open: setU8(s.open, 1, 0) }), /slot 1 is not the expected singleton/],
+    ['singleton with a generation', (s) => ({ ...s, gen: setU32(s.gen, 2, 1) }), /slot 2 is not the expected singleton/],
+    ['singleton with a sector', (s) => ({ ...s, sector: setU8(s.sector, 3, FirmSector.Industry) }), /slot 3 is not the expected singleton/],
+    ['open flag not 0/1', (s) => ({ ...s, open: setU8(s.open, openHousehold, 2) }), /slot 4 open flag 2 is not 0\/1/],
+    ['open slot with invalid kind', (s) => ({ ...s, kind: setU8(s.kind, openHousehold, 9) }), /slot 4 has invalid kind 9/],
+    ['open slot posing as a singleton kind', (s) => ({ ...s, kind: setU8(s.kind, openHousehold, AccountKind.City) }), /slot 4 has invalid kind 1/],
+    ['household with a sector', (s) => ({ ...s, sector: setU8(s.sector, openHousehold, FirmSector.Office) }), /household slot 4 has a sector/],
+    ['firm with sector above Office', (s) => ({ ...s, sector: setU8(s.sector, openFirm, FirmSector.Office + 1) }), /firm slot 6 has invalid sector 5/],
+    ['firm with sector None', (s) => ({ ...s, sector: setU8(s.sector, openFirm, FirmSector.None) }), /firm slot 6 has invalid sector 0/],
+    ['household with liability', (s) => ({ ...s, liability: setF64(s.liability, openHousehold, 5) }), /non-firm slot 4 has liability/],
+    ['negative liability', (s) => ({ ...s, liability: setF64(s.liability, openFirm, -1) }), /slot 6 liability is not a non-negative safe integer/],
+    ['fractional liability', (s) => ({ ...s, liability: setF64(s.liability, openFirm, 0.5) }), /slot 6 liability is not a non-negative safe integer/],
+    ['fractional balance', (s) => ({ ...s, balance: setF64(s.balance, openHousehold, 0.5) }), /slot 4 balance is not a safe integer/],
+    ['money from nowhere (INV-MONEY)', (s) => ({ ...s, balance: setF64(s.balance, openHousehold, (s.balance[openHousehold] as number) + 1) }), /INV-MONEY: sum of all balances is 1, expected 0/],
+    ['closed slot with residual kind', (s) => ({ ...s, kind: setU8(s.kind, closedSlot, AccountKind.Household) }), new RegExp(`closed slot ${closedSlot} has residual data`)],
+    ['closed slot with residual sector', (s) => ({ ...s, sector: setU8(s.sector, closedSlot, FirmSector.Agri) }), new RegExp(`closed slot ${closedSlot} has residual data`)],
+    ['closed slot with residual balance', (s) => ({ ...s, balance: setF64(s.balance, closedSlot, 1) }), new RegExp(`closed slot ${closedSlot} has residual data`)],
+    ['closed slot with residual liability', (s) => ({ ...s, liability: setF64(s.liability, closedSlot, 1) }), new RegExp(`closed slot ${closedSlot} has residual data`)],
+    ['generation above MAX_GEN', (s) => ({ ...s, gen: setU32(s.gen, openHousehold, MAX_GEN + 1) }), /slot 4 generation 536870912 exceeds 536870911/],
+    ['freeList lists an open slot', (s) => ({ ...s, freeList: [...s.freeList, openHousehold] }), /freeList entry 4 is an open slot/],
+    ['freeList duplicates a slot', (s) => ({ ...s, freeList: [...s.freeList, closedSlot] }), new RegExp(`freeList entry ${closedSlot} duplicated`)],
+    ['freeList entry equal to count', (s) => ({ ...s, freeList: [...s.freeList, s.count] }), new RegExp(`freeList entry ${n} out of range`)],
+    ['freeList entry far out of range', (s) => ({ ...s, freeList: [...s.freeList, s.count + 3] }), new RegExp(`freeList entry ${n + 3} out of range`)],
+    ['freeList lists the last singleton (3)', (s) => ({ ...s, freeList: [...s.freeList, 3] }), /freeList entry 3 out of range/],
+    ['freeList entry not an integer', (s) => ({ ...s, freeList: [...s.freeList, 4.5] }), /freeList entry 4\.5 out of range/],
+    ['closed slot missing from freeList and not retired', (s) => ({ ...s, freeList: s.freeList.slice(1) }), new RegExp(`closed slot ${closedSlot} is neither free nor retired`)],
+    ['negative period flow', (s) => ({ ...s, periodFlows: setF64(s.periodFlows, 0, -1) }), /periodFlows\[0\] is not a non-negative safe integer/],
+    ['non-integer period flow', (s) => ({ ...s, periodFlows: setF64(s.periodFlows, 5, 0.25) }), /periodFlows\[5\] is not a non-negative safe integer/],
+    ['negative writtenOff', (s) => ({ ...s, writtenOff: -1 }), /writtenOff is not a non-negative safe integer/],
+    ['fractional writtenOff', (s) => ({ ...s, writtenOff: 0.5 }), /writtenOff is not a non-negative safe integer/],
   ];
 
   it('the unmodified sample restores', () => {
     expect(() => Ledger.restore(base)).not.toThrow();
   });
 
-  it.each(cases)('%s -> corrupt-snapshot', (_name, mutate) => {
-    let code = 'no error';
+  it.each(cases)('%s -> corrupt-snapshot from the specific check', (_name, mutate, message) => {
+    let err: unknown;
     try {
       Ledger.restore(mutate(base));
     } catch (e) {
-      code = e instanceof LedgerError ? e.code : `foreign ${(e as Error).name}`;
+      err = e;
     }
-    expect(code).toBe('corrupt-snapshot');
+    expect(err).toBeInstanceOf(LedgerError);
+    expect((err as LedgerError).code).toBe('corrupt-snapshot');
+    expect((err as LedgerError).message).toMatch(message);
+  });
+
+  it('accepts the boundary values every check allows', () => {
+    // count exactly at maxSlots, office firms (highest sector), the lowest and highest freeList slots
+    expect(() => Ledger.restore(base, { maxSlots: n })).not.toThrow();
+    expect(() => Ledger.restore(base, { maxSlots: n - 1 })).toThrow(/count \d+ out of range \[4, \d+\]/);
+    expect(() => Ledger.restore({ ...base, sector: setU8(base.sector, openFirm, FirmSector.Office) })).not.toThrow();
+    expect(() => Ledger.restore({ ...base, sector: setU8(base.sector, openFirm, FirmSector.Industry) })).not.toThrow();
+    expect(() => Ledger.validateSnapshot(base, n)).not.toThrow();
+  });
+
+  it('checks the last slot too (a closed last slot missing from the free list is caught)', () => {
+    const l = new Ledger({ initialCapacity: 8 });
+    const a = l.openAccount(AccountKind.Household);
+    const b = l.openAccount(AccountKind.Household);
+    l.closeAccount(b); // last slot (5)
+    void a;
+    const s = l.snapshot();
+    expect(s.freeList).toEqual([5]);
+    expect(() => Ledger.restore({ ...s, freeList: [] })).toThrow(/closed slot 5 is neither free nor retired/);
+  });
+
+  it('restore keeps caller options (journal, maxSlots) and copies periodFlows instead of aliasing them', () => {
+    const src = sample();
+    const snap = src.snapshot();
+    const restored = Ledger.restore(snap, { journalSize: 2 });
+    const h = restored.openAccount(AccountKind.Household);
+    restored.transfer(restored.outsideWorld, h, cents(7), 'hh.immigrate');
+    expect(restored.recentTransfers().map((e) => e.amount)).toEqual([7]);
+    const flowBefore = restored.periodFlow('wage');
+    (snap.periodFlows as Float64Array).fill(999);
+    expect(restored.periodFlow('wage')).toBe(flowBefore);
+    expect(() => Ledger.restore(sample().snapshot(), { maxSlots: 4 })).toThrow(/out of range \[4, 4\]/);
   });
 });
 

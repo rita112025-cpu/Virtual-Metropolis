@@ -145,7 +145,6 @@ export function powInt(x: number, n: number): number {
 const INV_PIO2 = 6.36619772367581382433e-1;
 const PIO2_1 = 1.57079632673412561417e0; // first 33 bits of pi/2
 const PIO2_2 = 6.07710050630396597660e-11;
-const PIO2_2T = 2.02226624879595063154e-21;
 const PIO2_3 = 2.02226624871116645580e-21;
 const PIO2_3T = 8.47842766036889956997e-32;
 
@@ -157,14 +156,15 @@ interface Reduced {
 
 /** x = n*pi/2 + (y + yLo), |y| <= ~pi/4. Accurate for |x| up to ~2^20 * pi/2. */
 function reducePio2(x: number): Reduced {
-  // fdlibm three-round Cody-Waite reduction (good to ~151 bits of pi/2).
-  // PIO2_1T == PIO2_2 + PIO2_2T and PIO2_2T == PIO2_3 + PIO2_3T, so rounds 2 and 3 refine round 1.
+  // fdlibm three-round Cody-Waite reduction (good to ~151 bits of pi/2). pi/2 is split as
+  // PIO2_1 + PIO2_2 + PIO2_3 + PIO2_3T; round 2 subtracts PIO2_2 exactly, round 3 subtracts PIO2_3 and
+  // carries the PIO2_3T tail. (fdlibm also forms a round-2 tail with pio2_2t, but only for its early exit;
+  // since this always runs round 3, that tail would be overwritten unused and is omitted.)
   // fn * PIO2_k is exact because each PIO2_k has 33 significant bits and |fn| < 2^20.
   const fn = roundToInt(x * INV_PIO2);
   let t = x - fn * PIO2_1;
   let w = fn * PIO2_2;
   let r = t - w;
-  w = fn * PIO2_2T - (t - r - w);
   t = r;
   w = fn * PIO2_3;
   r = t - w;

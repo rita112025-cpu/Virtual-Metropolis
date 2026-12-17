@@ -1,0 +1,47 @@
+$ npx playwright test
+# started 2026-12-05T03:28:09.368Z  HEAD df686e03df251d6feea1918aed45d36cf3912f3f  worktree c53bfa8931d454fc1ce01ca0eec92f70a8ec047918af67619ff5a6e97aa0bbba
+
+[WebServer] (node:21148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:11220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit (339ms)
+(node:33376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [firefox] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit (3.3s)
+(node:41280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [webkit] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit (1ms)
+
+
+  1) [webkit] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> C:\Users\rita1\AppData\Local\ms-playwright\webkit-2388\Playwright.exe --inspector-pipe --disable-accelerated-compositing --headless --no-startup-window
+    <launched> pid=5244
+    Call log:
+      - <launching> C:\Users\rita1\AppData\Local\ms-playwright\webkit-2388\Playwright.exe --inspector-pipe --disable-accelerated-compositing --headless --no-startup-window
+      - <launched> pid=5244
+      - [pid=5244] <gracefully close start>
+      - [pid=5244] <kill>
+      - [pid=5244] <will force kill>
+      - [pid=5244] <process did exit: exitCode=3236495362, signal=null>
+      - [pid=5244] starting temporary directories cleanup
+      - [pid=5244] finished temporary directories cleanup
+      - [pid=5244] <gracefully close end>
+
+
+    Error Context: test-results\determinism-RNG-dmath-kern-59524--Node-reference-bit-for-bit-webkit\error-context.md
+
+  1 failed
+    [webkit] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit 
+  2 passed (41.3s)
+
+# ended 2026-12-05T03:28:53.051Z  exit 1

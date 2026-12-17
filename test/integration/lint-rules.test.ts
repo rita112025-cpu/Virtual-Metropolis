@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ESLint } from 'eslint';
 import tseslint from 'typescript-eslint';
-import { simCoreDeterminismRules } from '../../../../eslint.config.mjs';
+import { simCoreDeterminismRules } from '../../eslint.config.mjs';
 
 const FIXTURES = 'packages/sim-core/test/fixtures/lint';
 

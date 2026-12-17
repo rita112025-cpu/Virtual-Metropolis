@@ -47,13 +47,17 @@ describe('FR-tech RNG: distributions', () => {
     }
   });
 
-  it('passes a chi-square uniformity test (100 bins, 1e6 samples) for at least 4 of 5 seeds', () => {
-    // Critical value for df = 99 at p = 0.01 is 134.64.
+  // Acceptance (ROADMAP P1): 100 bins, 1e6 samples, >= 4 of 5 seeds at p = 0.01 -> gate tier.
+  // Commit tier (also used by Stryker, where coverage instrumentation makes 5e6 draws exceed the test
+  // timeout) runs the same statistic on 1e5 samples per seed as a smoke test. It is NOT the acceptance check.
+  const chiN = bySize(100_000, 1_000_000);
+  it(`passes a chi-square uniformity test (100 bins, ${chiN} samples, tier=${TIER}) for at least 4 of 5 seeds`, () => {
+    // Critical value for df = 99 at p = 0.01 is 134.64 (independent of n).
     let passes = 0;
     for (let s = 1; s <= 5; s++) {
       const rng = deriveStream(BigInt(s), 'chi-square');
       const bins = new Array<number>(100).fill(0);
-      const n = 1_000_000;
+      const n = chiN;
       for (let i = 0; i < n; i++) {
         const b = Math.floor(rng.nextFloat() * 100);
         bins[b] = (bins[b] as number) + 1;

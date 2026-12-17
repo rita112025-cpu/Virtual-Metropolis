@@ -49,7 +49,7 @@ export const simCoreDeterminismRules = {
 export default tseslint.config(
   {
     ignores: [
-      '**/node_modules/**', '**/dist/**', 'coverage/**', 'reports/**', '.stryker-tmp/**',
+      '**/node_modules/**', '**/dist/**', '**/build/**', 'coverage/**', 'reports/**', '.stryker-tmp/**',
       'test-results/**', 'playwright-report/**', 'packages/sim-core/test/fixtures/lint/**',
     ],
   },

@@ -136,11 +136,17 @@ export function unwrapEnvelope(file: Uint8Array): Envelope {
   return { stored, gzip: (flags & FLAG_GZIP) !== 0, rawLength: dv.getUint32(12, true), rawChecksum: dv.getUint32(16, true) };
 }
 
-export async function saveGame(kernel: Kernel, meta: SaveMeta, compressor: Compressor | null): Promise<Uint8Array> {
+export async function saveGame(
+  kernel: Kernel,
+  meta: SaveMeta,
+  compressor: Compressor | null,
+  options: Pick<LoadOptions, 'maxRawBytes'> = {},
+): Promise<Uint8Array> {
   if (meta.gameVersion.length > MAX_GAME_VERSION_LENGTH) throw new RangeError(`gameVersion longer than ${MAX_GAME_VERSION_LENGTH}`);
+  const maxRaw = options.maxRawBytes ?? DEFAULT_MAX_RAW_BYTES;
   const payload: SavePayload = { schemaVersion: SAVE_SCHEMA_VERSION, gameVersion: meta.gameVersion, kernel: kernel.snapshot() };
   const raw = encodeCanonical(payload);
-  if (raw.length > DEFAULT_MAX_RAW_BYTES) throw new RangeError(`save payload of ${raw.length} bytes exceeds ${DEFAULT_MAX_RAW_BYTES}`);
+  if (raw.length > maxRaw) throw new RangeError(`save payload of ${raw.length} bytes exceeds ${maxRaw}`);
   const stored = compressor ? await compressor.compress(raw) : raw;
   return wrapEnvelope(raw, stored, compressor !== null);
 }

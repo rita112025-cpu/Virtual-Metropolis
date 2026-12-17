@@ -1,0 +1,303 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\github\\Virtual Metropolis\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "D:\\github\\Virtual Metropolis\\playwright.config.ts",
+    "rootDir": "D:/github/Virtual Metropolis/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/github/Virtual Metropolis/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/github/Virtual Metropolis/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "D:/github/Virtual Metropolis/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/github/Virtual Metropolis/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "D:/github/Virtual Metropolis/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/github/Virtual Metropolis/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\Virtual Metropolis\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\github\\Virtual Metropolis\\test\\e2e",
+        "snapshotDir": "D:\\github\\Virtual Metropolis\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4317",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\Virtual Metropolis\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "D:\\github\\Virtual Metropolis\\test\\e2e",
+        "snapshotDir": "D:\\github\\Virtual Metropolis\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4317",
+          "browserName": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\github\\Virtual Metropolis\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "D:\\github\\Virtual Metropolis\\test\\e2e",
+        "snapshotDir": "D:\\github\\Virtual Metropolis\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4317",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/e2e/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite test/e2e/determinism --port 4317 --strictPort --host 127.0.0.1 --bypass-lock",
+      "url": "http://127.0.0.1:4317",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "determinism.spec.ts",
+      "file": "determinism.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "result",
+                  "description": "{\"browserName\":\"chromium\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 355,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T06:28:29.985Z",
+                  "annotations": [
+                    {
+                      "type": "result",
+                      "description": "{\"browserName\":\"chromium\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "result",
+                  "description": "{\"browserName\":\"firefox\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T06:28:37.963Z",
+                  "annotations": [
+                    {
+                      "type": "result",
+                      "description": "{\"browserName\":\"firefox\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "result",
+                  "description": "{\"browserName\":\"webkit\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3672,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T06:28:56.923Z",
+                  "annotations": [
+                    {
+                      "type": "result",
+                      "description": "{\"browserName\":\"webkit\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7129d97822911463dd20-fe6addecc91ccb303a70",
+          "file": "determinism.spec.ts",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-13T06:28:26.033Z",
+    "duration": 38029.124,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
