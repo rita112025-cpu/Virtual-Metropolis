@@ -1,0 +1,23 @@
+$ npx playwright test
+# started 2026-12-13T06:28:23.699Z  HEAD df686e03df251d6feea1918aed45d36cf3912f3f  worktree fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311
+
+[WebServer] (node:22772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:21968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit (355ms)
+(node:20260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [firefox] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit (2.3s)
+(node:26736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [webkit] › test\e2e\determinism.spec.ts:11:1 › RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit (3.7s)
+
+  3 passed (38.0s)
+
+# ended 2026-12-13T06:29:04.119Z  exit 0

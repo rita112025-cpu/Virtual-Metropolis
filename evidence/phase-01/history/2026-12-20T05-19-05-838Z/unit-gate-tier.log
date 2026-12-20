@@ -1,0 +1,14 @@
+$ npx vitest run
+# started 2026-12-13T06:03:41.451Z  HEAD df686e03df251d6feea1918aed45d36cf3912f3f  worktree fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311
+
+
+ RUN  v5.1.2 D:/github/Virtual Metropolis
+
+
+ Test Files  24 passed (24)
+      Tests  453 passed (453)
+   Start at  14:03:43
+   Duration  25.82s (tests 92%, import 6%, transform 1%, worker 1%)
+
+
+# ended 2026-12-13T06:04:09.544Z  exit 0

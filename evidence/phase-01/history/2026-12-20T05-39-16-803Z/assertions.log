@@ -1,0 +1,7 @@
+$ node scripts/count-assertions.mjs --baseline docs/evidence/phase-01-assertions-baseline.json
+# started 2026-12-20T05:38:18.500Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f
+
+assertions: 993 in 35 test files
+ok: >= baseline 993
+
+# ended 2026-12-20T05:38:19.159Z  exit 0

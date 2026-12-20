@@ -16,13 +16,16 @@ const reportPath = resolve(args.find((a, i) => !a.startsWith('--') && i !== outI
 const report = JSON.parse(readFileSync(reportPath, 'utf8'));
 
 const STATUSES = ['Killed', 'Survived', 'NoCoverage', 'Timeout', 'CompileError', 'RuntimeError', 'Ignored', 'Pending'];
+const isLedger = (f) => /\/src\/kernel\/ledger[^/]*\.ts$/.test(f);
 const AREAS = [
   { name: 'sim-core (all)', match: () => true, threshold: 75 },
   { name: 'math/', match: (f) => f.includes('/src/math/'), threshold: 85 },
-  { name: 'kernel/ledger*', match: (f) => /\/src\/kernel\/ledger[^/]*\.ts$/.test(f), threshold: 85 },
+  { name: 'kernel/ledger*', match: isLedger, threshold: 85 },
+  { name: 'kernel/ (all files except ledger*)', match: (f) => f.includes('/src/kernel/') && !isLedger(f), threshold: 85 },
+  { name: 'kernel/ world.ts', match: (f) => f.endsWith('/src/kernel/world.ts'), threshold: 85 },
   { name: 'save/', match: (f) => f.includes('/src/save/'), threshold: 85 },
 ];
-const CRITICAL = (f) => f.includes('/src/save/') || /\/src\/kernel\/ledger[^/]*\.ts$/.test(f);
+const CRITICAL = (f) => f.includes('/src/save/') || f.includes('/src/kernel/');
 
 const norm = (p) => p.replace(/\\/g, '/');
 const count = () => Object.fromEntries(STATUSES.map((s) => [s, 0]));
@@ -81,7 +84,7 @@ out.push('', '## Files', '', '| File | Killed | Survived | NoCoverage | Timeout 
 for (const { file, c } of perFile) {
   out.push(`| ${file.replace(/^.*packages\/sim-core\//, '')} | ${c.Killed} | ${c.Survived} | ${c.NoCoverage} | ${c.Timeout} | ${c.CompileError + c.RuntimeError} | ${fmt(score(c))}% |`);
 }
-out.push('', `## Survived / NoCoverage in critical areas (save/, kernel/ledger*): ${critical.length}`, '');
+out.push('', `## Survived / NoCoverage in save/ and kernel/ (every file): ${critical.length}`, '');
 if (critical.length > 0) {
   out.push('| File:line:col | Status | Mutator | Original line | Replacement |', '|---|---|---|---|---|');
   for (const m of critical) {

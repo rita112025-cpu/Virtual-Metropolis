@@ -1,0 +1,9 @@
+$ npm run typecheck
+# started 2026-12-20T05:39:17.291Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 9b89809f2b8d5baaa02801db0f9bac49fba9b202f650a7b0bef5e9a877bdc69c
+
+
+> virtual-metropolis@0.1.0 typecheck
+> tsc -b packages/sim-core packages/sim-headless apps/web && tsc -p test/tsconfig.json
+
+
+# ended 2026-12-20T05:39:20.924Z  exit 0

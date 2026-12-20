@@ -12,7 +12,7 @@ import type { ReadDecl, WorldReader } from './system.js';
 export class WorldError extends Error {
   override readonly name = 'WorldError';
   constructor(
-    readonly code: 'undeclared-publish' | 'undeclared-read' | 'unpublished' | 'stale-read' | 'readonly-view' | 'not-owner' | 'bad-meta',
+    readonly code: 'undeclared-publish' | 'undeclared-read' | 'unpublished' | 'stale-read' | 'readonly-view' | 'bad-meta',
     message: string,
   ) {
     super(message);
@@ -110,7 +110,7 @@ export class World {
   private entry(owner: SystemId, field: string): Entry {
     const e = this.entries.get(key(owner, field));
     if (!e) throw new WorldError('undeclared-publish', `${owner} publishes undeclared field '${field}'`);
-    if (e.owner !== owner) throw new WorldError('not-owner', `${owner} cannot publish ${e.owner}.${field}`);
+    // The map key already includes the owner, so a system can only ever reach its own fields.
     return e;
   }
 

@@ -1,6 +1,6 @@
 $ node packages/sim-headless/build/bin.js bench --days 360 --repeat 5
-# started 2026-12-13T06:29:10.654Z  HEAD df686e03df251d6feea1918aed45d36cf3912f3f  worktree fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311
+# started 2026-12-20T06:28:00.607Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e
 
-{"command":"bench","systems":[],"days":360,"repeat":5,"msPerDayMedian":0.005245,"coefficientOfVariation":1.0021,"stateHash":"43843687","node":"v26.13.1","platform":"win32-x64"}
+{"command":"bench","systems":[],"days":360,"repeat":5,"msPerDayMedian":0.006718,"coefficientOfVariation":1.0722,"stateHash":"43843687","node":"v26.13.1","platform":"win32-x64"}
 
-# ended 2026-12-13T06:29:10.890Z  exit 0
+# ended 2026-12-20T06:28:00.840Z  exit 0

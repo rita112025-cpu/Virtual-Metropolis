@@ -12,11 +12,15 @@ import { loadGame, readPayload, saveGame, unwrapEnvelope, type Compressor } from
 import { encodeCanonical } from '../../../packages/sim-core/src/kernel/canonical.js';
 import { toySystems } from '../../../packages/sim-core/test/support/toy-systems.js';
 import { webGzip } from '../../../apps/web/src/platform/compression-web.js';
+import { goldenMismatches, type GoldenFile } from '../../golden/dmath-golden.js';
+import goldenJson from '../../golden/dmath-golden.json' with { type: 'json' };
 
 export interface DeterminismResult {
   readonly rngU32: string;
   readonly rngFloat: string;
   readonly dmath: Readonly<Record<string, string>>;
+  /** Entries where this engine's dmath output differs from the committed bit-exact table (must be empty). */
+  readonly goldenMismatches: readonly string[];
   readonly kernelHash: string;
   readonly rawPayloadHash: string;
   readonly resumedRawHash: string;
@@ -97,6 +101,7 @@ export async function computeDeterminism(compressor: Compressor = webGzip): Prom
     rngU32: hex(xxh32(new Uint8Array(u32.buffer))),
     rngFloat: hashF64(f),
     dmath,
+    goldenMismatches: goldenMismatches(goldenJson as unknown as GoldenFile),
     kernelHash,
     rawPayloadHash,
     resumedRawHash,

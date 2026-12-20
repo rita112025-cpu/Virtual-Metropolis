@@ -40,11 +40,20 @@ describe('FR-tech RNG: PCG32 correctness', () => {
 
 describe('FR-tech RNG: distributions', () => {
   it('nextFloat stays in [0, 1)', () => {
+    // One assertion on the extremes of 100,000 draws is exactly as strict as 100,000 assertions, and ~50x cheaper
+    // (a per-draw expect() made this a 1 s test, too slow to be safe under mutation instrumentation).
     const rng = Pcg32.fromSeed(1n, 2n);
+    let min = Number.POSITIVE_INFINITY;
+    let max = Number.NEGATIVE_INFINITY;
     for (let i = 0; i < 100_000; i++) {
       const v = rng.nextFloat();
-      expect(v >= 0 && v < 1).toBe(true);
+      if (v < min) min = v;
+      if (v > max) max = v;
     }
+    expect(min).toBeGreaterThanOrEqual(0);
+    expect(max).toBeLessThan(1);
+    expect(max).toBeGreaterThan(0.999); // the draws actually cover the range (not a constant)
+    expect(min).toBeLessThan(0.001);
   });
 
   // Acceptance (ROADMAP P1): 100 bins, 1e6 samples, >= 4 of 5 seeds at p = 0.01 -> gate tier.
@@ -113,22 +122,30 @@ describe('FR-tech RNG: distributions', () => {
     expect(rng.normal(10, 0) === 10).toBe(true);
   });
 
-  it.each([0.1, 5, 200])('poisson(%f) has mean ~lambda and variance ~lambda', (lambda) => {
-    const rng = Pcg32.fromSeed(17n, BigInt(Math.round(lambda * 10)));
-    const n = lambda > 100 ? 20_000 : 100_000;
-    let sum = 0;
-    let sq = 0;
-    for (let i = 0; i < n; i++) {
-      const v = rng.poisson(lambda);
-      sum += v;
-      sq += v * v;
-    }
-    const mean = sum / n;
-    const variance = sq / n - mean * mean;
-    // 5-sigma tolerance on the sample mean; variance within 5%.
-    expect(Math.abs(mean - lambda)).toBeLessThan(5 * Math.sqrt(lambda / n));
-    expect(Math.abs(variance - lambda) / lambda).toBeLessThan(0.05);
-  });
+  // lambda = 200 costs ~200 draws per sample: 20,000 samples was a ~1.9 s CPU-bound test, too slow under mutation
+  // instrumentation. ONLY that case is scaled down in the commit tier (2,000 samples), as a smoke test; the gate tier
+  // keeps 20,000 samples and the 5% variance bound.
+  for (const lambda of [0.1, 5, 200]) {
+    const smoke = lambda > 100 && TIER !== 'gate';
+    const n = lambda > 100 ? bySize(2_000, 20_000) : 100_000;
+    it(`poisson(${lambda}) has mean ~lambda and variance ~lambda (n=${n}${smoke ? ', smoke - not acceptance' : ''})`, () => {
+      const rng = Pcg32.fromSeed(17n, BigInt(Math.round(lambda * 10)));
+      let sum = 0;
+      let sq = 0;
+      for (let i = 0; i < n; i++) {
+        const v = rng.poisson(lambda);
+        sum += v;
+        sq += v * v;
+      }
+      const mean = sum / n;
+      const variance = sq / n - mean * mean;
+      // sd(sample mean) = sqrt(lambda / n);  relative sd(sample variance) = sqrt((1 / lambda + 2) / n) for Poisson.
+      // Acceptance bound on the variance is 5% or 5 sigma, whichever is stricter; the smoke run cannot resolve 5%.
+      const fiveSigma = 5 * Math.sqrt((1 / lambda + 2) / n);
+      expect(Math.abs(mean - lambda)).toBeLessThan(5 * Math.sqrt(lambda / n));
+      expect(Math.abs(variance - lambda) / lambda).toBeLessThan(smoke ? fiveSigma : Math.min(0.05, fiveSigma));
+    });
+  }
 
   it('poisson rejects invalid lambda and returns 0 for lambda = 0', () => {
     const rng = Pcg32.fromSeed(1n, 1n);
@@ -168,11 +185,13 @@ describe('FR-tech RNG: sub-streams', () => {
   });
 
   // Acceptance (ROADMAP P1, CHANGELOG A-002): n = 1e7, |r| < 0.002 (~6.3 sigma), gate tier only.
-  // Commit tier runs a smoke test: n = 1e6, |r| < 0.005 (~5 sigma). It is NOT the acceptance check.
-  const corrN = bySize(1_000_000, 10_000_000);
-  const corrBound = TIER === 'gate' ? 0.002 : 0.005;
+  // Commit tier is a SMOKE test, NOT the acceptance check: n = 1e5, |r| < 0.016. For independent streams
+  // sd(r) = 1/sqrt(n) = 0.00316, so 0.016 is ~5 sigma. It must stay far below the Stryker dry-run timeout:
+  // at n = 1e6 this test ran ~2 s normally but exceeded 60 s under mutation instrumentation (reviewer round 10).
+  const corrN = bySize(100_000, 10_000_000);
+  const corrBound = TIER === 'gate' ? 0.002 : 0.016;
 
-  it(`streams for different systems are uncorrelated (n=${corrN}, |r| < ${corrBound}, tier=${TIER})`, () => {
+  it(`streams for different systems are uncorrelated (n=${corrN}, |r| < ${corrBound}, tier=${TIER}${TIER === 'gate' ? ', acceptance' : ', smoke - not acceptance'})`, () => {
     const ids = ['terrain', 'population', 'economy', 'traffic'];
     const n = corrN;
     const rngs = ids.map((id) => deriveStream(123456789n, id));

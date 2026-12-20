@@ -4,6 +4,7 @@
     "noEmit": true,
     "composite": false,
     "declaration": false,
+    "resolveJsonModule": true,
     "types": ["node"]
   },
   "include": ["**/*.ts"]

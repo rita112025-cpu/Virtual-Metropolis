@@ -1,0 +1,3218 @@
+$ npx stryker run
+# started 2026-12-20T05:20:21.270Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f
+
+[32m13:20:23 (20064) INFO ProjectReader[39m Found 15 of 252 file(s) to be mutated.
+[32m13:20:24 (20064) INFO Instrumenter[39m Instrumented 15 source file(s) with 2947 mutant(s)
+[32m13:20:25 (20064) INFO ConcurrencyTokenProvider[39m Creating 8 test runner process(es).
+[32m13:20:25 (20064) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m13:20:26 (20064) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m13:21:41 (20064) INFO DryRunExecutor[39m Initial test run succeeded. Ran 494 tests in 1 minute and 15 seconds (net 69434.64379999989 ms, overhead 5700.356200000111 ms).
+[33m13:21:41 (20064) WARN MutantTestPlanner[39m Detected 641 static mutants (22% of total) that are estimated to take 87% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+Mutation testing 0% (elapsed: <1m, remaining: ~28m) 51/2947 tested (1 survived, 0 timed out)
+[33m13:21:57 (20064) WARN ChildProcessProxy[39m Child process [pid 23224] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 1 tests
+	{ seed: 31, path: "0:0", endOnFailure: true }
+	Counterexample: [0]
+	Shrunk 1 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf(0, 0, 0, 0): component out of range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:143:150
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 29 tests
+	{ seed: 31, path: "28:0", endOnFailure: true }
+	Counterexample: [0]
+	Shrunk 1 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf(0, 0, 0, 0): component out of range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:143:150
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:65 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > rejects invalid ticks and components
+	AssertionError: expected function to throw an error, but it didn't
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:68:70
+	     66|     for (const t of [-1, 0.5, Number.NaN, Number.MAX_SAFE_INTEGER + 1]…
+	     67|     const bad: Array<[number, number, number, number]> = [[-1, 0, 0, 0…
+	     68|     for (const [y, m, d, h] of bad) expect(() => tickOf(y, m, d, h)).t…
+	       |                                                                      ^
+	     69|     expect(() => tickOf(Number.MAX_SAFE_INTEGER, 0, 0, 0)).toThrow(Cal…
+	     70|   });
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 2 tests
+	{ seed: 31, path: "1:1:0:0:0:0:0:0:0:0:1:4:0:1:0:0:0", endOnFailure: true }
+	Counterexample: [8640]
+	Shrunk 16 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf: result exceeds the safe-integer range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:145:198
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:25 > calendar errors > tickOf accepts exactly the legal range of every component and refuses one step outside it
+	AssertionError: expected '' to be 'tickOf: result exceeds the safe-integ…' // Object.is equality
+	
+	- Expected
+	+ Received
+	
+	- tickOf: result exceeds the safe-integer range
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:39:77
+	     37|       expect(failure(() => tickOf(...a)).message, JSON.stringify(a)).t…
+	     38|     }
+	     39|     expect(failure(() => tickOf(Number.MAX_SAFE_INTEGER, 0, 0, 0)).mes…
+	       |                                                                             ^
+	     40|   });
+	     41|
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 5 skipped) 312ms
+	   ❯ scheduler (ROADMAP P1: calls per cadence in one year) (6)
+	     × runs 8,640 / 2,160 / 360 / 12 / 1 times in one year; onDemand cannot be scheduled 119ms
+	
+	 Test Files  1 failed | 3 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 21 passed | 10 skipped (36)
+	   Start at  13:21:51
+	   Duration  528ms (tests 96%, import 3%, setup 1%)
+	
+	    Isolate  7 workers spawned · ~139ms startup each (spawn + environment, per file)
+	             at least ~835ms faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 146ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 2ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:52
+	   Duration  367ms (tests 70%, import 21%, setup 5%, worker 4%)
+	
+	    Isolate  8 workers spawned · ~139ms startup each (spawn + environment, per file)
+	             at least ~972ms faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 162ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 3ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:52
+	   Duration  387ms (tests 72%, import 19%, setup 6%, worker 3%)
+	
+	    Isolate  9 workers spawned · ~139ms startup each (spawn + environment, per file)
+	             at least ~1.11s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 150ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 2ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:52
+	   Duration  361ms (tests 70%, import 21%, setup 5%, worker 3%)
+	
+	    Isolate  10 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.24s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 15ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 10ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  240ms (import 56%, tests 18%, setup 16%, worker 8%, transform 1%)
+	
+	    Isolate  11 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.38s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 14ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 9ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  240ms (import 57%, tests 17%, setup 16%, worker 8%, transform 1%)
+	
+	    Isolate  12 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.52s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 13ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 9ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  244ms (import 57%, tests 17%, setup 16%, worker 9%, transform 1%)
+	
+	    Isolate  13 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.66s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 13ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  240ms (import 55%, tests 20%, setup 15%, worker 9%, transform 1%)
+	
+	    Isolate  14 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.79s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 192ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 3ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:54
+	   Duration  412ms (tests 74%, import 17%, setup 6%, worker 3%)
+	
+	    Isolate  15 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.93s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 18ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 13ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:54
+	   Duration  248ms (import 54%, tests 21%, setup 14%, worker 9%, transform 1%)
+	
+	    Isolate  16 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~2.06s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 5 skipped) 14ms
+	   ❯ calendar errors (3)
+	     × tickOf accepts exactly the legal range of every component and refuses one step outside it 8ms
+	
+	 Test Files  1 failed | 1 passed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 17 skipped (19)
+	   Start at  13:21:54
+	   Duration  440ms (import 48%, setup 21%, tests 18%, worker 10%, transform 2%)
+	
+	    Isolate  18 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~2.34s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ChildProcessCrashedError: Child process [pid 23224] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 1 tests
+	{ seed: 31, path: "0:0", endOnFailure: true }
+	Counterexample: [0]
+	Shrunk 1 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf(0, 0, 0, 0): component out of range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:143:150
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 29 tests
+	{ seed: 31, path: "28:0", endOnFailure: true }
+	Counterexample: [0]
+	Shrunk 1 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf(0, 0, 0, 0): component out of range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:143:150
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:65 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > rejects invalid ticks and components
+	AssertionError: expected function to throw an error, but it didn't
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:68:70
+	     66|     for (const t of [-1, 0.5, Number.NaN, Number.MAX_SAFE_INTEGER + 1]…
+	     67|     const bad: Array<[number, number, number, number]> = [[-1, 0, 0, 0…
+	     68|     for (const [y, m, d, h] of bad) expect(() => tickOf(y, m, d, h)).t…
+	       |                                                                      ^
+	     69|     expect(() => tickOf(Number.MAX_SAFE_INTEGER, 0, 0, 0)).toThrow(Cal…
+	     70|   });
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 2 tests
+	{ seed: 31, path: "1:1:0:0:0:0:0:0:0:0:1:4:0:1:0:0:0", endOnFailure: true }
+	Counterexample: [8640]
+	Shrunk 16 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf: result exceeds the safe-integer range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:145:198
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:25 > calendar errors > tickOf accepts exactly the legal range of every component and refuses one step outside it
+	AssertionError: expected '' to be 'tickOf: result exceeds the safe-integ…' // Object.is equality
+	
+	- Expected
+	+ Received
+	
+	- tickOf: result exceeds the safe-integer range
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:39:77
+	     37|       expect(failure(() => tickOf(...a)).message, JSON.stringify(a)).t…
+	     38|     }
+	     39|     expect(failure(() => tickOf(Number.MAX_SAFE_INTEGER, 0, 0, 0)).mes…
+	       |                                                                             ^
+	     40|   });
+	     41|
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 5 skipped) 312ms
+	   ❯ scheduler (ROADMAP P1: calls per cadence in one year) (6)
+	     × runs 8,640 / 2,160 / 360 / 12 / 1 times in one year; onDemand cannot be scheduled 119ms
+	
+	 Test Files  1 failed | 3 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 21 passed | 10 skipped (36)
+	   Start at  13:21:51
+	   Duration  528ms (tests 96%, import 3%, setup 1%)
+	
+	    Isolate  7 workers spawned · ~139ms startup each (spawn + environment, per file)
+	             at least ~835ms faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 146ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 2ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:52
+	   Duration  367ms (tests 70%, import 21%, setup 5%, worker 4%)
+	
+	    Isolate  8 workers spawned · ~139ms startup each (spawn + environment, per file)
+	             at least ~972ms faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 162ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 3ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:52
+	   Duration  387ms (tests 72%, import 19%, setup 6%, worker 3%)
+	
+	    Isolate  9 workers spawned · ~139ms startup each (spawn + environment, per file)
+	             at least ~1.11s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 150ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 2ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:52
+	   Duration  361ms (tests 70%, import 21%, setup 5%, worker 3%)
+	
+	    Isolate  10 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.24s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 15ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 10ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  240ms (import 56%, tests 18%, setup 16%, worker 8%, transform 1%)
+	
+	    Isolate  11 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.38s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 14ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 9ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  240ms (import 57%, tests 17%, setup 16%, worker 8%, transform 1%)
+	
+	    Isolate  12 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.52s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 13ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 9ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  244ms (import 57%, tests 17%, setup 16%, worker 9%, transform 1%)
+	
+	    Isolate  13 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.66s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 13ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:53
+	   Duration  240ms (import 55%, tests 20%, setup 15%, worker 9%, transform 1%)
+	
+	    Isolate  14 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.79s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 192ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × rejects invalid ticks and components 3ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 11 skipped (13)
+	   Start at  13:21:54
+	   Duration  412ms (tests 74%, import 17%, setup 6%, worker 3%)
+	
+	    Isolate  15 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~1.93s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 18ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 13ms
+	
+	 Test Files  1 failed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 11 skipped (13)
+	   Start at  13:21:54
+	   Duration  248ms (import 54%, tests 21%, setup 14%, worker 9%, transform 1%)
+	
+	    Isolate  16 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~2.06s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 5 skipped) 14ms
+	   ❯ calendar errors (3)
+	     × tickOf accepts exactly the legal range of every component and refuses one step outside it 8ms
+	
+	 Test Files  1 failed | 1 passed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 17 skipped (19)
+	   Start at  13:21:54
+	   Duration  440ms (import 48%, setup 21%, tests 18%, worker 10%, transform 2%)
+	
+	    Isolate  18 workers spawned · ~138ms startup each (spawn + environment, per file)
+	             at least ~2.34s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	
+    at ChildProcess.handleUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:180:31)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:334:5) {
+  innerError: undefined,
+  pid: 23224,
+  exitCode: 1,
+  signal: null
+}
+[33m13:21:57 (20064) WARN ChildProcessProxy[39m Child process [pid 20320] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	AssertionError: expected [ 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 ] to deeply equal [ +0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5 ]
+	
+	- Expected
+	+ Received
+	
+	  [
+	-   0,
+	-   1,
+	-   1,
+	-   2,
+	-   2,
+	-   3,
+	-   3,
+	-   4,
+	-   4,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	    5,
+	    5,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:44:70
+	     42|   it('band boundaries: each band starts exactly at its hour and contai…
+	     43|     const bandOfHour = (h: number): number => calendarOf(h).band;
+	     44|     expect([5, 6, 7, 8, 11, 12, 16, 17, 19, 20, 23].map(bandOfHour)).t…
+	       |                                                                      ^
+	     45|   });
+	     46| });
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:62 > schedule errors and onDemand > isDue is false for onDemand at every kind of instant, and true/false per cadence otherwise
+	AssertionError: expected [ Array(9) ] to deeply equal [ Array(9) ]
+	
+	- Expected
+	+ Received
+	
+	@@ -5,7 +5,7 @@
+	    true,
+	    false,
+	    true,
+	    false,
+	    true,
+	-   false,
+	+   true,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:67:191
+	     65|     for (const cal of [yearStart, midDay]) expect(isDue('onDemand', ca…
+	     66|     const due = (c: Cadence, t: number): boolean => isDue(c, calendarO…
+	     67|     expect([due('tick', 7), due('band', 6), due('band', 7), due('daily…
+	       |                                                                                                                                                                                               ^
+	     68|       true, true, false, true, false, true, false, true, false,
+	     69|     ]);
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 1 tests
+	{ seed: 31, path: "0:1:0:0:0", endOnFailure: true }
+	Counterexample: [1]
+	Shrunk 4 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf(0, 0, 0.08333333333333333, 1): component out of range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:143:150
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 6 tests
+	{ seed: 31, path: "5:1:0:0:0:0:0:0:0:0:0:0:0:0:1:1:3:0", endOnFailure: true }
+	Counterexample: [720]
+	Shrunk 17 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf: result exceeds the safe-integer range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:145:198
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:55 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > assigns hours to bands and cost regimes
+	AssertionError: expected [ undefined, undefined, …(4) ] to deeply equal [ 2, +0, 2, 2, 1, 2 ]
+	
+	- Expected
+	+ Received
+	
+	  [
+	-   2,
+	-   0,
+	-   2,
+	-   2,
+	-   1,
+	-   2,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:60:54
+	     58|     const starts = Array.from({ length: 24 }, (_, h) => h).filter((h) …
+	     59|     expect(starts).toEqual([...BAND_START_HOURS]);
+	     60|     expect([0, 1, 2, 3, 4, 5].map(costRegimeOfBand)).toEqual([
+	       |                                                      ^
+	     61|       CostRegime.OFF, CostRegime.AM, CostRegime.OFF, CostRegime.OFF, C…
+	     62|     ]);
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:55 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > assigns hours to bands and cost regimes
+	AssertionError: expected [ 2, +0, 2, 2, 2, 2 ] to deeply equal [ 2, +0, 2, 2, 1, 2 ]
+	
+	- Expected
+	+ Received
+	
+	  [
+	    2,
+	    0,
+	    2,
+	    2,
+	-   1,
+	+   2,
+	    2,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:60:54
+	     58|     const starts = Array.from({ length: 24 }, (_, h) => h).filter((h) …
+	     59|     expect(starts).toEqual([...BAND_START_HOURS]);
+	     60|     expect([0, 1, 2, 3, 4, 5].map(costRegimeOfBand)).toEqual([
+	       |                                                      ^
+	     61|       CostRegime.OFF, CostRegime.AM, CostRegime.OFF, CostRegime.OFF, C…
+	     62|     ]);
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 9ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 4ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 15 skipped (19)
+	   Start at  13:21:43
+	   Duration  211ms (import 50%, setup 21%, tests 13%, worker 11%, transform 4%)
+	
+	    Isolate  9 workers spawned · ~135ms startup each (spawn + environment, per file)
+	             at least ~1.08s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 8ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 3ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 15 skipped (19)
+	   Start at  13:21:44
+	   Duration  202ms (import 50%, setup 22%, tests 13%, worker 11%, transform 4%)
+	
+	    Isolate  10 workers spawned · ~135ms startup each (spawn + environment, per file)
+	             at least ~1.21s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 12ms
+	   ❯ schedule errors and onDemand (3)
+	     × isDue is false for onDemand at every kind of instant, and true/false per cadence otherwise 2ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 3 passed | 15 skipped (19)
+	   Start at  13:21:44
+	   Duration  175ms (import 48%, setup 21%, tests 17%, worker 10%, transform 4%)
+	
+	    Isolate  11 workers spawned · ~133ms startup each (spawn + environment, per file)
+	             at least ~1.33s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 8ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 3ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 15 skipped (19)
+	   Start at  13:21:44
+	   Duration  197ms (import 49%, setup 22%, tests 13%, worker 11%, transform 4%)
+	
+	    Isolate  12 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.45s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 5 skipped) 12ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 7ms
+	
+	 Test Files  1 failed | 1 passed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 17 skipped (19)
+	   Start at  13:21:44
+	   Duration  202ms (import 49%, setup 21%, tests 15%, worker 10%, transform 4%)
+	
+	    Isolate  13 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.58s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 4 skipped) 16ms
+	   ❯ calendar errors (3)
+	     × band boundaries: each band starts exactly at its hour and contains the hours up to the next start 11ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 16 skipped (19)
+	   Start at  13:21:44
+	   Duration  212ms (import 47%, setup 21%, tests 18%, worker 10%, transform 4%)
+	
+	    Isolate  14 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.71s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 4 skipped) 16ms
+	   ❯ schedule errors and onDemand (3)
+	     × isDue is false for onDemand at every kind of instant, and true/false per cadence otherwise 8ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 2 passed | 16 skipped (19)
+	   Start at  13:21:45
+	   Duration  214ms (import 47%, setup 21%, tests 19%, worker 10%, transform 4%)
+	
+	    Isolate  15 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.85s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 5 skipped) 16ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 11ms
+	
+	 Test Files  1 failed | 4 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 20 passed | 14 skipped (42)
+	   Start at  13:21:45
+	   Duration  9.20s (tests 96%, import 3%, setup 1%)
+	
+	    Isolate  20 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.50s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 13ms
+	
+	 Test Files  1 failed | 1 passed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 2 passed | 15 skipped (19)
+	   Start at  13:21:54
+	   Duration  242ms (import 46%, tests 21%, setup 20%, worker 10%, transform 2%)
+	
+	    Isolate  21 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.64s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 12 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × assigns hours to bands and cost regimes 12ms
+	
+	 Test Files  1 failed (1)
+	   Affected  1 of 1 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 12 skipped (13)
+	   Start at  13:21:54
+	   Duration  239ms (import 52%, tests 20%, setup 18%, worker 9%, transform 1%)
+	
+	    Isolate  22 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.77s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 12 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × assigns hours to bands and cost regimes 12ms
+	
+	 Test Files  1 failed (1)
+	   Affected  1 of 1 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 12 skipped (13)
+	   Start at  13:21:55
+	   Duration  229ms (import 55%, tests 20%, setup 15%, worker 8%, transform 1%)
+	
+	    Isolate  23 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.90s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ChildProcessCrashedError: Child process [pid 20320] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	AssertionError: expected [ 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 ] to deeply equal [ +0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5 ]
+	
+	- Expected
+	+ Received
+	
+	  [
+	-   0,
+	-   1,
+	-   1,
+	-   2,
+	-   2,
+	-   3,
+	-   3,
+	-   4,
+	-   4,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	+   5,
+	    5,
+	    5,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:44:70
+	     42|   it('band boundaries: each band starts exactly at its hour and contai…
+	     43|     const bandOfHour = (h: number): number => calendarOf(h).band;
+	     44|     expect([5, 6, 7, 8, 11, 12, 16, 17, 19, 20, 23].map(bandOfHour)).t…
+	       |                                                                      ^
+	     45|   });
+	     46| });
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:62 > schedule errors and onDemand > isDue is false for onDemand at every kind of instant, and true/false per cadence otherwise
+	AssertionError: expected [ Array(9) ] to deeply equal [ Array(9) ]
+	
+	- Expected
+	+ Received
+	
+	@@ -5,7 +5,7 @@
+	    true,
+	    false,
+	    true,
+	    false,
+	    true,
+	-   false,
+	+   true,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts:67:191
+	     65|     for (const cal of [yearStart, midDay]) expect(isDue('onDemand', ca…
+	     66|     const due = (c: Cadence, t: number): boolean => isDue(c, calendarO…
+	     67|     expect([due('tick', 7), due('band', 6), due('band', 7), due('daily…
+	       |                                                                                                                                                                                               ^
+	     68|       true, true, false, true, false, true, false, true, false,
+	     69|     ]);
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 1 tests
+	{ seed: 31, path: "0:1:0:0:0", endOnFailure: true }
+	Counterexample: [1]
+	Shrunk 4 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf(0, 0, 0.08333333333333333, 1): component out of range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:143:150
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:28 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property)
+	Error: Property failed after 6 tests
+	{ seed: 31, path: "5:1:0:0:0:0:0:0:0:0:0:0:0:0:1:1:3:0", endOnFailure: true }
+	Counterexample: [720]
+	Shrunk 17 time(s)
+	
+	Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+	 ❯ buildError ../../node_modules/fast-check/lib/fast-check.js:2497:16
+	 ❯ throwIfFailed ../../node_modules/fast-check/lib/fast-check.js:2504:8
+	 ❯ reportRunDetails ../../node_modules/fast-check/lib/fast-check.js:2520:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2711:53
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	     27| describe('calendar (ADR-001: 1 tick = 1 hour, 360-day year)', () => {
+	     28|   it('decomposes ticks and round-trips through tickOf (property)', () …
+	     29|     fc.assert(
+	       |        ^
+	     30|       fc.property(fc.integer({ min: 0, max: 100 * TICKS_PER_YEAR * 10 …
+	     31|         const c = calendarOf(t);
+	
+	Caused by: CalendarError: tickOf: result exceeds the safe-integer range
+	 ❯ tickOf packages/sim-core/src/kernel/calendar.ts:145:198
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:33:11
+	 ❯ Property.predicate ../../node_modules/fast-check/lib/fast-check.js:1379:99
+	 ❯ Property.run ../../node_modules/fast-check/lib/fast-check.js:1348:24
+	 ❯ propertyExecution ../../node_modules/fast-check/lib/fast-check.js:2589:23
+	 ❯ run ../../node_modules/fast-check/lib/fast-check.js:2685:91
+	 ❯ runIt ../../node_modules/fast-check/lib/fast-check.js:2582:15
+	 ❯ check ../../node_modules/fast-check/lib/fast-check.js:2701:14
+	 ❯ Module.assert ../../node_modules/fast-check/lib/fast-check.js:2706:14
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:29:8
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:55 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > assigns hours to bands and cost regimes
+	AssertionError: expected [ undefined, undefined, …(4) ] to deeply equal [ 2, +0, 2, 2, 1, 2 ]
+	
+	- Expected
+	+ Received
+	
+	  [
+	-   2,
+	-   0,
+	-   2,
+	-   2,
+	-   1,
+	-   2,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	+   undefined,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:60:54
+	     58|     const starts = Array.from({ length: 24 }, (_, h) => h).filter((h) …
+	     59|     expect(starts).toEqual([...BAND_START_HOURS]);
+	     60|     expect([0, 1, 2, 3, 4, 5].map(costRegimeOfBand)).toEqual([
+	       |                                                      ^
+	     61|       CostRegime.OFF, CostRegime.AM, CostRegime.OFF, CostRegime.OFF, C…
+	     62|     ]);
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	
+	⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+	
+	 FAIL  packages/sim-core/test/unit/schedule.test.ts:55 > calendar (ADR-001: 1 tick = 1 hour, 360-day year) > assigns hours to bands and cost regimes
+	AssertionError: expected [ 2, +0, 2, 2, 2, 2 ] to deeply equal [ 2, +0, 2, 2, 1, 2 ]
+	
+	- Expected
+	+ Received
+	
+	  [
+	    2,
+	    0,
+	    2,
+	    2,
+	-   1,
+	+   2,
+	    2,
+	  ]
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts:60:54
+	     58|     const starts = Array.from({ length: 24 }, (_, h) => h).filter((h) …
+	     59|     expect(starts).toEqual([...BAND_START_HOURS]);
+	     60|     expect([0, 1, 2, 3, 4, 5].map(costRegimeOfBand)).toEqual([
+	       |                                                      ^
+	     61|       CostRegime.OFF, CostRegime.AM, CostRegime.OFF, CostRegime.OFF, C…
+	     62|     ]);
+	
+	⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+	
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 9ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 4ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 15 skipped (19)
+	   Start at  13:21:43
+	   Duration  211ms (import 50%, setup 21%, tests 13%, worker 11%, transform 4%)
+	
+	    Isolate  9 workers spawned · ~135ms startup each (spawn + environment, per file)
+	             at least ~1.08s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 8ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 3ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 15 skipped (19)
+	   Start at  13:21:44
+	   Duration  202ms (import 50%, setup 22%, tests 13%, worker 11%, transform 4%)
+	
+	    Isolate  10 workers spawned · ~135ms startup each (spawn + environment, per file)
+	             at least ~1.21s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 12ms
+	   ❯ schedule errors and onDemand (3)
+	     × isDue is false for onDemand at every kind of instant, and true/false per cadence otherwise 2ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 3 passed | 15 skipped (19)
+	   Start at  13:21:44
+	   Duration  175ms (import 48%, setup 21%, tests 17%, worker 10%, transform 4%)
+	
+	    Isolate  11 workers spawned · ~133ms startup each (spawn + environment, per file)
+	             at least ~1.33s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 3 skipped) 8ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 3ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 15 skipped (19)
+	   Start at  13:21:44
+	   Duration  197ms (import 49%, setup 22%, tests 13%, worker 11%, transform 4%)
+	
+	    Isolate  12 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.45s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 5 skipped) 12ms
+	   ❯ calendar errors (3)
+	     × calendarOf names the bad tick 7ms
+	
+	 Test Files  1 failed | 1 passed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 17 skipped (19)
+	   Start at  13:21:44
+	   Duration  202ms (import 49%, setup 21%, tests 15%, worker 10%, transform 4%)
+	
+	    Isolate  13 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.58s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 4 skipped) 16ms
+	   ❯ calendar errors (3)
+	     × band boundaries: each band starts exactly at its hour and contains the hours up to the next start 11ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 1 passed | 16 skipped (19)
+	   Start at  13:21:44
+	   Duration  212ms (import 47%, setup 21%, tests 18%, worker 10%, transform 4%)
+	
+	    Isolate  14 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.71s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/calendar-schedule-contracts.test.ts (6 tests | 1 failed | 4 skipped) 16ms
+	   ❯ schedule errors and onDemand (3)
+	     × isDue is false for onDemand at every kind of instant, and true/false per cadence otherwise 8ms
+	
+	 Test Files  1 failed | 1 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 2 passed | 16 skipped (19)
+	   Start at  13:21:45
+	   Duration  214ms (import 47%, setup 21%, tests 19%, worker 10%, transform 4%)
+	
+	    Isolate  15 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~1.85s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 5 skipped) 16ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 11ms
+	
+	 Test Files  1 failed | 4 passed (9)
+	   Affected  9 of 9 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 20 passed | 14 skipped (42)
+	   Start at  13:21:45
+	   Duration  9.20s (tests 96%, import 3%, setup 1%)
+	
+	    Isolate  20 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.50s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 11 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × decomposes ticks and round-trips through tickOf (property) 13ms
+	
+	 Test Files  1 failed | 1 passed (2)
+	   Affected  2 of 2 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 2 passed | 15 skipped (19)
+	   Start at  13:21:54
+	   Duration  242ms (import 46%, tests 21%, setup 20%, worker 10%, transform 2%)
+	
+	    Isolate  21 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.64s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 12 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × assigns hours to bands and cost regimes 12ms
+	
+	 Test Files  1 failed (1)
+	   Affected  1 of 1 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 12 skipped (13)
+	   Start at  13:21:54
+	   Duration  239ms (import 52%, tests 20%, setup 18%, worker 9%, transform 1%)
+	
+	    Isolate  22 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.77s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ❯ packages/sim-core/test/unit/schedule.test.ts (13 tests | 1 failed | 12 skipped) 17ms
+	   ❯ calendar (ADR-001: 1 tick = 1 hour, 360-day year) (4)
+	     × assigns hours to bands and cost regimes 12ms
+	
+	 Test Files  1 failed (1)
+	   Affected  1 of 1 test files (related to packages/sim-core/src/kernel/calendar.ts)
+	      Tests  1 failed | 12 skipped (13)
+	   Start at  13:21:55
+	   Duration  229ms (import 55%, tests 20%, setup 15%, worker 8%, transform 1%)
+	
+	    Isolate  23 workers spawned · ~132ms startup each (spawn + environment, per file)
+	             at least ~2.90s faster with isolate: false — reuses workers across files instead of one per file
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	
+    at ChildProcess.handleUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:180:31)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:334:5) {
+  innerError: undefined,
+  pid: 20320,
+  exitCode: 1,
+  signal: null
+}
+[33m13:22:00 (20064) WARN ChildProcessProxy[39m Child process [pid 1348] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ChildProcessCrashedError: Child process [pid 1348] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	
+    at ChildProcess.handleUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:180:31)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:334:5) {
+  innerError: undefined,
+  pid: 1348,
+  exitCode: 1,
+  signal: null
+}
+[33m13:22:00 (20064) WARN ChildProcessProxy[39m Child process [pid 34440] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	 ChildProcessCrashedError: Child process [pid 34440] exited unexpectedly with exit code 1 (without signal). Last part of stdout and stderr was:
+	node:events:505
+	    throw er; // Unhandled 'error' event
+	    ^
+	
+	Error: Worker exited unexpectedly with exit code 1 during started state while running test file D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82/test/integration/compression.test.ts
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	Emitted 'error' event at:
+	    at Worker.emitUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22)
+	    at Worker.emit (node:events:514:20)
+	    at [kOnExit] (node:internal/worker:405:10)
+	    at Worker.<computed>.onexit (node:internal/worker:299:20)
+	
+	Node.js v26.13.1
+	
+	
+	 RUN  v5.1.2 D:/github/Virtual Metropolis/.stryker-tmp/sandbox-kigW82
+	
+	
+    at ChildProcess.handleUnexpectedExit (file:///D:/github/Virtual%20Metropolis/node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:180:31)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:334:5) {
+  innerError: undefined,
+  pid: 34440,
+  exitCode: 1,
+  signal: null
+}
+Mutation testing 0% (elapsed: <1m, remaining: ~48m) 120/2947 tested (1 survived, 1 timed out)
+Mutation testing 1% (elapsed: <1m, remaining: ~27m) 229/2947 tested (10 survived, 3 timed out)
+Mutation testing 2% (elapsed: <1m, remaining: ~26m) 358/2947 tested (18 survived, 4 timed out)
+Mutation testing 2% (elapsed: <1m, remaining: ~27m) 450/2947 tested (20 survived, 4 timed out)
+Mutation testing 3% (elapsed: ~1m, remaining: ~25m) 486/2947 tested (20 survived, 10 timed out)
+Mutation testing 4% (elapsed: ~1m, remaining: ~27m) 532/2947 tested (20 survived, 10 timed out)
+Mutation testing 4% (elapsed: ~1m, remaining: ~27m) 637/2947 tested (22 survived, 11 timed out)
+Mutation testing 5% (elapsed: ~1m, remaining: ~26m) 736/2947 tested (22 survived, 12 timed out)
+Mutation testing 5% (elapsed: ~1m, remaining: ~29m) 842/2947 tested (30 survived, 13 timed out)
+Mutation testing 5% (elapsed: ~1m, remaining: ~29m) 923/2947 tested (31 survived, 15 timed out)
+Mutation testing 6% (elapsed: ~2m, remaining: ~29m) 1054/2947 tested (31 survived, 16 timed out)
+Mutation testing 6% (elapsed: ~2m, remaining: ~29m) 1197/2947 tested (34 survived, 17 timed out)
+Mutation testing 7% (elapsed: ~2m, remaining: ~28m) 1306/2947 tested (36 survived, 17 timed out)
+Mutation testing 8% (elapsed: ~2m, remaining: ~28m) 1462/2947 tested (39 survived, 19 timed out)
+Mutation testing 8% (elapsed: ~2m, remaining: ~27m) 1522/2947 tested (42 survived, 19 timed out)
+Mutation testing 9% (elapsed: ~2m, remaining: ~28m) 1543/2947 tested (43 survived, 20 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~29m) 1703/2947 tested (53 survived, 24 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~30m) 1931/2947 tested (62 survived, 24 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~31m) 2029/2947 tested (67 survived, 24 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~33m) 2030/2947 tested (67 survived, 24 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~34m) 2030/2947 tested (67 survived, 24 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~36m) 2030/2947 tested (67 survived, 24 timed out)
+Mutation testing 9% (elapsed: ~4m, remaining: ~37m) 2030/2947 tested (67 survived, 24 timed out)
+Mutation testing 9% (elapsed: ~4m, remaining: ~39m) 2031/2947 tested (67 survived, 25 timed out)
+Mutation testing 9% (elapsed: ~4m, remaining: ~40m) 2033/2947 tested (67 survived, 26 timed out)
+Mutation testing 9% (elapsed: ~4m, remaining: ~42m) 2035/2947 tested (67 survived, 26 timed out)
+Mutation testing 9% (elapsed: ~4m, remaining: ~43m) 2036/2947 tested (67 survived, 27 timed out)
+Mutation testing 9% (elapsed: ~4m, remaining: ~44m) 2042/2947 tested (67 survived, 32 timed out)
+Mutation testing 10% (elapsed: ~5m, remaining: ~44m) 2051/2947 tested (67 survived, 32 timed out)
+Mutation testing 10% (elapsed: ~5m, remaining: ~44m) 2061/2947 tested (67 survived, 32 timed out)
+Mutation testing 10% (elapsed: ~5m, remaining: ~45m) 2065/2947 tested (68 survived, 33 timed out)
+Mutation testing 10% (elapsed: ~5m, remaining: ~45m) 2075/2947 tested (68 survived, 33 timed out)
+Mutation testing 10% (elapsed: ~5m, remaining: ~46m) 2086/2947 tested (68 survived, 35 timed out)
+Mutation testing 11% (elapsed: ~5m, remaining: ~46m) 2092/2947 tested (68 survived, 35 timed out)
+Mutation testing 11% (elapsed: ~6m, remaining: ~47m) 2094/2947 tested (68 survived, 35 timed out)
+Mutation testing 11% (elapsed: ~6m, remaining: ~46m) 2129/2947 tested (68 survived, 36 timed out)
+Mutation testing 12% (elapsed: ~6m, remaining: ~44m) 2182/2947 tested (68 survived, 36 timed out)
+Mutation testing 12% (elapsed: ~6m, remaining: ~43m) 2248/2947 tested (69 survived, 36 timed out)
+Mutation testing 13% (elapsed: ~6m, remaining: ~43m) 2302/2947 tested (71 survived, 36 timed out)
+Mutation testing 22% (elapsed: ~6m, remaining: ~24m) 2368/2947 tested (71 survived, 37 timed out)
+Mutation testing 24% (elapsed: ~7m, remaining: ~21m) 2384/2947 tested (71 survived, 38 timed out)
+Mutation testing 30% (elapsed: ~7m, remaining: ~16m) 2430/2947 tested (71 survived, 39 timed out)
+Mutation testing 49% (elapsed: ~7m, remaining: ~7m) 2575/2947 tested (71 survived, 40 timed out)
+Mutation testing 51% (elapsed: ~7m, remaining: ~7m) 2587/2947 tested (71 survived, 40 timed out)
+Mutation testing 53% (elapsed: ~7m, remaining: ~6m) 2605/2947 tested (71 survived, 40 timed out)
+Mutation testing 56% (elapsed: ~7m, remaining: ~6m) 2625/2947 tested (71 survived, 40 timed out)
+Mutation testing 58% (elapsed: ~8m, remaining: ~5m) 2639/2947 tested (71 survived, 40 timed out)
+Mutation testing 59% (elapsed: ~8m, remaining: ~5m) 2648/2947 tested (71 survived, 40 timed out)
+Mutation testing 62% (elapsed: ~8m, remaining: ~5m) 2666/2947 tested (71 survived, 40 timed out)
+Mutation testing 67% (elapsed: ~8m, remaining: ~4m) 2707/2947 tested (73 survived, 40 timed out)
+Mutation testing 72% (elapsed: ~8m, remaining: ~3m) 2740/2947 tested (73 survived, 40 timed out)
+Mutation testing 72% (elapsed: ~8m, remaining: ~3m) 2745/2947 tested (73 survived, 40 timed out)
+Mutation testing 73% (elapsed: ~9m, remaining: ~3m) 2749/2947 tested (73 survived, 40 timed out)
+Mutation testing 73% (elapsed: ~9m, remaining: ~3m) 2751/2947 tested (73 survived, 40 timed out)
+Mutation testing 75% (elapsed: ~9m, remaining: ~3m) 2764/2947 tested (73 survived, 40 timed out)
+Mutation testing 76% (elapsed: ~9m, remaining: ~2m) 2774/2947 tested (73 survived, 40 timed out)
+Mutation testing 77% (elapsed: ~9m, remaining: ~2m) 2780/2947 tested (73 survived, 40 timed out)
+Mutation testing 80% (elapsed: ~9m, remaining: ~2m) 2805/2947 tested (73 survived, 40 timed out)
+Mutation testing 80% (elapsed: ~10m, remaining: ~2m) 2805/2947 tested (73 survived, 40 timed out)
+Mutation testing 81% (elapsed: ~10m, remaining: ~2m) 2812/2947 tested (74 survived, 40 timed out)
+Mutation testing 81% (elapsed: ~10m, remaining: ~2m) 2813/2947 tested (74 survived, 40 timed out)
+Mutation testing 82% (elapsed: ~10m, remaining: ~2m) 2816/2947 tested (76 survived, 40 timed out)
+Mutation testing 82% (elapsed: ~10m, remaining: ~2m) 2817/2947 tested (77 survived, 40 timed out)
+Mutation testing 82% (elapsed: ~10m, remaining: ~2m) 2818/2947 tested (77 survived, 40 timed out)
+Mutation testing 83% (elapsed: ~11m, remaining: ~2m) 2822/2947 tested (80 survived, 40 timed out)
+Mutation testing 84% (elapsed: ~11m, remaining: ~2m) 2831/2947 tested (81 survived, 40 timed out)
+Mutation testing 84% (elapsed: ~11m, remaining: ~2m) 2833/2947 tested (81 survived, 40 timed out)
+Mutation testing 85% (elapsed: ~11m, remaining: ~2m) 2837/2947 tested (81 survived, 40 timed out)
+Mutation testing 85% (elapsed: ~11m, remaining: ~1m) 2839/2947 tested (81 survived, 40 timed out)
+Mutation testing 86% (elapsed: ~11m, remaining: ~1m) 2844/2947 tested (81 survived, 40 timed out)
+Mutation testing 87% (elapsed: ~12m, remaining: ~1m) 2853/2947 tested (81 survived, 40 timed out)
+Mutation testing 93% (elapsed: ~12m, remaining: <1m) 2897/2947 tested (81 survived, 40 timed out)
+Mutation testing 93% (elapsed: ~12m, remaining: <1m) 2898/2947 tested (81 survived, 40 timed out)
+Mutation testing 93% (elapsed: ~12m, remaining: <1m) 2901/2947 tested (82 survived, 40 timed out)
+Mutation testing 94% (elapsed: ~12m, remaining: <1m) 2904/2947 tested (82 survived, 40 timed out)
+Mutation testing 94% (elapsed: ~12m, remaining: <1m) 2909/2947 tested (82 survived, 42 timed out)
+Mutation testing 95% (elapsed: ~13m, remaining: <1m) 2913/2947 tested (82 survived, 42 timed out)
+Mutation testing 95% (elapsed: ~13m, remaining: <1m) 2917/2947 tested (82 survived, 42 timed out)
+Mutation testing 96% (elapsed: ~13m, remaining: <1m) 2920/2947 tested (82 survived, 42 timed out)
+Mutation testing 96% (elapsed: ~13m, remaining: <1m) 2920/2947 tested (82 survived, 42 timed out)
+Mutation testing 96% (elapsed: ~13m, remaining: <1m) 2920/2947 tested (82 survived, 42 timed out)
+Mutation testing 96% (elapsed: ~13m, remaining: <1m) 2921/2947 tested (83 survived, 42 timed out)
+Mutation testing 97% (elapsed: ~14m, remaining: <1m) 2930/2947 tested (83 survived, 42 timed out)
+Mutation testing 97% (elapsed: ~14m, remaining: <1m) 2930/2947 tested (83 survived, 42 timed out)
+Mutation testing 97% (elapsed: ~14m, remaining: <1m) 2931/2947 tested (83 survived, 43 timed out)
+Mutation testing 97% (elapsed: ~14m, remaining: <1m) 2931/2947 tested (83 survived, 43 timed out)
+Mutation testing 99% (elapsed: ~14m, remaining: <1m) 2942/2947 tested (83 survived, 44 timed out)
+Mutation testing 99% (elapsed: ~14m, remaining: <1m) 2944/2947 tested (83 survived, 44 timed out)
+Mutation testing 99% (elapsed: ~15m, remaining: <1m) 2944/2947 tested (83 survived, 44 timed out)
+Mutation testing 99% (elapsed: ~15m, remaining: <1m) 2944/2947 tested (83 survived, 44 timed out)
+Mutation testing 99% (elapsed: ~15m, remaining: <1m) 2944/2947 tested (83 survived, 44 timed out)
+Mutation testing 99% (elapsed: ~15m, remaining: <1m) 2944/2947 tested (83 survived, 44 timed out)
+Mutation testing 99% (elapsed: ~15m, remaining: <1m) 2944/2947 tested (83 survived, 44 timed out)
+Mutation testing 99% (elapsed: ~15m, remaining: <1m) 2945/2947 tested (83 survived, 45 timed out)
+Mutation testing 99% (elapsed: ~16m, remaining: <1m) 2945/2947 tested (83 survived, 45 timed out)
+Mutation testing 99% (elapsed: ~16m, remaining: <1m) 2946/2947 tested (83 survived, 46 timed out)
+Mutation testing 99% (elapsed: ~16m, remaining: <1m) 2946/2947 tested (83 survived, 46 timed out)
+Mutation testing 99% (elapsed: ~16m, remaining: <1m) 2946/2947 tested (83 survived, 46 timed out)
+
+All tests
+  packages/sim-core/test/unit
+    bits.test.ts
+      ~ math/bits > highWord/lowWord/fromWords round-trip every double bit pattern (incl. -0, subnormals) [line 7] (covered 7)
+      ✓ math/bits > pow2 is exact on its range and rejects out-of-range or non-integer k [line 20] (killed 3)
+      ✓ math/bits > scaleByPow2 rounds once, including into the subnormal range [line 27] (killed 3)
+      ✓ math/bits > scaleByPow2 validates its preconditions [line 51] (killed 3)
+    calendar-schedule-contracts.test.ts
+      ✓ calendar errors > calendarOf names the bad tick [line 16] (killed 8)
+      ✓ calendar errors > tickOf accepts exactly the legal range of every component and refuses one step outside it [line 24] (killed 6)
+      ✓ calendar errors > band boundaries: each band starts exactly at its hour and contains the hours up to the next start [line 41] (killed 4)
+      ✓ schedule errors and onDemand > names the offending system id, first tick and cadence [line 48] (killed 4)
+      ✓ schedule errors and onDemand > isDue is false for onDemand at every kind of instant, and true/false per cadence otherwise [line 61] (killed 5)
+      ~ schedule errors and onDemand > reading a later system is lagged, an earlier one is not; the same system is an error [line 71] (covered 14)
+    canonical-contracts.test.ts
+      ✓ encoder: growth and typed arrays > grows its buffer for large values and produces exactly the expected number of bytes [line 20] (killed 19)
+      ✓ encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit [line 32] (killed 8)
+      ~ encoder: growth and typed arrays > encodes a sub-array view by its own elements, not the whole backing buffer [line 55] (covered 54)
+      ✓ encoder: growth and typed arrays > refuses a function [line 67] (killed 3)
+      ~ encoder: growth and typed arrays > refuses a symbol [line 67] (covered 17)
+      ✓ encoder: growth and typed arrays > refuses a cyclic structure [line 67] (killed 5)
+      ✓ encoder: growth and typed arrays > refuses a class instance [line 67] (killed 5)
+      ~ encoder: growth and typed arrays > refuses an object with an inherited prototype [line 67] (covered 44)
+      ✓ encoder: growth and typed arrays > refuses an object whose prototype has no constructor [line 67] (killed 2)
+      ✓ encoder: growth and typed arrays > a value referenced twice (not cyclic) is fine; a self-containing array is cyclic [line 74] (killed 1)
+      ✓ decoder: exact diagnostics > names the tag and the byte of an unknown value tag, and the count of trailing bytes [line 84] (killed 4)
+      ✓ decoder: exact diagnostics > truncation reports where, for every primitive width [line 91] (killed 4)
+      ~ decoder: exact diagnostics > a count that cannot fit in the remaining input is refused before any allocation (huge counts) [line 100] (covered 42)
+      ✓ decoder: exact diagnostics > typed arrays: unknown tag, Uint16 / Int32 decoding, and the float32 representability check [line 105] (killed 7)
+      ✓ decoder: exact diagnostics > objects: strictly ascending keys, no __proto__, exact messages [line 121] (killed 2)
+      ✓ decoder: exact diagnostics > maps and sets: duplicates are refused with their own messages [line 128] (killed 4)
+      ✓ decoder: exact diagnostics > bigints: only an optionally negative lower-case hex string anchored at both ends [line 134] (killed 6)
+      ✓ decoder: exact diagnostics > nesting limit: 64 levels are fine, 65 are refused, in every container kind > array [line 158] (killed 2)
+      ✓ decoder: exact diagnostics > nesting limit: 64 levels are fine, 65 are refused, in every container kind > object [line 158] (killed 1)
+      ✓ decoder: exact diagnostics > nesting limit: 64 levels are fine, 65 are refused, in every container kind > map [line 158] (killed 1)
+      ✓ decoder: exact diagnostics > nesting limit: 64 levels are fine, 65 are refused, in every container kind > set [line 158] (killed 1)
+      ✓ decoder: exact diagnostics > nesting limit: 64 levels are fine, 65 are refused, in every container kind > a Map KEY counts towards the depth too (nesting through keys) [line 164] (killed 1)
+    canonical-decode.test.ts
+      ✓ decodeCanonical > round-trips bit-exactly: encode(decode(encode(v))) === encode(v) (property) [line 29] (killed 176)
+      ✓ decodeCanonical > preserves -0, NaN, subnormals, typed-array kinds and Map order [line 39] (killed 25)
+      ✓ decodeCanonical > rejects empty input with DecodeError [line 82] (killed 6)
+      ✓ decodeCanonical > rejects unknown tag with DecodeError [line 82] (killed 1)
+      ✓ decodeCanonical > rejects trailing bytes with DecodeError [line 82] (killed 1)
+      ✓ decodeCanonical > rejects truncated number with DecodeError [line 82] (killed 1)
+      ~ decodeCanonical > rejects array count larger than the input with DecodeError [line 82] (covered 37)
+      ~ decodeCanonical > rejects string count larger than the input with DecodeError [line 82] (covered 37)
+      ✓ decodeCanonical > rejects unsorted object keys with DecodeError [line 82] (killed 2)
+      ✓ decodeCanonical > rejects duplicate object key with DecodeError [line 82] (killed 1)
+      ✓ decodeCanonical > rejects __proto__ key with DecodeError [line 82] (killed 1)
+      ✓ decodeCanonical > rejects duplicate Map key with DecodeError [line 82] (killed 1)
+      ✓ decodeCanonical > rejects unknown typed-array tag with DecodeError [line 82] (killed 1)
+      ✓ decodeCanonical > rejects invalid bigint text with DecodeError [line 82] (killed 1)
+      ✓ decodeCanonical > rejects nesting deeper than 64 with DecodeError [line 82] (killed 2)
+      ✓ decodeCanonical > never throws anything but DecodeError on random bytes (property) [line 86] (killed 1)
+    dmath.test.ts
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > exp <= 2 ULP on [-745, 709.78] (1000 samples incl. subnormal results) [line 51] (killed 13)
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > log <= 2 ULP over all positive finite doubles (1000 samples incl. subnormals and near 1) [line 61] (killed 8)
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > sin <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples) [line 86] (killed 61)
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > cos <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples) [line 92] (killed 6)
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > sin/cos <= 2 ULP + 2^-60 on 1e4 < |x| <= 2^19*pi/2 (1000 samples) [line 107] (killed 6)
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges) [line 115] (killed 60)
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740]) [line 121] (killed 14)
+      ✓ dmath accuracy vs BigInt reference (ROADMAP P1) > pow relative error <= (3|z| + 4) * 2^-53 at |z| in {1, 10, 50} and random points [line 131] (killed 3)
+      ✓ dmath.phase: periodic inputs stay bounded > phase(864000*k + r, P) is bit-identical to phase(r, P) [line 150] (killed 4)
+      ✓ dmath.phase: periodic inputs stay bounded > returns values in [0, 2*pi) and sin(phase(tick, 24)) works at year 100 [line 162] (killed 3)
+      ~ dmath.phase: periodic inputs stay bounded > rejects non-integer or non-positive arguments [line 172] (covered 14)
+      ~ accuracy tests are sensitive (negative controls) > a 3-ULP perturbation of exp is rejected by the 2-ULP check [line 181] (covered 95)
+      ~ accuracy tests are sensitive (negative controls) > a 3-ULP perturbation of sin away from zeros is rejected by the mixed bound [line 187] (covered 77)
+      ✓ dmath special values and domain errors (INV-FINITE) > exp edges [line 195] (killed 2)
+      ✓ dmath special values and domain errors (INV-FINITE) > expm1 is accurate near zero and continuous at |x| = 1 [line 203] (killed 1)
+      ✓ dmath special values and domain errors (INV-FINITE) > log rejects non-positive, NaN and infinite input [line 214] (killed 2)
+      ✓ dmath special values and domain errors (INV-FINITE) > trig rejects non-finite input and keeps sin(-0) = -0 [line 218] (killed 2)
+      ~ dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN [line 227] (covered 92)
+      ✓ dmath special values and domain errors (INV-FINITE) > pow special cases and domain errors [line 238] (killed 11)
+      ~ dmath special values and domain errors (INV-FINITE) > powInt is exact for small integer powers and validates n [line 252] (covered 50)
+    error-contracts.test.ts
+      ✓ LedgerError: name, code and message for every failure > maxSlots too small [line 52] (killed 26)
+      ✓ LedgerError: name, code and message for every failure > opening a singleton kind [line 52] (killed 3)
+      ✓ LedgerError: name, code and message for every failure > firm without a sector [line 52] (killed 4)
+      ✓ LedgerError: name, code and message for every failure > closing a singleton [line 52] (killed 3)
+      ✓ LedgerError: name, code and message for every failure > closing with a balance [line 52] (killed 5)
+      ✓ LedgerError: name, code and message for every failure > insufficient funds [line 52] (killed 7)
+      ✓ LedgerError: name, code and message for every failure > capped payment by a non-firm [line 52] (killed 4)
+      ✓ LedgerError: name, code and message for every failure > periodFlow of an unknown reason [line 52] (killed 2)
+      ✓ LedgerError: name, code and message for every failure > negative handle [line 52] (killed 5)
+      ✓ LedgerError: name, code and message for every failure > invalid amount [line 52] (killed 2)
+      ✓ LedgerError: name, code and message for every failure > a closed (not reused) slot reports closed-account [line 61] (killed 9)
+      ✓ LedgerError: name, code and message for every failure > restore reports invariant violations with the corrupt-snapshot code [line 74] (killed 9)
+      ✓ LedgerError: name, code and message for every failure > totalAll and internalTotal report non-zero sums exactly (with the sign) and only over open slots [line 88] (killed 5)
+      ✓ LedgerError: name, code and message for every failure > LedgerPort: development may close firms; the error for others names the kind [line 98] (killed 3)
+      ✓ LoadError: name and messages for every decompression-stage failure > no decompressor [line 118] (killed 45)
+      ✓ LoadError: name and messages for every decompression-stage failure > decompressor failure, wrong length and wrong checksum [line 128] (killed 8)
+      ✓ LoadError: name and messages for every decompression-stage failure > a KernelError other than a version error (e.g. config) becomes corrupt-snapshot [line 144] (killed 8)
+      ~ LoadError: name and messages for every decompression-stage failure > envelope round-trips through wrapEnvelope for the identity codec [line 154] (covered 731)
+    hash-oracle.test.ts
+      ~ xxh32 equals the independent BigInt implementation > for every length 0..130 (covers the tail, 4-byte and 16-byte stripe paths and their boundaries) [line 9] (covered 110)
+      ~ xxh32 equals the independent BigInt implementation > for random inputs and seeds (property) [line 19] (covered 24)
+      ~ xxh32 equals the independent BigInt implementation > hashValue = xxh32(canonical bytes), and combineHashes = xxh32 over little-endian words with seed 0x564d [line 26] (covered 140)
+    hash.test.ts
+      ~ xxh32 reference vectors > xxh32("", 0) [line 16] (covered 15)
+      ~ xxh32 reference vectors > xxh32("a", 0) [line 16] (covered 20)
+      ~ xxh32 reference vectors > xxh32("abc", 0) [line 16] (covered 20)
+      ~ xxh32 reference vectors > xxh32("Nobody inspects the spammish repetition", 0) [line 16] (covered 41)
+      ~ xxh32 reference vectors > is sensitive to every byte and to the seed (property) [line 20] (covered 24)
+      ~ canonical encoding (ARCHITECTURE §5) > distinguishes -0 from +0 and keeps NaN bit patterns stable [line 34] (covered 81)
+      ~ canonical encoding (ARCHITECTURE §5) > round-trip invariants: subnormals and the full u64 range are encoded exactly [line 40] (covered 117)
+      ~ canonical encoding (ARCHITECTURE §5) > sorts object keys but keeps Map and Set insertion order [line 48] (covered 130)
+      ✓ canonical encoding (ARCHITECTURE §5) > separates types and shapes that would collide in a naive encoding [line 54] (killed 1)
+      ~ canonical encoding (ARCHITECTURE §5) > rejects values it cannot encode deterministically [line 64] (covered 87)
+      ~ canonical encoding (ARCHITECTURE §5) > combineHashes is order dependent [line 77] (covered 26)
+    kernel-contracts.test.ts
+      ✓ kernel configuration > rejects a system registered twice, an unknown system id (even alone) and an unpublished declared field [line 33] (killed 16)
+      ✓ kernel configuration > the order the systems are passed in changes nothing: declaration order, dependency table, hash, RNG streams [line 67] (killed 16)
+      ✓ kernel configuration > right after create every field is version 1 published at tick -1; publishing moves it to the real tick [line 78] (killed 12)
+      ✓ stateHash depends on every part of the state > an unchanged snapshot restores to the same hash [line 103] (killed 141)
+      ✓ stateHash depends on every part of the state > changing one system state field changes the hash [line 117] (killed 4)
+      ~ stateHash depends on every part of the state > changing the other system state changes the hash [line 117] (covered 1080)
+      ~ stateHash depends on every part of the state > changing one system RNG stream changes the hash [line 117] (covered 1080)
+      ~ stateHash depends on every part of the state > changing the other RNG stream changes the hash [line 117] (covered 1080)
+      ✓ stateHash depends on every part of the state > changing the ledger period flows changes the hash [line 117] (killed 1)
+      ~ stateHash depends on every part of the state > changing the ledger written-off total changes the hash [line 117] (covered 1080)
+      ✓ stateHash depends on every part of the state > changing the next tick changes the hash [line 117] (killed 1)
+      ~ stateHash depends on every part of the state > changing the seed changes the hash [line 117] (covered 1080)
+      ~ stateHash depends on every part of the state > changing the world metadata changes the hash [line 117] (covered 1080)
+      ✓ stateHash depends on every part of the state > is pinned for a fixed toy world (a golden value: any change to state encoding or hashing shows up here) [line 121] (killed 8)
+      ✓ restore validation: messages and edge cases > a foreign format [line 154] (killed 8)
+      ~ restore validation: messages and edge cases > seedHex of the wrong type [line 154] (covered 427)
+      ~ restore validation: messages and edge cases > seedHex in upper case [line 154] (covered 432)
+      ~ restore validation: messages and edge cases > seedHex too short [line 154] (covered 432)
+      ✓ restore validation: messages and edge cases > seedHex too long (garbage after) [line 154] (killed 1)
+      ✓ restore validation: messages and edge cases > seedHex with garbage before [line 154] (killed 1)
+      ✓ restore validation: messages and edge cases > a negative nextTick [line 154] (killed 5)
+      ~ restore validation: messages and edge cases > a fractional nextTick [line 154] (covered 435)
+      ~ restore validation: messages and edge cases > a NaN nextTick [line 154] (covered 435)
+      ✓ restore validation: messages and edge cases > seedHex that is a 16-digit NUMBER (coerces to a valid-looking string) [line 154] (killed 1)
+      ✓ restore validation: messages and edge cases > a snapshot that is a sorted prefix of the configured systems [line 154] (killed 15)
+      ✓ restore validation: messages and edge cases > rng streams that are a sorted prefix of the configured ones [line 154] (killed 6)
+      ✓ restore validation: messages and edge cases > rng streams naming other systems (listed with a separator) [line 154] (killed 3)
+      ~ restore validation: messages and edge cases > missing systems [line 154] (covered 646)
+      ~ restore validation: messages and edge cases > a missing system [line 154] (covered 657)
+      ✓ restore validation: messages and edge cases > a different system with the same count [line 154] (killed 1)
+      ~ restore validation: messages and edge cases > a missing rng stream [line 154] (covered 667)
+      ~ restore validation: messages and edge cases > missing rng [line 154] (covered 666)
+      ✓ restore validation: messages and edge cases > missing world metadata [line 154] (killed 3)
+      ✓ restore validation: messages and edge cases > rng and version errors name the system [line 160] (killed 17)
+      ✓ restore validation: messages and edge cases > a corrupt ledger is reported with the ledger prefix [line 174] (killed 12)
+      ✓ restore validation: messages and edge cases > world metadata errors become corrupt-snapshot with the world message [line 181] (killed 3)
+      ~ restore validation: messages and edge cases > the order systems are passed to restore does not matter, and a half-restored kernel is never returned [line 188] (covered 904)
+      ✓ failure behaviour > retrying a failed tick does not close the ledger period again (the half-finished tick keeps its flows) [line 223] (killed 4)
+      ✓ InvariantViolation > names the offender, the victim, the field and the tick [line 238] (killed 13)
+    kernel.test.ts
+      ✓ kernel: dependency derivation > derives lagged / maxStaleness from SYSTEM_ORDER and field cadence [line 47] (killed 4)
+      ~ kernel: dependency derivation > rejects self-reads, reads of unpublished fields, duplicate systems and missing initial publishes [line 66] (covered 176)
+      ~ kernel: world read rules > an undeclared read throws even if the field exists [line 86] (covered 306)
+      ~ kernel: world read rules > a read older than maxStaleness throws stale-read (writer stopped publishing) [line 95] (covered 352)
+      ~ kernel: world read rules > onDemand fields report a version that increments on publish [line 118] (covered 343)
+      ~ kernel: dev protections (ARCHITECTURE §4.4 rule 2) > a view kept across an owner buffer swap throws StaleViewError; a fresh read sees the new buffer [line 145] (covered 473)
+      ~ kernel: dev protections (ARCHITECTURE §4.4 rule 2) > direct writes through a view are rejected; indirect mutation of another system Map is caught by the write guard [line 190] (covered 496)
+      ✓ kernel: dev protections (ARCHITECTURE §4.4 rule 2) > without dev mode, views are the raw objects (zero-copy, no Proxy) [line 241] (killed 1)
+      ✓ kernel: ledger period switch happens before any system runs > a transfer made at hour 0 of a month start by an earlier system belongs to the new month [line 270] (killed 13)
+      ✓ kernel: failure handling (ARCHITECTURE §12) > refuses to snapshot after a mid-tick failure and refuses further ticks [line 328] (killed 3)
+      ✓ kernel: failure handling (ARCHITECTURE §12) > continuing from the last complete snapshot equals an uninterrupted run [line 344] (killed 1)
+      ~ kernel: determinism > same seed -> same hash; different seed -> different hash; per-system RNG streams differ [line 362] (covered 483)
+      ~ kernel: determinism > a u64 seed above 2^53 survives snapshot/restore exactly [line 375] (covered 810)
+      ✓ kernel: determinism > restore rejects foreign or incomplete snapshots [line 386] (killed 1)
+      ~ kernel: world metadata survives snapshot/restore (version, publishedAtTick) > a reader tracking lastSeenVersion rebuilds exactly as often after save/load as without it [line 441] (covered 849)
+      ~ kernel: world metadata survives snapshot/restore (version, publishedAtTick) > stateHash covers world metadata [line 454] (covered 848)
+      ~ kernel: world metadata survives snapshot/restore (version, publishedAtTick) > stale-read fires at the same tick with or without a save/load in between [line 462] (covered 698)
+      ~ kernel: restore validates the snapshot against the configured systems > an extra system in the snapshot -> (s) => ({
+				...s,
+				systems: {
+					...s.systems,
+					stats: {
+						version: 1,
+						data: {
+							n: 0,
+							draws: []
+						}
+					}
+				}
+			}) [line 541] (covered 570)
+      ~ kernel: restore validates the snapshot against the configured systems > a missing system state -> (s) => ({
+				...s,
+				systems: { weather: s.systems["weather"] }
+			}) [line 541] (covered 570)
+      ~ kernel: restore validates the snapshot against the configured systems > an extra rng stream -> (s) => ({
+				...s,
+				rng: {
+					...s.rng,
+					stats: s.rng["weather"]
+				}
+			}) [line 541] (covered 580)
+      ~ kernel: restore validates the snapshot against the configured systems > rng word 1.5 -> (s) => ({
+				...s,
+				rng: {
+					...s.rng,
+					weather: {
+						...s.rng["weather"],
+						stateLo: 1.5
+					}
+				}
+			}) [line 541] (covered 605)
+      ✓ kernel: restore validates the snapshot against the configured systems > rng word 2^32 -> (s) => ({
+				...s,
+				rng: {
+					...s.rng,
+					weather: {
+						...s.rng["weather"],
+						stateHi: 2 ** 32
+					}
+				}
+			}) [line 541] (killed 2)
+      ~ kernel: restore validates the snapshot against the configured systems > rng word -1 -> (s) => ({
+				...s,
+				rng: {
+					...s.rng,
+					weather: {
+						...s.rng["weather"],
+						incHi: -1
+					}
+				}
+			}) [line 541] (covered 605)
+      ~ kernel: restore validates the snapshot against the configured systems > even rng increment -> (s) => ({
+				...s,
+				rng: {
+					...s.rng,
+					weather: {
+						...s.rng["weather"],
+						incLo: 2
+					}
+				}
+			}) [line 541] (covered 607)
+      ~ kernel: restore validates the snapshot against the configured systems > a newer system version -> (s) => ({
+				...s,
+				systems: {
+					...s.systems,
+					weather: {
+						version: 2,
+						data: s.systems["weather"]?.data
+					}
+				}
+			}) [line 541] (covered 615)
+      ✓ kernel: restore validates the snapshot against the configured systems > an older system version -> (s) => ({
+				...s,
+				systems: {
+					...s.systems,
+					weather: {
+						version: .5,
+						data: s.systems["weather"]?.data
+					}
+				}
+			}) [line 541] (killed 1)
+      ~ kernel: restore validates the snapshot against the configured systems > world metadata for another field -> (s) => ({
+				...s,
+				world: s.world.map((m, i) => i === 0 ? {
+					...m,
+					field: "zzz"
+				} : m)
+			}) [line 541] (covered 653)
+      ~ kernel: restore validates the snapshot against the configured systems > world metadata missing -> (s) => ({
+				...s,
+				world: []
+			}) [line 541] (covered 633)
+      ~ kernel: restore validates the snapshot against the configured systems > a corrupt ledger -> (s) => ({
+				...s,
+				ledger: {
+					...s.ledger,
+					count: 2
+				}
+			}) [line 541] (covered 371)
+      ~ kernel: restore validates the snapshot against the configured systems > a negative nextTick -> (s) => ({
+				...s,
+				nextTick: -1
+			}) [line 541] (covered 351)
+      ~ kernel: restore validates the snapshot against the configured systems > an older (lower) supported version requires migration instead of reaching restore() [line 545] (covered 619)
+      ✓ kernel: LedgerPort restricts each system to its F-table flows (§4.4 rule 1) > rejects flows the system does not own and account kinds it does not manage [line 552] (killed 17)
+      ✓ kernel: LedgerPort restricts each system to its F-table flows (§4.4 rule 1) > every F-table rule names at least one initiating system, and kernel-only operations are not on the port type [line 581] (killed 4)
+    ledger-internals.test.ts
+      ✓ checkInvariants detects each corruption on a live ledger > is empty for a healthy ledger [line 34] (killed 6)
+      ✓ checkInvariants detects each corruption on a live ledger > money held by a closed slot [line 44] (killed 4)
+      ✓ checkInvariants detects each corruption on a live ledger > a non-integer balance [line 44] (killed 2)
+      ✓ checkInvariants detects each corruption on a live ledger > a negative household [line 44] (killed 2)
+      ~ checkInvariants detects each corruption on a live ledger > a negative firm [line 44] (covered 210)
+      ✓ checkInvariants detects each corruption on a live ledger > a negative liability [line 44] (killed 2)
+      ~ checkInvariants detects each corruption on a live ledger > reports the exact non-zero total, and internal != boundary separately [line 51] (covered 209)
+      ✓ checkInvariants detects each corruption on a live ledger > a negative city or boundary account is not an invariant violation [line 59] (killed 1)
+      ✓ totals only count open accounts > totalAll / internalTotal / boundaryNetInflow ignore residual data in closed slots [line 68] (killed 2)
+      ~ totals only count open accounts > internalTotal excludes boundary accounts but includes city and landlords [line 78] (covered 157)
+      ✓ handle resolution boundaries > isOpen is false for negative, fractional, past-the-end, closed and stale handles, true for open ones [line 92] (killed 2)
+      ~ handle resolution boundaries > balance(negative id) -> -1 [line 109] (covered 159)
+      ~ handle resolution boundaries > balance(fractional id) -> 4.5 [line 109] (covered 159)
+      ✓ handle resolution boundaries > balance(id equal to count) -> 7 [line 109] (killed 2)
+      ~ handle resolution boundaries > balance(NaN) -> NaN [line 109] (covered 159)
+      ~ handle resolution boundaries > the last valid slot resolves (boundary of s < count) [line 121] (covered 73)
+      ✓ journal edge cases > returns entries in order while the ring is not yet full, and is absent when journalSize is 0 [line 130] (killed 6)
+      ~ journal edge cases > a ring of size 1 keeps only the latest transfer [line 145] (covered 143)
+      ✓ journal edge cases > zero-amount and fully-unpaid transfers move nothing and record nothing [line 151] (killed 12)
+      ✓ journal edge cases > transferCapped books no liability when fully paid [line 164] (killed 2)
+      ✓ snapshot isolation > snapshot arrays and periodFlows are copies, not views of live state [line 176] (killed 1)
+      ~ snapshot isolation > closePeriod returns the finished period and starts a fresh zeroed one [line 187] (covered 160)
+      ✓ capacity management > maxSlots accepts 4 and 2^24, rejects 3, 2^24 + 1 and non-integers [line 197] (killed 1)
+      ✓ capacity management > initial capacity never exceeds maxSlots, and growth stops exactly at maxSlots [line 203] (killed 8)
+      ✓ capacity management > a household account never stores a sector even if one is passed [line 215] (killed 2)
+      ~ capacity management > closing a slot whose generation reached MAX_GEN retires it instead of wrapping [line 221] (covered 306)
+      ✓ error messages name the offending account and reason > unknown reason [line 252] (killed 1)
+      ✓ error messages name the offending account and reason > invalid amount [line 252] (killed 3)
+      ✓ error messages name the offending account and reason > self transfer [line 252] (killed 1)
+      ✓ error messages name the offending account and reason > wrong payer kind [line 252] (killed 2)
+      ✓ error messages name the offending account and reason > wrong payee kind [line 252] (killed 2)
+      ~ error messages name the offending account and reason > insufficient funds [line 252] (covered 144)
+      ~ error messages name the offending account and reason > closing with a balance [line 252] (covered 147)
+      ~ error messages name the offending account and reason > closing a singleton [line 252] (covered 146)
+      ~ error messages name the offending account and reason > opening a singleton kind [line 252] (covered 141)
+      ~ error messages name the offending account and reason > firm without a sector [line 252] (covered 143)
+      ~ error messages name the offending account and reason > capped payment by a household [line 252] (covered 142)
+      ~ error messages name the offending account and reason > periodFlow of an unknown reason [line 252] (covered 142)
+      ✓ error messages name the offending account and reason > closed account [line 252] (killed 1)
+      ✓ error messages name the offending account and reason > overflow is reported as such and leaves no partial state [line 259] (killed 1)
+    ledger-port.test.ts
+      ✓ LedgerPort enforces the reason whitelist on every transfer method > transferUpTo checks the initiating system [line 31] (killed 2)
+      ✓ LedgerPort enforces the reason whitelist on every transfer method > transferCapped checks the initiating system and books liability [line 38] (killed 6)
+      ✓ LedgerPort enforces the reason whitelist on every transfer method > read methods pass straight through to the ledger [line 46] (killed 3)
+      ✓ LedgerPort enforces the reason whitelist on every transfer method > closeAccount really closes owned accounts and refuses singletons for everyone [line 59] (killed 2)
+      ✓ LedgerPort enforces the reason whitelist on every transfer method > error messages name the system and the reason or action [line 73] (killed 6)
+    ledger-reasons.test.ts
+      ✓ ledger-reasons: F-table contract (GAME_DESIGN §7.1) > REASONS equals the spec exactly, in order (codes, endpoints, sectors, initiating systems) [line 52] (killed 115)
+      ✘ ledger-reasons: F-table contract (GAME_DESIGN §7.1) > enum values are stable (they are persisted in saves) [line 63] (covered 0)
+      ~ ledger-reasons: F-table contract (GAME_DESIGN §7.1) > isBoundary is true exactly for outsideWorld and bondholders [line 68] (covered 8)
+      ✓ ledger-reasons: F-table contract (GAME_DESIGN §7.1) > non-own revenue for trusteeship (GAME_DESIGN §7.4) is exactly F28, F30, F31 [line 72] (killed 4)
+    ledger-restore.test.ts
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > the unmodified sample restores [line 89] (killed 12)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > count below the singleton block -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > count not an integer -> corrupt-snapshot from the specific check [line 93] (covered 13)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > count above maxSlots -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > array length mismatch -> corrupt-snapshot from the specific check [line 93] (killed 5)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > periodFlows length mismatch -> corrupt-snapshot from the specific check [line 93] (killed 2)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > singleton kind changed -> corrupt-snapshot from the specific check [line 93] (killed 10)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > singleton closed -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > singleton with a generation -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > singleton with a sector -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > open flag not 0/1 -> corrupt-snapshot from the specific check [line 93] (killed 6)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > open slot with invalid kind -> corrupt-snapshot from the specific check [line 93] (killed 4)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > open slot posing as a singleton kind -> corrupt-snapshot from the specific check [line 93] (covered 103)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > household with a sector -> corrupt-snapshot from the specific check [line 93] (killed 2)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > firm with sector above Office -> corrupt-snapshot from the specific check [line 93] (killed 4)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > firm with sector None -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > household with liability -> corrupt-snapshot from the specific check [line 93] (killed 2)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > negative liability -> corrupt-snapshot from the specific check [line 93] (killed 4)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > fractional liability -> corrupt-snapshot from the specific check [line 93] (covered 119)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > fractional balance -> corrupt-snapshot from the specific check [line 93] (killed 2)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > money from nowhere (INV-MONEY) -> corrupt-snapshot from the specific check [line 93] (killed 4)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > closed slot with residual kind -> corrupt-snapshot from the specific check [line 93] (killed 9)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > closed slot with residual sector -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > closed slot with residual balance -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > closed slot with residual liability -> corrupt-snapshot from the specific check [line 93] (killed 1)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > generation above MAX_GEN -> corrupt-snapshot from the specific check [line 93] (killed 2)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > freeList lists an open slot -> corrupt-snapshot from the specific check [line 93] (killed 2)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > freeList duplicates a slot -> corrupt-snapshot from the specific check [line 93] (killed 2)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > freeList entry equal to count -> corrupt-snapshot from the specific check [line 93] (killed 5)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > freeList entry far out of range -> corrupt-snapshot from the specific check [line 93] (covered 148)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > freeList lists the last singleton (3) -> corrupt-snapshot from the specific check [line 93] (killed 3)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > freeList entry not an integer -> corrupt-snapshot from the specific check [line 93] (covered 148)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > closed slot missing from freeList and not retired -> corrupt-snapshot from the specific check [line 93] (killed 5)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > negative period flow -> corrupt-snapshot from the specific check [line 93] (killed 7)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > non-integer period flow -> corrupt-snapshot from the specific check [line 93] (covered 173)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > negative writtenOff -> corrupt-snapshot from the specific check [line 93] (killed 4)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > fractional writtenOff -> corrupt-snapshot from the specific check [line 93] (covered 177)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > accepts the boundary values every check allows [line 105] (killed 4)
+      ~ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > checks the last slot too (a closed last slot missing from the free list is caught) [line 114] (covered 236)
+      ✓ Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > restore keeps caller options (journal, maxSlots) and copies periodFlows instead of aliasing them [line 125] (killed 4)
+      ✓ Ledger.restore under random byte corruption (property) > round-trips through the test encoding [line 210] (killed 2)
+      ~ Ledger.restore under random byte corruption (property) > a flipped byte yields corrupt-snapshot or a ledger that satisfies every invariant, never another error [line 214] (covered 316)
+      ✓ Ledger capacity and generation retirement > throws 'capacity' instead of writing past the slot limit [line 250] (killed 3)
+      ✓ Ledger capacity and generation retirement > a slot whose generation is exhausted is retired, never reused, and its old handle stays dead [line 266] (killed 14)
+    ledger.test.ts
+      ✓ Ledger: F1–F35 flow table > has 34 ledger reasons (F1–F35 without boundary-only F18), each unique [line 44] (killed 1)
+      ✓ Ledger: F1–F35 flow table > init.city succeeds for every listed endpoint pair [line 50] (killed 50)
+      ~ Ledger: F1–F35 flow table > hh.immigrate succeeds for every listed endpoint pair [line 50] (covered 188)
+      ✓ Ledger: F1–F35 flow table > hh.emigrate succeeds for every listed endpoint pair [line 50] (killed 3)
+      ~ Ledger: F1–F35 flow table > hh.split succeeds for every listed endpoint pair [line 50] (covered 191)
+      ~ Ledger: F1–F35 flow table > hh.inherit succeeds for every listed endpoint pair [line 50] (covered 191)
+      ~ Ledger: F1–F35 flow table > hh.escheat succeeds for every listed endpoint pair [line 50] (covered 191)
+      ✓ Ledger: F1–F35 flow table > wage succeeds for every listed endpoint pair [line 50] (killed 5)
+      ~ Ledger: F1–F35 flow table > pension succeeds for every listed endpoint pair [line 50] (covered 188)
+      ✓ Ledger: F1–F35 flow table > consume.retail succeeds for every listed endpoint pair [line 50] (killed 2)
+      ✓ Ledger: F1–F35 flow table > rent succeeds for every listed endpoint pair [line 50] (killed 1)
+      ~ Ledger: F1–F35 flow table > rent.commercial succeeds for every listed endpoint pair [line 50] (covered 195)
+      ✓ Ledger: F1–F35 flow table > landlords.remit succeeds for every listed endpoint pair [line 50] (killed 3)
+      ~ Ledger: F1–F35 flow table > trade.input succeeds for every listed endpoint pair [line 50] (covered 195)
+      ~ Ledger: F1–F35 flow table > trade.import succeeds for every listed endpoint pair [line 50] (covered 195)
+      ~ Ledger: F1–F35 flow table > trade.export succeeds for every listed endpoint pair [line 50] (covered 192)
+      ~ Ledger: F1–F35 flow table > firm.open succeeds for every listed endpoint pair [line 50] (covered 192)
+      ~ Ledger: F1–F35 flow table > firm.close succeeds for every listed endpoint pair [line 50] (covered 195)
+      ~ Ledger: F1–F35 flow table > city.construct succeeds for every listed endpoint pair [line 50] (covered 174)
+      ~ Ledger: F1–F35 flow table > city.demolishRefund succeeds for every listed endpoint pair [line 50] (covered 174)
+      ~ Ledger: F1–F35 flow table > city.maintenance succeeds for every listed endpoint pair [line 50] (covered 174)
+      ~ Ledger: F1–F35 flow table > tax.property succeeds for every listed endpoint pair [line 50] (covered 191)
+      ~ Ledger: F1–F35 flow table > tax.income succeeds for every listed endpoint pair [line 50] (covered 191)
+      ~ Ledger: F1–F35 flow table > tax.business succeeds for every listed endpoint pair [line 50] (covered 195)
+      ~ Ledger: F1–F35 flow table > fee.utility succeeds for every listed endpoint pair [line 50] (covered 195)
+      ~ Ledger: F1–F35 flow table > fare.transit succeeds for every listed endpoint pair [line 50] (covered 191)
+      ~ Ledger: F1–F35 flow table > transit.opex succeeds for every listed endpoint pair [line 50] (covered 174)
+      ✓ Ledger: F1–F35 flow table > bond.issue succeeds for every listed endpoint pair [line 50] (killed 3)
+      ~ Ledger: F1–F35 flow table > bond.service succeeds for every listed endpoint pair [line 50] (covered 174)
+      ~ Ledger: F1–F35 flow table > aid.disaster succeeds for every listed endpoint pair [line 50] (covered 174)
+      ~ Ledger: F1–F35 flow table > aid.trustee succeeds for every listed endpoint pair [line 50] (covered 174)
+      ~ Ledger: F1–F35 flow table > policy.subsidy succeeds for every listed endpoint pair [line 50] (covered 192)
+      ~ Ledger: F1–F35 flow table > trade.service succeeds for every listed endpoint pair [line 50] (covered 195)
+      ~ Ledger: F1–F35 flow table > trade.exportService succeeds for every listed endpoint pair [line 50] (covered 192)
+      ~ Ledger: F1–F35 flow table > trade.importService succeeds for every listed endpoint pair [line 50] (covered 195)
+      ✓ Ledger: F1–F35 flow table > rejects unknown reasons and endpoint/sector mismatches [line 65] (killed 14)
+      ✓ Ledger: balances and lifecycle > opens accounts at zero; funding is always an explicit transfer [line 93] (killed 1)
+      ✓ Ledger: balances and lifecycle > rejects invalid amounts, self transfers and unknown accounts [line 104] (killed 6)
+      ✓ Ledger: balances and lifecycle > households cannot go negative; the city may overdraw [line 118] (killed 7)
+      ✓ Ledger: balances and lifecycle > transferCapped pays what a firm has and books the rest as liability [line 128] (killed 9)
+      ✓ Ledger: balances and lifecycle > closing requires zero balance, frees the slot for reuse and rejects later use [line 144] (killed 12)
+      ✓ Ledger: balances and lifecycle > grows past its initial capacity without losing balances [line 162] (killed 7)
+      ✓ Ledger: balances and lifecycle > throws instead of overflowing the safe-integer range [line 175] (killed 3)
+      ✓ Ledger: stale handles, shortfalls, periods, journal > a handle to a closed-then-reused slot is rejected as stale (ABA) [line 186] (killed 4)
+      ✓ Ledger: stale handles, shortfalls, periods, journal > transferUpTo: household with 100 owing rent 150 pays 100, reports 50, never throws [line 206] (killed 1)
+      ✓ Ledger: stale handles, shortfalls, periods, journal > periodFlow accumulates per reason until closePeriod resets it [line 220] (killed 1)
+      ✓ Ledger: stale handles, shortfalls, periods, journal > journal keeps the last N transfers in order when enabled, nothing when disabled [line 233] (killed 23)
+      ✓ Ledger: snapshot / restore > snapshot -> restore -> continue equals an uninterrupted run (balances, gens, flows, writtenOff) [line 270] (killed 5)
+      ✓ Ledger: snapshot / restore > two ledgers differing only in one period flow or in writtenOff serialize differently [line 285] (killed 3)
+      ~ Ledger: snapshot / restore > restore rejects corrupt snapshots [line 299] (covered 252)
+      ✓ Ledger: conservation under random lifecycles (property, ROADMAP P7) > random lifecycles (25 runs x <= 400 steps) keep INV-MONEY exact, no internal account (except city) negative [line 340] (killed 9)
+    math-contracts.test.ts
+      ✓ bits: guards and messages > pow2 / scaleByPow2 name the offending argument [line 13] (killed 26)
+      ✓ bits: guards and messages > scaleByPow2 handles negative x at both ends of the k range [line 22] (killed 20)
+      ~ bits: guards and messages > highWord reads the value actually passed [line 30] (covered 5)
+      ✓ dmath: every guard throws its own message > exp NaN [line 60] (killed 2)
+      ✓ dmath: every guard throws its own message > exp overflow [line 60] (killed 1)
+      ✓ dmath: every guard throws its own message > expm1 NaN [line 60] (killed 4)
+      ✓ dmath: every guard throws its own message > log 0 [line 60] (killed 9)
+      ~ dmath: every guard throws its own message > log -1 [line 60] (covered 13)
+      ✓ dmath: every guard throws its own message > pow NaN base [line 60] (killed 6)
+      ✓ dmath: every guard throws its own message > pow NaN exponent [line 60] (killed 2)
+      ✓ dmath: every guard throws its own message > pow 0^-1 [line 60] (killed 9)
+      ✓ dmath: every guard throws its own message > pow negative base [line 60] (killed 7)
+      ✓ dmath: every guard throws its own message > powInt n=17 [line 60] (killed 6)
+      ✓ dmath: every guard throws its own message > powInt n=-17 [line 60] (killed 4)
+      ✓ dmath: every guard throws its own message > powInt NaN [line 60] (killed 3)
+      ✓ dmath: every guard throws its own message > powInt 0^-1 [line 60] (killed 10)
+      ✓ dmath: every guard throws its own message > sin NaN [line 60] (killed 11)
+      ✓ dmath: every guard throws its own message > cos Infinity [line 60] (killed 4)
+      ✓ dmath: every guard throws its own message > cos -Infinity [line 60] (killed 2)
+      ✓ dmath: every guard throws its own message > sin too large [line 60] (killed 7)
+      ✓ dmath: every guard throws its own message > tanh NaN [line 60] (killed 4)
+      ✓ dmath: every guard throws its own message > sigmoid NaN [line 60] (killed 4)
+      ✓ dmath: every guard throws its own message > phase t [line 60] (killed 4)
+      ✓ dmath: every guard throws its own message > phase period [line 60] (killed 7)
+      ✓ dmath: boundaries and branches > powInt accepts exactly +/-16 and handles zero bases [line 74] (killed 20)
+      ✓ dmath: boundaries and branches > tanh saturates for arguments far beyond the exp overflow point [line 82] (killed 12)
+      ✓ dmath: boundaries and branches > expm1 beyond its reduced range (x > 700, x < -40) matches the reference [line 88] (killed 26)
+      ✓ dmath: boundaries and branches > pow(1, y) and pow(x, 0) are exactly 1 [line 97] (killed 1)
+      ✓ math: exact behaviour at domain edges (mutants once mislabelled as equivalent) > lowWord and highWord read the value they are given, not whatever was read last [line 105] (killed 2)
+      ✓ math: exact behaviour at domain edges (mutants once mislabelled as equivalent) > scaleByPow2 accepts both ends of its |x| range [line 112] (killed 2)
+      ✓ math: exact behaviour at domain edges (mutants once mislabelled as equivalent) > exp underflows to 0 far below the threshold and keeps the smallest subnormal at it [line 118] (killed 2)
+      ✓ math: exact behaviour at domain edges (mutants once mislabelled as equivalent) > pow(1, y) is 1 even for infinite y [line 124] (killed 2)
+      ✓ rng: independent vectors and golden sequences > fnv1a64 encodes multi-byte UTF-8 (2, 3 and 4 byte sequences and their boundaries) [line 131] (killed 13)
+      ✓ rng: independent vectors and golden sequences > nextFloat equals ((a >>> 5) * 2^26 + (b >>> 6)) / 2^53 from the BigInt oracle [line 144] (killed 1)
+      ✓ rng: independent vectors and golden sequences > carries correctly when the low state word overflows exactly to 2^32 [line 154] (killed 1)
+      ✓ rng: independent vectors and golden sequences > normal and poisson sequences are pinned (changing them breaks replay compatibility) [line 164] (killed 30)
+      ✓ rng: independent vectors and golden sequences > chance(p) has frequency p [line 173] (killed 2)
+      ✓ rng: independent vectors and golden sequences > chance() consumes no draw when the outcome is certain (p <= 0 or p >= 1), exactly one otherwise [line 185] (killed 4)
+      ✓ rng: independent vectors and golden sequences > shuffle of n items consumes exactly n - 1 draws [line 202] (killed 1)
+      ✓ rng: independent vectors and golden sequences > error messages [line 210] (killed 27)
+      ✓ money: exact results and messages > splitEven puts the extra cents first, for negative amounts too [line 222] (killed 22)
+      ✓ money: exact results and messages > splitByWeights gives leftover cents to the largest remainders, ties to the lowest index [line 228] (killed 45)
+      ~ money: exact results and messages > splitByWeights breaks every remainder tie by ascending index, for many sizes [line 238] (covered 57)
+      ✓ money: exact results and messages > cents [line 263] (killed 2)
+      ✓ money: exact results and messages > roundHalfEven [line 263] (killed 4)
+      ✓ money: exact results and messages > mulRate NaN [line 263] (killed 4)
+      ~ money: exact results and messages > mulRate Infinity [line 263] (covered 10)
+      ✓ money: exact results and messages > mulRateBp [line 263] (killed 4)
+      ✓ money: exact results and messages > splitEven [line 263] (killed 5)
+      ✓ money: exact results and messages > splitByWeights empty [line 263] (killed 2)
+      ✓ money: exact results and messages > splitByWeights negative [line 263] (killed 4)
+      ~ money: exact results and messages > splitByWeights fractional [line 263] (covered 15)
+      ✓ money: exact results and messages > splitByWeights total [line 263] (killed 2)
+      ✓ money: exact results and messages > splitByWeights zero [line 263] (killed 2)
+    money.test.ts
+      ✓ math/money > cents() accepts safe integers and rejects everything else (EX-12) [line 20] (killed 6)
+      ✓ math/money > add/sub throw instead of overflowing the safe range [line 30] (killed 4)
+      ✓ math/money > roundHalfEven rounds ties to even [line 37] (killed 20)
+      ✓ math/money > mulRate rounds half-to-even and validates the rate [line 46] (killed 1)
+      ✓ math/money > mulRateBp rounds exact decimal ties half-to-even (fiscal rates) [line 54] (killed 24)
+      ~ math/money > splitEven parts sum exactly and differ by at most one cent (property) [line 78] (covered 34)
+      ~ math/money > splitByWeights parts sum exactly, are deterministic and roughly proportional (property) [line 93] (covered 63)
+    rng-boundaries.test.ts
+      ✓ int(): rejection sampling boundary > a raw draw equal to the limit is rejected (it would bias the modulo); the next draw is used [line 10] (killed 5)
+      ~ int(): rejection sampling boundary > a raw draw just below the limit is accepted without a redraw [line 18] (covered 64)
+      ~ int(): rejection sampling boundary > keeps redrawing while every draw is at or above the limit [line 25] (covered 64)
+      ✓ chance(): strict comparison > a draw exactly equal to p is a miss (the draw is uniform on [0, p) for a hit) [line 34] (killed 9)
+      ✓ normal(): polar-method rejection region > rejects s = 1 exactly (u = -1, v = 0) and redraws [line 44] (killed 1)
+      ✓ normal(): polar-method rejection region > rejects s = 0 exactly (u = v = 0) instead of taking log(0) [line 57] (killed 1)
+      ✓ poisson(): inverse-transform boundary > a product exactly equal to exp(-lambda) stops the count (strict >) [line 67] (killed 2)
+      ~ poisson(): inverse-transform boundary > a product just above exp(-lambda) counts one event and draws again [line 74] (covered 160)
+    rng.test.ts
+      ✓ FR-tech RNG: PCG32 correctness > matches the published pcg32-demo output for seed 42, sequence 54 [line 8] (killed 37)
+      ~ FR-tech RNG: PCG32 correctness > matches an independent BigInt implementation for the first 1,000 values [line 14] (covered 40)
+      ✓ FR-tech RNG: PCG32 correctness > matches the BigInt oracle for arbitrary 64-bit seeds (property) [line 20] (killed 3)
+      ~ FR-tech RNG: PCG32 correctness > round-trips through getState/fromState without changing the sequence [line 33] (covered 63)
+      ✓ FR-tech RNG: distributions > nextFloat stays in [0, 1) [line 42] (killed 3)
+      ✓ FR-tech RNG: distributions > passes a chi-square uniformity test (100 bins, 100000 samples, tier=commit) for at least 4 of 5 seeds [line 63] (killed 5)
+      ✓ FR-tech RNG: distributions > int(a, b) is unbiased on a span that does not divide 2^32 [line 81] (killed 10)
+      ✓ FR-tech RNG: distributions > int(a, b) honours bounds and rejects invalid ranges [line 92] (killed 9)
+      ✓ FR-tech RNG: distributions > normal() has mean ~0 and variance ~1 [line 109] (killed 20)
+      ✓ FR-tech RNG: distributions > poisson(0.1) has mean ~lambda and variance ~lambda [line 125] (killed 26)
+      ✓ FR-tech RNG: distributions > poisson(5) has mean ~lambda and variance ~lambda [line 125] (killed 3)
+      ~ FR-tech RNG: distributions > poisson(200) has mean ~lambda and variance ~lambda [line 125] (covered 167)
+      ✓ FR-tech RNG: distributions > poisson rejects invalid lambda and returns 0 for lambda = 0 [line 145] (killed 4)
+      ✓ FR-tech RNG: distributions > chance, pick and shuffle behave at their edges [line 153] (killed 8)
+      ✓ FR-tech RNG: sub-streams > splitmix64 matches the reference sequence from seed 0 [line 167] (killed 3)
+      ✓ FR-tech RNG: sub-streams > fnv1a64 matches known vectors [line 176] (killed 6)
+      ~ FR-tech RNG: sub-streams > streams for different systems are uncorrelated (n=100000, |r| < 0.016, tier=commit, smoke - not acceptance) [line 189] (covered 60)
+      ~ FR-tech RNG: sub-streams > derivation is deterministic and adding a stream does not change existing ones [line 220] (covered 56)
+    save-boundaries.test.ts
+      ✓ envelope boundaries > a file one byte shorter than the header is truncated; exactly the header is parsed further [line 42] (killed 13)
+      ✓ envelope boundaries > length mismatch reports both numbers [line 53] (killed 3)
+      ✓ envelope boundaries > messages for magic, envelope version, flags and checksum [line 62] (killed 4)
+      ✓ size limits are inclusive > saveGame: a payload exactly at maxRawBytes is written, one byte more is refused [line 73] (killed 4)
+      ✓ size limits are inclusive > loadGame: rawLength exactly at the limit loads, above it is too-large with both numbers [line 81] (killed 7)
+      ✓ size limits are inclusive > gameVersion of exactly 64 characters is accepted, 65 refused on save and on load [line 90] (killed 13)
+      ~ payload shape and decoding errors > undecodable bytes are decode-failed with the decoder message [line 102] (covered 140)
+      ✓ payload shape and decoding errors > a payload that is null is bad-payload [line 120] (killed 10)
+      ~ payload shape and decoding errors > a payload that is a string is bad-payload [line 120] (covered 225)
+      ~ payload shape and decoding errors > a payload that is a number is bad-payload [line 120] (covered 196)
+      ~ payload shape and decoding errors > a payload that is an array is bad-payload [line 120] (covered 251)
+      ✓ payload shape and decoding errors > a payload that is kernel null is bad-payload [line 120] (killed 1)
+      ✓ payload shape and decoding errors > a payload that is kernel a number is bad-payload [line 120] (killed 1)
+      ~ payload shape and decoding errors > a payload that is kernel missing is bad-payload [line 120] (covered 299)
+      ~ payload shape and decoding errors > a payload that is schemaVersion a string is bad-payload [line 120] (covered 273)
+      ✓ payload shape and decoding errors > a payload that is schemaVersion 0 is bad-payload [line 120] (killed 1)
+      ✓ payload shape and decoding errors > a payload that is gameVersion missing is bad-payload [line 120] (killed 1)
+      ✓ payload shape and decoding errors > a newer schema names both versions [line 126] (killed 2)
+      ✓ kernel error mapping in loadGame > a system snapshot older than the code is migration-required; newer is unsupported-version [line 136] (killed 11)
+      ✓ kernel error mapping in loadGame > other kernel errors become corrupt-snapshot with the kernel message and the cause attached [line 150] (killed 1)
+      ✓ kernel error mapping in loadGame > a system's own restore() failure is corrupt-snapshot prefixed 'system state rejected' [line 158] (killed 4)
+      ✓ kernel error mapping in loadGame > the dev option reaches the restored kernel [line 179] (killed 2)
+    save.test.ts
+      ✓ save/load round trip > load(save(k)) continues bit-identically to the uninterrupted kernel [line 36] (killed 34)
+      ~ save/load round trip > preserves -0, subnormals, Map order, a u64 seed and world metadata through the file [line 46] (covered 901)
+      ✓ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > any single-byte change anywhere in the file is rejected (property) [line 60] (killed 1)
+      ✓ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > every truncation and every appended byte is rejected [line 74] (killed 4)
+      ✓ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > the checksum covers the header too (flags, version, length are not trusted blindly) [line 85] (killed 13)
+      ~ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > payload corruption with a recomputed checksum still yields only structured errors (decoder/kernel robustness) [line 101] (covered 1332)
+      ✓ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > maps schema and system versions to dedicated codes [line 120] (killed 2)
+      ✓ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > a compressed save without a decompressor, or with garbage gzip, fails cleanly [line 143] (killed 1)
+      ~ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > rejects payloads above the size limit before decompressing anything [line 152] (covered 1234)
+      ✓ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > verifies the decompressor output against rawLength and rawChecksum (faulty decompressor) [line 159] (killed 2)
+      ✓ TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > a failed kernel cannot be saved [line 174] (killed 1)
+    schedule.test.ts
+      ✓ calendar (ADR-001: 1 tick = 1 hour, 360-day year) > decomposes ticks and round-trips through tickOf (property) [line 27] (killed 34)
+      ✓ calendar (ADR-001: 1 tick = 1 hour, 360-day year) > marks boundaries at the right ticks [line 42] (killed 13)
+      ✓ calendar (ADR-001: 1 tick = 1 hour, 360-day year) > assigns hours to bands and cost regimes [line 54] (killed 11)
+      ✓ calendar (ADR-001: 1 tick = 1 hour, 360-day year) > rejects invalid ticks and components [line 64] (killed 28)
+      ✓ schedule: authoritative order and derived lag (ARCHITECTURE §4.3) > SYSTEM_ORDER matches the §4.3 table exactly [line 73] (killed 4)
+      ✓ schedule: authoritative order and derived lag (ARCHITECTURE §4.3) > derives lagged and maxStaleness from order and field cadence [line 98] (killed 24)
+      ✓ scheduler (ROADMAP P1: calls per cadence in one year) > runs 8,640 / 2,160 / 360 / 12 / 1 times in one year; onDemand cannot be scheduled [line 112] (killed 55)
+      ✓ scheduler (ROADMAP P1: calls per cadence in one year) > runs systems in SYSTEM_ORDER regardless of registration order [line 123] (killed 3)
+      ~ scheduler (ROADMAP P1: calls per cadence in one year) > within a system, steps due together run tick -> yearly -> monthly -> daily -> band whatever the registration order [line 140] (covered 112)
+      ✓ scheduler (ROADMAP P1: calls per cadence in one year) > rejects a second step with the same cadence in one system [line 157] (killed 5)
+      ✓ scheduler (ROADMAP P1: calls per cadence in one year) > accepts only consecutive ticks starting at firstTick [line 163] (killed 11)
+      ✓ scheduler (ROADMAP P1: calls per cadence in one year) > a throwing step fails the scheduler: the error propagates, later systems do not run, every later runTick refuses [line 181] (killed 8)
+      ✓ schedule: self-reads are forbidden > isLagged / maxStaleness throw when a system reads its own published data [line 207] (killed 2)
+    world.test.ts
+      ✓ World: declaration and publishing > rejects a duplicate declaration and publishing an undeclared field, with exact messages [line 45] (killed 8)
+      ✓ World: declaration and publishing > tracks version, publishedAtTick, value and cadence; unpublished() names what is missing [line 61] (killed 6)
+      ✓ World: declaration and publishing > installValue stores the value and marks it published without touching version or publishedAtTick [line 73] (killed 3)
+      ✓ World: derived reads and read checks > deriveReads reports lagged and maxStaleness; an undeclared target is an error with a message [line 84] (killed 3)
+      ✓ World: derived reads and read checks > refuses undeclared reads and unpublished fields, with messages [line 100] (killed 12)
+      ✓ World: derived reads and read checks > a time-based read goes stale exactly one tick past maxStaleness (non-lagged: 24, lagged: 25) [line 118] (killed 7)
+      ✓ World: derived reads and read checks > an onDemand field never goes stale by time, and versionOf counts publishes [line 135] (killed 1)
+      ✓ World: metadata (snapshot / restore) > applyMeta installs version and publishedAtTick for every field, in declaration order [line 148] (killed 15)
+      ✓ World: metadata (snapshot / restore) > accepts the smallest legal values: version 1 and publishedAtTick -1 [line 155] (killed 1)
+      ✓ World: metadata (snapshot / restore) > rejects too few entries [line 170] (killed 3)
+      ~ World: metadata (snapshot / restore) > rejects too many entries [line 170] (covered 19)
+      ✓ World: metadata (snapshot / restore) > rejects another owner [line 170] (killed 14)
+      ✓ World: metadata (snapshot / restore) > rejects another field [line 170] (killed 1)
+      ✓ World: metadata (snapshot / restore) > rejects version 0 [line 170] (killed 1)
+      ~ World: metadata (snapshot / restore) > rejects fractional version [line 170] (covered 46)
+      ✓ World: metadata (snapshot / restore) > rejects publishedAtTick -2 [line 170] (killed 1)
+      ~ World: metadata (snapshot / restore) > rejects fractional publishedAtTick [line 170] (covered 42)
+      ~ World: metadata (snapshot / restore) > rejects NaN publishedAtTick [line 170] (covered 42)
+      ✓ World: dev views (epoch and Proxy traps) > republishing the SAME object keeps previously obtained views valid; a DIFFERENT object invalidates them [line 177] (killed 19)
+      ✓ World: dev views (epoch and Proxy traps) > stale-view message names the field and both epochs; an A -> B -> A swap is still stale [line 190] (killed 3)
+      ~ World: dev views (epoch and Proxy traps) > the very first publish does not bump the epoch (a view taken after it survives a same-object republish) [line 202] (covered 96)
+      ✓ World: dev views (epoch and Proxy traps) > returns primitives, null and undefined untouched (nothing to proxy) [line 211] (killed 1)
+      ~ World: dev views (epoch and Proxy traps) > non-dev mode hands out the raw object (zero-copy, no Proxy), whatever the owner does later [line 222] (covered 76)
+      ✓ World: dev views (epoch and Proxy traps) > Proxy traps, fresh and stale > get works for properties and for methods (bound to the real receiver) [line 241] (killed 2)
+      ✓ World: dev views (epoch and Proxy traps) > Proxy traps, fresh and stale > set / defineProperty / deleteProperty are rejected with the read-only error [line 254] (killed 9)
+      ✓ World: dev views (epoch and Proxy traps) > Proxy traps, fresh and stale > has and ownKeys work on a fresh view (`'x' in view`, Object.keys, spread) [line 264] (killed 2)
+      ✓ World: dev views (epoch and Proxy traps) > Proxy traps, fresh and stale > get, has and ownKeys all throw StaleViewError once the owner republished a different object [line 272] (killed 2)
+      ~ World: dev views (epoch and Proxy traps) > Proxy traps, fresh and stale > writes are rejected the same way on a stale view (read-only wins over stale for set/define/delete) [line 280] (covered 97)
+  test/integration
+    compression.test.ts
+      ✘ gzip adapters are interoperable > node compress -> web decompress and web compress -> node decompress [line 16] (covered 0)
+      ✓ gzip adapters are interoperable > a save written with one adapter loads with the other to the same state [line 22] (killed 103)
+      ✓ save/load through node zlib > continues bit-identically and shrinks the file [line 33] (killed 1)
+      ✓ save/load through node zlib > rejects corrupted compressed saves with a structured error [line 46] (killed 4)
+      ✓ save/load through node zlib > stops a decompression bomb that lies about its size (declared 1 MB, inflates to 10 MB) [line 57] (killed 1)
+      ~ save/load through web CompressionStream > continues bit-identically and shrinks the file [line 33] (covered 1333)
+      ~ save/load through web CompressionStream > rejects corrupted compressed saves with a structured error [line 46] (covered 627)
+      ~ save/load through web CompressionStream > stops a decompression bomb that lies about its size (declared 1 MB, inflates to 10 MB) [line 57] (covered 111)
+    dmath-golden.test.ts
+      ~ dmath bit-exact golden vectors > has the expected number of inputs for every function and the stored inputs are exactly what the generator produces [line 70] (covered 182)
+      ✓ dmath bit-exact golden vectors > the current dmath reproduces every stored output bit for bit [line 81] (killed 13)
+      ~ dmath bit-exact golden vectors > every stored value is within the accuracy bound of the BigInt reference (the table cannot freeze an inaccurate result) [line 85] (covered 57)
+      ✘ dmath bit-exact golden vectors > covers subnormal results, signed zeros, the trig limit and values on both sides of the internal thresholds [line 100] (covered 0)
+      ~ dmath bit-exact golden vectors > a one-bit change to any stored output is reported (the comparison is not vacuous) [line 110] (covered 417)
+    golden-hashes.test.ts
+      ✓ golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53) [line 51] (killed 42)
+      ✓ golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes [line 56] (killed 35)
+      ✘ golden state hashes > different seeds give different hashes (the table is not constant) [line 61] (covered 0)
+      ✘ golden state hashes > the CLI reports the same recorded hash for seed 1 / 3650 days as the golden table [line 67] (covered 0)
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/calendar.ts:46:19
+-     for (let i = 1; i < BAND_START_HOURS.length; i++) if (hour >= (BAND_START_HOURS[i] as number)) b = i;
++     for (let i = 1; i <= BAND_START_HOURS.length; i++) if (hour >= (BAND_START_HOURS[i] as number)) b = i;
+Tests ran:
+    golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53)
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+  and 105 more tests!
+
+
+[NoCoverage] AssignmentOperator
+packages/sim-core/src/kernel/canonical.ts:59:35
+-       while (cap < this.length + n) cap *= 2;
++       while (cap < this.length + n) cap /= 2;
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:59:12
+-       while (cap < this.length + n) cap *= 2;
++       while (false) cap *= 2;
+Tests ran:
+    golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53)
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+  and 50 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/kernel/canonical.ts:58:15
+-       let cap = this.buf.length * 2;
++       let cap = this.buf.length / 2;
+Tests ran:
+    golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53)
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+  and 50 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/kernel/canonical.ts:59:18
+-       while (cap < this.length + n) cap *= 2;
++       while (cap < this.length - n) cap *= 2;
+Tests ran:
+    golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53)
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+  and 50 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/canonical.ts:57:9
+-       if (this.length + n <= this.buf.length) return;
++       if (this.length + n < this.buf.length) return;
+Tests ran:
+    golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53)
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+  and 73 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/canonical.ts:59:12
+-       while (cap < this.length + n) cap *= 2;
++       while (cap <= this.length + n) cap *= 2;
+Tests ran:
+    golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53)
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+  and 50 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:115:7
+-         case 1:
+-           sink.u8((v[i] as number) & 0xff);
+-           break;
++         case 1:
+Tests ran:
+    decodeCanonical > preserves -0, NaN, subnormals, typed-array kinds and Map order
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+    canonical encoding (ARCHITECTURE §5) > separates types and shapes that would collide in a naive encoding
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:128:7
+-         case 6:
+-           sink.u32((v[i] as number) >>> 0);
+-           break;
++         case 6:
+Tests ran:
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:122:7
+-         case 4:
+-           sink.u16((v[i] as number) & 0xffff);
+-           break;
++         case 4:
+Tests ran:
+    decodeCanonical > round-trips bit-exactly: encode(decode(encode(v))) === encode(v) (property)
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:138:7
+-         case 10:
+-           sink.i64(v[i] as bigint);
+-           break;
++         case 10:
+Tests ran:
+    decodeCanonical > preserves -0, NaN, subnormals, typed-array kinds and Map order
+    encoder: growth and typed arrays > grows its buffer for large values and produces exactly the expected number of bytes
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+
+
+[Survived] CallExpression
+packages/sim-core/src/kernel/canonical.ts:254:5
+-       this.need(8);
++       ;
+Tests ran:
+    decodeCanonical > preserves -0, NaN, subnormals, typed-array kinds and Map order
+    encoder: growth and typed arrays > grows its buffer for large values and produces exactly the expected number of bytes
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+
+
+[Survived] CallExpression
+packages/sim-core/src/kernel/canonical.ts:260:5
+-       this.need(8);
++       ;
+Tests ran:
+    decodeCanonical > round-trips bit-exactly: encode(decode(encode(v))) === encode(v) (property)
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:229:9
+-       if (n < 0 || this.pos + n > this.bytes.length) throw new DecodeError(`truncated input at byte ${this.pos} (need ${n})`);
++       if (false || this.pos + n > this.bytes.length) throw new DecodeError(`truncated input at byte ${this.pos} (need ${n})`);
+Tests ran:
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+    save/load through web CompressionStream > continues bit-identically and shrinks the file
+  and 56 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/canonical.ts:229:9
+-       if (n < 0 || this.pos + n > this.bytes.length) throw new DecodeError(`truncated input at byte ${this.pos} (need ${n})`);
++       if (n <= 0 || this.pos + n > this.bytes.length) throw new DecodeError(`truncated input at byte ${this.pos} (need ${n})`);
+Tests ran:
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+    save/load through web CompressionStream > continues bit-identically and shrinks the file
+  and 56 more tests!
+
+
+[Survived] CallExpression
+packages/sim-core/src/kernel/canonical.ts:236:5
+-       this.need(2);
++       ;
+Tests ran:
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+    save/load through web CompressionStream > continues bit-identically and shrinks the file
+  and 33 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:288:7
+-         case 1:
+-           (out as Int8Array)[i] = (src.u8() << 24) >> 24;
+-           break;
++         case 1:
+Tests ran:
+    decodeCanonical > preserves -0, NaN, subnormals, typed-array kinds and Map order
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+    decoder: exact diagnostics > typed arrays: unknown tag, Uint16 / Int32 decoding, and the float32 representability check
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:295:7
+-         case 4:
+-           (out as Int16Array)[i] = (src.u16() << 16) >> 16;
+-           break;
++         case 4:
+Tests ran:
+    decodeCanonical > round-trips bit-exactly: encode(decode(encode(v))) === encode(v) (property)
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+    decoder: exact diagnostics > typed arrays: unknown tag, Uint16 / Int32 decoding, and the float32 representability check
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:316:7
+-         case 10:
+-           (out as BigInt64Array)[i] = src.i64();
+-           break;
++         case 10:
+Tests ran:
+    decodeCanonical > preserves -0, NaN, subnormals, typed-array kinds and Map order
+    encoder: growth and typed arrays > grows its buffer for large values and produces exactly the expected number of bytes
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/canonical.ts:301:7
+-         case 6:
+-           (out as Int32Array)[i] = src.u32() | 0;
+-           break;
++         case 6:
+Tests ran:
+    TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > payload corruption with a recomputed checksum still yields only structured errors (decoder/kernel robustness)
+    encoder: growth and typed arrays > round-trips every typed-array kind with extreme and negative values, bit for bit
+    decoder: exact diagnostics > typed arrays: unknown tag, Uint16 / Int32 decoding, and the float32 representability check
+
+
+[Survived] ArrayDeclaration
+packages/sim-core/src/kernel/canonical.ts:206:22
+-     write(sink, value, []);
++     write(sink, value, ["Stryker was here"]);
+Tests ran:
+    golden state hashes > the empty world reproduces its recorded hash for every seed (incl. a u64 seed above 2^53)
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+  and 78 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/kernel.ts:124:13
+-           if (e instanceof WorldError) throw new KernelError('corrupt-snapshot', e.message);
++           if (true) throw new KernelError('corrupt-snapshot', e.message);
+Tests ran:
+    TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > payload corruption with a recomputed checksum still yields only structured errors (decoder/kernel robustness)
+    kernel: restore validates the snapshot against the configured systems > world metadata for another field -> (s) => ({
+				...s,
+				world: s.world.map((m, i) => i === 0 ? {
+					...m,
+					field: "zzz"
+				} : m)
+			})
+    kernel: restore validates the snapshot against the configured systems > world metadata missing -> (s) => ({
+				...s,
+				world: []
+			})
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/kernel.ts:153:11
+-         if (e instanceof LedgerError) throw new KernelError('corrupt-snapshot', `ledger: ${e.message}`);
++         if (true) throw new KernelError('corrupt-snapshot', `ledger: ${e.message}`);
+Tests ran:
+    TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > payload corruption with a recomputed checksum still yields only structured errors (decoder/kernel robustness)
+    kernel: restore validates the snapshot against the configured systems > a corrupt ledger -> (s) => ({
+				...s,
+				ledger: {
+					...s.ledger,
+					count: 2
+				}
+			})
+    restore validation: messages and edge cases > a corrupt ledger is reported with the ledger prefix
+
+
+[Survived] ArrayDeclaration
+packages/sim-core/src/kernel/ledger-port.ts:68:117
+-         const owners = kind === AccountKind.Household ? HOUSEHOLD_OWNERS : kind === AccountKind.Firm ? FIRM_CLOSERS : [];
++         const owners = kind === AccountKind.Household ? HOUSEHOLD_OWNERS : kind === AccountKind.Firm ? FIRM_CLOSERS : ["Stryker was here"];
+Tests ran:
+    LedgerError: name, code and message for every failure > LedgerPort: development may close firms; the error for others names the kind
+    LedgerPort enforces the reason whitelist on every transfer method > closeAccount really closes owned accounts and refuses singletons for everyone
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/ledger.ts:165:9
+-       if (!Number.isSafeInteger(id) || id < 0) return false;
++       if (false) return false;
+Tests ran:
+    Ledger capacity and generation retirement > a slot whose generation is exhausted is retired, never reused, and its old handle stays dead
+    Ledger: balances and lifecycle > closing requires zero balance, frees the slot for reuse and rejects later use
+    Ledger: stale handles, shortfalls, periods, journal > a handle to a closed-then-reused slot is rejected as stale (ABA)
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+packages/sim-core/src/kernel/ledger.ts:165:9
+-       if (!Number.isSafeInteger(id) || id < 0) return false;
++       if (!Number.isSafeInteger(id) && id < 0) return false;
+Tests ran:
+    Ledger capacity and generation retirement > a slot whose generation is exhausted is retired, never reused, and its old handle stays dead
+    Ledger: balances and lifecycle > closing requires zero balance, frees the slot for reuse and rejects later use
+    Ledger: stale handles, shortfalls, periods, journal > a handle to a closed-then-reused slot is rejected as stale (ABA)
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/ledger.ts:165:38
+-       if (!Number.isSafeInteger(id) || id < 0) return false;
++       if (!Number.isSafeInteger(id) || false) return false;
+Tests ran:
+    Ledger capacity and generation retirement > a slot whose generation is exhausted is retired, never reused, and its old handle stays dead
+    Ledger: balances and lifecycle > closing requires zero balance, frees the slot for reuse and rejects later use
+    Ledger: stale handles, shortfalls, periods, journal > a handle to a closed-then-reused slot is rejected as stale (ABA)
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/ledger.ts:168:12
+-       return s < this.count && this.openFlag[s] === 1 && this.gen[s] === g;
++       return true && this.openFlag[s] === 1 && this.gen[s] === g;
+Tests ran:
+    Ledger capacity and generation retirement > a slot whose generation is exhausted is retired, never reused, and its old handle stays dead
+    Ledger: balances and lifecycle > closing requires zero balance, frees the slot for reuse and rejects later use
+    Ledger: stale handles, shortfalls, periods, journal > a handle to a closed-then-reused slot is rejected as stale (ABA)
+  and 4 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/ledger.ts:168:12
+-       return s < this.count && this.openFlag[s] === 1 && this.gen[s] === g;
++       return s <= this.count && this.openFlag[s] === 1 && this.gen[s] === g;
+Tests ran:
+    Ledger capacity and generation retirement > a slot whose generation is exhausted is retired, never reused, and its old handle stays dead
+    Ledger: balances and lifecycle > closing requires zero balance, frees the slot for reuse and rejects later use
+    Ledger: stale handles, shortfalls, periods, journal > a handle to a closed-then-reused slot is rejected as stale (ABA)
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/ledger.ts:243:9
+-       if (n < this.journalSize) return [...this.journal];
++       if (false) return [...this.journal];
+Tests ran:
+    Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > restore keeps caller options (journal, maxSlots) and copies periodFlows instead of aliasing them
+    Ledger: stale handles, shortfalls, periods, journal > journal keeps the last N transfers in order when enabled, nothing when disabled
+    journal edge cases > returns entries in order while the ring is not yet full, and is absent when journalSize is 0
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/ledger.ts:253:21
+-       for (let i = 0; i < this.count; i++) if (this.openFlag[i] === 1) s += this.bal[i] as number;
++       for (let i = 0; i <= this.count; i++) if (this.openFlag[i] === 1) s += this.bal[i] as number;
+Tests ran:
+    Ledger: balances and lifecycle > opens accounts at zero; funding is always an explicit transfer
+    Ledger: conservation under random lifecycles (property, ROADMAP P7) > random lifecycles (25 runs x <= 400 steps) keep INV-MONEY exact, no internal account (except city) negative
+    LedgerError: name, code and message for every failure > totalAll and internalTotal report non-zero sums exactly (with the sign) and only over open slots
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/ledger.ts:260:21
+-       for (let i = 0; i < this.count; i++) {
++       for (let i = 0; i <= this.count; i++) {
+Tests ran:
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+    save/load through web CompressionStream > continues bit-identically and shrinks the file
+  and 116 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/ledger.ts:350:21
+-       for (let i = 4; i < n; i++) {
++       for (let i = 4; i <= n; i++) {
+Tests ran:
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+    save/load through web CompressionStream > continues bit-identically and shrinks the file
+  and 69 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/ledger.ts:423:11
+-         if (e instanceof MoneyError) throw new LedgerError('overflow', `transfer of ${amount} would overflow: ${e.message}`);
++         if (true) throw new LedgerError('overflow', `transfer of ${amount} would overflow: ${e.message}`);
+Tests ran:
+    Ledger: balances and lifecycle > throws instead of overflowing the safe-integer range
+    error messages name the offending account and reason > overflow is reported as such and leaves no partial state
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/ledger.ts:431:11
+-         if (this.journal.length < this.journalSize) this.journal.push(entry);
++         if (false) this.journal.push(entry);
+Tests ran:
+    Ledger.restore rejects every structural corruption (table-driven, ROADMAP P18) > restore keeps caller options (journal, maxSlots) and copies periodFlows instead of aliasing them
+    Ledger: stale handles, shortfalls, periods, journal > journal keeps the last N transfers in order when enabled, nothing when disabled
+    journal edge cases > returns entries in order while the ring is not yet full, and is absent when journalSize is 0
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/kernel/ledger.ts:215:9
+-       if (unpaid > 0) this.liab[f] = cents((this.liab[f] as number) + unpaid);
++       if (true) this.liab[f] = cents((this.liab[f] as number) + unpaid);
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/ledger.ts:215:9
+-       if (unpaid > 0) this.liab[f] = cents((this.liab[f] as number) + unpaid);
++       if (unpaid >= 0) this.liab[f] = cents((this.liab[f] as number) + unpaid);
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/kernel/schedule.ts:96:10
+-     return orderOf(writer) >= orderOf(reader);
++     return orderOf(writer) > orderOf(reader);
+Tests ran:
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+  and 92 more tests!
+
+
+[Survived] ArrayDeclaration
+packages/sim-core/src/kernel/schedule.ts:144:52
+-       const list = this.bySystem.get(step.system) ?? [];
++       const list = this.bySystem.get(step.system) ?? ["Stryker was here"];
+Tests ran:
+    golden state hashes > the toy world (two systems, ledger traffic, 400 game days) reproduces its recorded hashes
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+  and 103 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/bits.ts:40:13
+-     const a = x < 0 ? -x : x;
++     const a = x <= 0 ? -x : x;
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/bits.ts:44:7
+-     if (k > 1023) return x * pow2(SCALE_STEP) * pow2(k - SCALE_STEP);
++     if (k >= 1023) return x * pow2(SCALE_STEP) * pow2(k - SCALE_STEP);
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/bits.ts:45:7
+-     if (k < -1022) return x * pow2(-SCALE_STEP) * pow2(k + SCALE_STEP);
++     if (k <= -1022) return x * pow2(-SCALE_STEP) * pow2(k + SCALE_STEP);
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:64:13
+-     const a = x < 0 ? -x : x;
++     const a = x <= 0 ? -x : x;
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > expm1 is accurate near zero and continuous at |x| = 1
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/math/dmath.ts:65:7
+-     if (a <= 0.34657359027997264) return expm1Kernel(x);
++     if (false) return expm1Kernel(x);
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > expm1 is accurate near zero and continuous at |x| = 1
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:65:7
+-     if (a <= 0.34657359027997264) return expm1Kernel(x);
++     if (a < 0.34657359027997264) return expm1Kernel(x);
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > expm1 is accurate near zero and continuous at |x| = 1
+  and 3 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/math/dmath.ts:66:23
+-     if (x > 700) return exp(x) - 1;
++     if (x > 700) return exp(x) + 1;
+Tests ran:
+    dmath: boundaries and branches > expm1 beyond its reduced range (x > 700, x < -40) matches the reference
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:66:7
+-     if (x > 700) return exp(x) - 1;
++     if (x >= 700) return exp(x) - 1;
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > expm1 is accurate near zero and continuous at |x| = 1
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:67:7
+-     if (x < -40) return exp(x) - 1; // result rounds to -1 + tiny
++     if (x <= -40) return exp(x) - 1; // result rounds to -1 + tiny
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > expm1 is accurate near zero and continuous at |x| = 1
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:79:7
+-     if (v < 2.2250738585072014e-308) {
++     if (v <= 2.2250738585072014e-308) {
+Tests ran:
+    FR-tech RNG: distributions > normal() has mean ~0 and variance ~1
+    dmath accuracy vs BigInt reference (ROADMAP P1) > log <= 2 ULP over all positive finite doubles (1000 samples incl. subnormals and near 1)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > pow relative error <= (3|z| + 4) * 2^-53 at |z| in {1, 10, 50} and random points
+  and 7 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:114:9
+-       if (y < 0) throw new DomainError(`pow(0, ${y}): negative power of zero`);
++       if (y <= 0) throw new DomainError(`pow(0, ${y}): negative power of zero`);
+Tests ran:
+    dmath special values and domain errors (INV-FINITE) > pow special cases and domain errors
+    dmath: every guard throws its own message > pow 0^-1
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:117:7
+-     if (x < 0) {
++     if (x <= 0) {
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > pow relative error <= (3|z| + 4) * 2^-53 at |z| in {1, 10, 50} and random points
+    dmath special values and domain errors (INV-FINITE) > pow special cases and domain errors
+    dmath: every guard throws its own message > pow negative base
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/math/dmath.ts:130:7
+-     if (n === 0) return 1;
++     if (false) return 1;
+Tests ran:
+    dmath special values and domain errors (INV-FINITE) > powInt is exact for small integer powers and validates n
+    dmath: every guard throws its own message > powInt 0^-1
+    dmath: boundaries and branches > powInt accepts exactly +/-16 and handles zero bases
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:131:18
+-     if (x === 0 && n < 0) throw new DomainError(`powInt(0, ${n}): negative power of zero`);
++     if (x === 0 && n <= 0) throw new DomainError(`powInt(0, ${n}): negative power of zero`);
+Tests ran:
+    dmath special values and domain errors (INV-FINITE) > powInt is exact for small integer powers and validates n
+    dmath: every guard throws its own message > powInt 0^-1
+    dmath: boundaries and branches > powInt accepts exactly +/-16 and handles zero bases
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:132:11
+-     let e = n < 0 ? -n : n;
++     let e = n <= 0 ? -n : n;
+Tests ran:
+    dmath special values and domain errors (INV-FINITE) > powInt is exact for small integer powers and validates n
+    dmath: boundaries and branches > powInt accepts exactly +/-16 and handles zero bases
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:140:10
+-     return n < 0 ? 1 / result : result;
++     return n <= 0 ? 1 / result : result;
+Tests ran:
+    dmath special values and domain errors (INV-FINITE) > powInt is exact for small integer powers and validates n
+    dmath: boundaries and branches > powInt accepts exactly +/-16 and handles zero bases
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/math/dmath.ts:97:7
+-     if (e === 0) return logm;
++     if (false) return logm;
+Tests ran:
+    FR-tech RNG: distributions > normal() has mean ~0 and variance ~1
+    dmath accuracy vs BigInt reference (ROADMAP P1) > log <= 2 ULP over all positive finite doubles (1000 samples incl. subnormals and near 1)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > pow relative error <= (3|z| + 4) * 2^-53 at |z| in {1, 10, 50} and random points
+  and 7 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/math/dmath.ts:170:7
+-     r = t - w;
++     r = t + w;
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sin <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > cos <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sin/cos <= 2 ULP + 2^-60 on 1e4 < |x| <= 2^19*pi/2 (1000 samples)
+  and 4 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/math/dmath.ts:172:13
+-     const y = r - w;
++     const y = r + w;
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sin <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > cos <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sin/cos <= 2 ULP + 2^-60 on 1e4 < |x| <= 2^19*pi/2 (1000 samples)
+  and 4 more tests!
+
+
+[Survived] UnaryOperator
+packages/sim-core/src/math/dmath.ts:181:11
+-     let p = -invFact(19);
++     let p = +invFact(19);
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sin <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > cos <= 2 ULP + 2^-60 on |x| <= 1e4 (1000 samples)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sin/cos <= 2 ULP + 2^-60 on 1e4 < |x| <= 2^19*pi/2 (1000 samples)
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:305:13
+-     const a = x < 0 ? -x : x;
++     const a = x <= 0 ? -x : x;
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:307:7
+-     if (a > 22) {
++     if (a >= 22) {
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:309:14
+-     } else if (a < 3.725290298461914e-9) {
++     } else if (a <= 3.725290298461914e-9) {
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:311:14
+-     } else if (a >= 1) {
++     } else if (a > 1) {
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath bit-exact golden vectors > the current dmath reproduces every stored output bit for bit
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:317:10
+-     return x < 0 ? -z : z;
++     return x <= 0 ? -z : z;
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > tanh <= 2 ULP (1000 samples, |x| in [2^-40, 30] plus edges)
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:323:7
+-     if (x >= -1 && x <= 1) return 0.5 + 0.5 * tanh(0.5 * x);
++     if (x > -1 && x <= 1) return 0.5 + 0.5 * tanh(0.5 * x);
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN
+    dmath bit-exact golden vectors > the current dmath reproduces every stored output bit for bit
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:323:18
+-     if (x >= -1 && x <= 1) return 0.5 + 0.5 * tanh(0.5 * x);
++     if (x >= -1 && x < 1) return 0.5 + 0.5 * tanh(0.5 * x);
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN
+    dmath bit-exact golden vectors > the current dmath reproduces every stored output bit for bit
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:324:7
+-     if (x > 0) return divBySum(1, 1, exp(-x));
++     if (x >= 0) return divBySum(1, 1, exp(-x));
+Tests ran:
+    dmath accuracy vs BigInt reference (ROADMAP P1) > sigmoid <= 2 ULP (1000 samples on [-740, 740])
+    dmath special values and domain errors (INV-FINITE) > tanh and sigmoid saturate and reject NaN
+    dmath bit-exact golden vectors > the current dmath reproduces every stored output bit for bit
+  and 1 more test!
+
+
+[Survived] ArrayDeclaration
+packages/sim-core/src/math/dmath.ts:18:25
+-     const out: number[] = [];
++     const out: number[] = ["Stryker was here"];
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+packages/sim-core/src/math/dmath.ts:33:10
+-     return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
++     return false ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+packages/sim-core/src/math/dmath.ts:33:10
+-     return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
++     return true ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:33:10
+-     return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
++     return x > 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/dmath.ts:33:10
+-     return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
++     return x < 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+packages/sim-core/src/math/dmath.ts:47:7
+-     if (x === 0) return 1;
++     if (false) return 1;
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/money.ts:67:15
+-     const neg = prod < 0n;
++     const neg = prod <= 0n;
+Tests ran:
+    math/money > mulRateBp rounds exact decimal ties half-to-even (fiscal rates)
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/money.ts:83:16
+-     const sign = amount < 0 ? -1 : 1;
++     const sign = amount <= 0 ? -1 : 1;
+Tests ran:
+    money: exact results and messages > splitEven puts the extra cents first, for negative amounts too
+    math/money > splitEven parts sum exactly and differ by at most one cent (property)
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/math/money.ts:84:15
+-     const abs = amount * sign;
++     const abs = amount / sign;
+Tests ran:
+    money: exact results and messages > splitEven puts the extra cents first, for negative amounts too
+    math/money > splitEven parts sum exactly and differ by at most one cent (property)
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/money.ts:102:16
+-     const sign = amount < 0 ? -1 : 1;
++     const sign = amount <= 0 ? -1 : 1;
+Tests ran:
+    money: exact results and messages > splitByWeights gives leftover cents to the largest remainders, ties to the lowest index
+    money: exact results and messages > splitByWeights breaks every remainder tie by ascending index, for many sizes
+    math/money > splitByWeights parts sum exactly, are deterministic and roughly proportional (property)
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/math/money.ts:103:15
+-     const abs = amount * sign;
++     const abs = amount / sign;
+Tests ran:
+    money: exact results and messages > splitByWeights gives leftover cents to the largest remainders, ties to the lowest index
+    money: exact results and messages > splitByWeights breaks every remainder tie by ascending index, for many sizes
+    math/money > splitByWeights parts sum exactly, are deterministic and roughly proportional (property)
+
+
+[Survived] ArithmeticOperator
+packages/sim-core/src/math/money.ts:118:36
+-     rems.sort((a, b) => b.r - a.r || a.i - b.i);
++     rems.sort((a, b) => b.r - a.r || a.i + b.i);
+Tests ran:
+    money: exact results and messages > splitByWeights gives leftover cents to the largest remainders, ties to the lowest index
+    money: exact results and messages > splitByWeights breaks every remainder tie by ascending index, for many sizes
+    math/money > splitByWeights parts sum exactly, are deterministic and roughly proportional (property)
+
+
+[Survived] EqualityOperator
+packages/sim-core/src/math/rng.ts:146:21
+-         const chunk = remaining > 30 ? 30 : remaining;
++         const chunk = remaining >= 30 ? 30 : remaining;
+Tests ran:
+    FR-tech RNG: distributions > poisson(0.1) has mean ~lambda and variance ~lambda
+    FR-tech RNG: distributions > poisson(5) has mean ~lambda and variance ~lambda
+    FR-tech RNG: distributions > poisson(200) has mean ~lambda and variance ~lambda
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/math/rng.ts:113:9
+-       if (span === TWO32) return min + this.nextU32();
++       if (false) return min + this.nextU32();
+Ran all tests for this mutant.
+
+[NoCoverage] StringLiteral
+packages/sim-core/src/save/save.ts:191:52
+-     if (v < SAVE_SCHEMA_VERSION) throw new LoadError('migration-required', `save schema ${v} needs migration (P18)`);
++     if (v < SAVE_SCHEMA_VERSION) throw new LoadError("", `save schema ${v} needs migration (P18)`);
+
+[NoCoverage] StringLiteral
+packages/sim-core/src/save/save.ts:191:74
+-     if (v < SAVE_SCHEMA_VERSION) throw new LoadError('migration-required', `save schema ${v} needs migration (P18)`);
++     if (v < SAVE_SCHEMA_VERSION) throw new LoadError('migration-required', ``);
+
+[Survived] ConditionalExpression
+packages/sim-core/src/save/save.ts:175:9
+-       if (e instanceof DecodeError) throw new LoadError('decode-failed', e.message, e);
++       if (true) throw new LoadError('decode-failed', e.message, e);
+Tests ran:
+    TEST_PLAN §6.1b strict corruption property: identical state or a structured LoadError > payload corruption with a recomputed checksum still yields only structured errors (decoder/kernel robustness)
+    envelope boundaries > a file one byte shorter than the header is truncated; exactly the header is parsed further
+    payload shape and decoding errors > undecodable bytes are decode-failed with the decoder message
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/save/save.ts:181:5
+-       typeof p === 'object' &&
++       true &&
+Tests ran:
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+    save/load through web CompressionStream > continues bit-identically and shrinks the file
+  and 23 more tests!
+
+
+[Survived] ConditionalExpression
+packages/sim-core/src/save/save.ts:191:7
+-     if (v < SAVE_SCHEMA_VERSION) throw new LoadError('migration-required', `save schema ${v} needs migration (P18)`);
++     if (false) throw new LoadError('migration-required', `save schema ${v} needs migration (P18)`);
+Tests ran:
+    gzip adapters are interoperable > a save written with one adapter loads with the other to the same state
+    save/load through node zlib > continues bit-identically and shrinks the file
+    save/load through web CompressionStream > continues bit-identically and shrinks the file
+  and 14 more tests!
+
+
+Ran 11.41 tests per mutant on average.
+--------------------|------------------|----------|-----------|------------|----------|----------|
+                    | % Mutation score |          |           |            |          |          |
+File                |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+--------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files           |  97.08 |   97.18 |     2809 |        47 |         83 |        3 |        5 |
+ kernel             |  97.89 |   97.95 |     1793 |        19 |         38 |        1 |        5 |
+  calendar.ts       |  99.15 |   99.15 |      115 |         1 |          1 |        0 |        0 |
+  canonical.ts      |  94.08 |   94.36 |      314 |         4 |         19 |        1 |        2 |
+  hash.ts           | 100.00 |  100.00 |       41 |         8 |          0 |        0 |        0 |
+  kernel.ts         |  99.10 |   99.10 |      219 |         1 |          2 |        0 |        0 |
+  ledger-port.ts    |  98.08 |   98.08 |       51 |         0 |          1 |        0 |        1 |
+  ledger-reasons.ts | 100.00 |  100.00 |      228 |         0 |          0 |        0 |        0 |
+  ledger.ts         |  97.75 |   97.75 |      559 |         5 |         13 |        0 |        1 |
+  schedule.ts       |  98.28 |   98.28 |      114 |         0 |          2 |        0 |        1 |
+  system.ts         | 100.00 |  100.00 |        1 |         0 |          0 |        0 |        0 |
+  world.ts          | 100.00 |  100.00 |      151 |         0 |          0 |        0 |        0 |
+ math               |  95.32 |   95.32 |      827 |        28 |         42 |        0 |        0 |
+  bits.ts           |  96.05 |   96.05 |       73 |         0 |          3 |        0 |        0 |
+  dmath.ts          |  93.23 |   93.23 |      417 |        10 |         31 |        0 |        0 |
+  money.ts          |  96.20 |   96.20 |      151 |         1 |          6 |        0 |        0 |
+  rng.ts            |  99.02 |   99.02 |      186 |        17 |          2 |        0 |        0 |
+ save               |  97.42 |   98.44 |      189 |         0 |          3 |        2 |        0 |
+  save.ts           |  97.42 |   98.44 |      189 |         0 |          3 |        2 |        0 |
+--------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m13:38:16 (20064) INFO JsonReporter[39m Your report can be found at: file:///D:/github/Virtual%20Metropolis/reports/mutation/mutation.json
+[32m13:38:16 (20064) INFO HtmlReporter[39m Your report can be found at: file:///D:/github/Virtual%20Metropolis/reports/mutation/mutation.html
+[32m13:38:16 (20064) INFO MutationTestExecutor[39m Done in 17 minutes and 52 seconds.
+
+# ended 2026-12-20T05:38:16.853Z  exit 0

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Verifies docs/evidence/phase-01-equivalent-mutants.md against the final Stryker report: every surviving /
-// uncovered mutant in save/, kernel/ledger* and math/ must sit on a source line the document names.
+// uncovered mutant in save/, kernel/ (every file) and math/ must sit on a source line the document names.
 //   node scripts/check-mutants-doc.mjs [report.json] [doc.md]
 // Exit 0 = every survivor is accounted for; 1 = lists the undocumented survivors.
 
@@ -35,7 +35,7 @@ const missing = [];
 let checked = 0;
 for (const [file, data] of Object.entries(report.files)) {
   const short = file.replace(/\\/g, '/').replace(/^.*src\//, '');
-  if (!/^(save\/|kernel\/ledger|math\/)/.test(short)) continue;
+  if (!/^(save\/|kernel\/|math\/)/.test(short)) continue;
   for (const m of data.mutants) {
     if (m.status !== 'Survived' && m.status !== 'NoCoverage') continue;
     checked++;

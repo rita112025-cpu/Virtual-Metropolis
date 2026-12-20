@@ -5,15 +5,15 @@
       "step": "typecheck",
       "command": "npm run typecheck",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:03:15.319Z",
-      "endedAt": "2026-12-13T06:03:19.066Z",
-      "durationMs": 3747,
+      "startedAt": "2026-12-20T06:04:56.810Z",
+      "endedAt": "2026-12-20T06:05:00.712Z",
+      "durationMs": 3902,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -27,15 +27,15 @@
       "step": "lint",
       "command": "npx eslint .",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:03:19.663Z",
-      "endedAt": "2026-12-13T06:03:24.418Z",
-      "durationMs": 4755,
+      "startedAt": "2026-12-20T06:05:01.369Z",
+      "endedAt": "2026-12-20T06:05:06.426Z",
+      "durationMs": 5057,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -49,15 +49,15 @@
       "step": "check-deps",
       "command": "node scripts/check-deps.mjs",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:03:25.026Z",
-      "endedAt": "2026-12-13T06:03:25.826Z",
-      "durationMs": 800,
+      "startedAt": "2026-12-20T06:05:06.973Z",
+      "endedAt": "2026-12-20T06:05:07.748Z",
+      "durationMs": 775,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -71,15 +71,15 @@
       "step": "unit-commit-tier",
       "command": "npx vitest run",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:03:26.404Z",
-      "endedAt": "2026-12-13T06:03:40.905Z",
-      "durationMs": 14501,
+      "startedAt": "2026-12-20T06:05:08.358Z",
+      "endedAt": "2026-12-20T06:05:24.885Z",
+      "durationMs": 16527,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -90,18 +90,40 @@
       "log": "evidence/phase-01/unit-commit-tier.log"
     },
     {
+      "step": "slow-tests",
+      "command": "node scripts/slow-tests.mjs",
+      "cwd": ".",
+      "startedAt": "2026-12-20T06:05:25.559Z",
+      "endedAt": "2026-12-20T06:05:42.400Z",
+      "durationMs": 16841,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/slow-tests.log"
+    },
+    {
       "step": "unit-gate-tier",
       "command": "npx vitest run",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:03:41.451Z",
-      "endedAt": "2026-12-13T06:04:09.544Z",
-      "durationMs": 28093,
+      "startedAt": "2026-12-20T06:05:42.963Z",
+      "endedAt": "2026-12-20T06:06:11.289Z",
+      "durationMs": 28326,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": "gate",
@@ -117,15 +139,15 @@
       "step": "coverage",
       "command": "npx vitest run --coverage",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:04:10.231Z",
-      "endedAt": "2026-12-13T06:04:26.584Z",
-      "durationMs": 16353,
+      "startedAt": "2026-12-20T06:06:11.890Z",
+      "endedAt": "2026-12-20T06:06:28.718Z",
+      "durationMs": 16828,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -139,15 +161,15 @@
       "step": "mutation",
       "command": "npx stryker run",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:04:27.169Z",
-      "endedAt": "2026-12-13T06:28:21.551Z",
-      "durationMs": 1434382,
+      "startedAt": "2026-12-20T06:06:29.279Z",
+      "endedAt": "2026-12-20T06:27:32.216Z",
+      "durationMs": 1262937,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -161,15 +183,15 @@
       "step": "mutation-summary",
       "command": "node scripts/mutation-summary.mjs reports/mutation/mutation.json --out evidence/phase-01/mutation-summary.md",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:28:22.175Z",
-      "endedAt": "2026-12-13T06:28:22.369Z",
-      "durationMs": 194,
+      "startedAt": "2026-12-20T06:27:34.349Z",
+      "endedAt": "2026-12-20T06:27:34.563Z",
+      "durationMs": 214,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -183,15 +205,15 @@
       "step": "mutants-documented",
       "command": "node scripts/check-mutants-doc.mjs reports/mutation/mutation.json docs/evidence/phase-01-equivalent-mutants.md",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:28:22.924Z",
-      "endedAt": "2026-12-13T06:28:23.092Z",
-      "durationMs": 168,
+      "startedAt": "2026-12-20T06:27:35.128Z",
+      "endedAt": "2026-12-20T06:27:35.323Z",
+      "durationMs": 195,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -202,18 +224,40 @@
       "log": "evidence/phase-01/mutants-documented.log"
     },
     {
+      "step": "assertions",
+      "command": "node scripts/count-assertions.mjs --baseline docs/evidence/phase-01-assertions-baseline.json",
+      "cwd": ".",
+      "startedAt": "2026-12-20T06:27:35.967Z",
+      "endedAt": "2026-12-20T06:27:36.717Z",
+      "durationMs": 750,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/assertions.log"
+    },
+    {
       "step": "e2e-determinism",
       "command": "npx playwright test",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:28:23.699Z",
-      "endedAt": "2026-12-13T06:29:04.119Z",
-      "durationMs": 40420,
+      "startedAt": "2026-12-20T06:27:37.342Z",
+      "endedAt": "2026-12-20T06:27:55.079Z",
+      "durationMs": 17737,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -227,15 +271,15 @@
       "step": "build-cli",
       "command": "npm run build:cli",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:29:04.695Z",
-      "endedAt": "2026-12-13T06:29:08.443Z",
-      "durationMs": 3748,
+      "startedAt": "2026-12-20T06:27:55.697Z",
+      "endedAt": "2026-12-20T06:27:58.114Z",
+      "durationMs": 2417,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -249,15 +293,15 @@
       "step": "cli-run-a",
       "command": "node packages/sim-headless/build/bin.js run --seed 1 --days 3650",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:29:09.008Z",
-      "endedAt": "2026-12-13T06:29:09.232Z",
-      "durationMs": 224,
+      "startedAt": "2026-12-20T06:27:58.744Z",
+      "endedAt": "2026-12-20T06:27:58.994Z",
+      "durationMs": 250,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -271,15 +315,15 @@
       "step": "cli-run-b",
       "command": "node packages/sim-headless/build/bin.js run --seed 1 --days 3650",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:29:09.817Z",
-      "endedAt": "2026-12-13T06:29:10.044Z",
-      "durationMs": 227,
+      "startedAt": "2026-12-20T06:27:59.631Z",
+      "endedAt": "2026-12-20T06:27:59.909Z",
+      "durationMs": 278,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,
@@ -293,15 +337,15 @@
       "step": "cli-bench",
       "command": "node packages/sim-headless/build/bin.js bench --days 360 --repeat 5",
       "cwd": ".",
-      "startedAt": "2026-12-13T06:29:10.654Z",
-      "endedAt": "2026-12-13T06:29:10.890Z",
-      "durationMs": 236,
+      "startedAt": "2026-12-20T06:28:00.607Z",
+      "endedAt": "2026-12-20T06:28:00.840Z",
+      "durationMs": 233,
       "exitCode": 0,
-      "head": "df686e03df251d6feea1918aed45d36cf3912f3f",
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
       "worktree": {
         "clean": false,
-        "sha256": "fd54d62706c9527b23d272fb1c5f3cf7b94e2244735b75cb715f63953625e311",
-        "untrackedFiles": 30
+        "sha256": "1b8cdf37390b6e1672b6f830aa08e23e54fa01b22b9b2185459a798eba71d24e",
+        "untrackedFiles": 21
       },
       "env": {
         "VM_TEST_TIER": null,

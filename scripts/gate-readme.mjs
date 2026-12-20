@@ -78,6 +78,7 @@ if (has('e2e-results.json')) {
   for (const s of r.suites ?? []) walk(s);
   P('| 瀏覽器 | 結果 | 嘗試次數 |', '|---|---|---|');
   for (const [b, st, n] of rows) P(`| ${b} | ${st} | ${n} |`);
+  P('', '> **WebKit 的限制**：以上表格是實作端這台機器的結果。審查端 2026-12-18 在同一台機器重跑時，WebKit 無法啟動（錯誤碼 0xC0E90002，最小探針 chromium／firefox 成功、webkit 連續 4 次失敗），因此 **WebKit 通過為「採信但未被審查端獨立重現」**，這台機器上 WebKit 啟動不穩定（環境問題，從未出現比對不一致）。詳見 `phase-01-notes.md` 偏差 #2。', '');
   P('', '比對內容（與 Node 參考值逐位元相等）：PCG32 10,000 個 u32、10,000 個 nextFloat；dmath 7 個函數各約 1,428 個樣本的 float64 位元；toy 系統 60 天後的 kernel stateHash；未壓縮 payload 雜湊；瀏覽器自身 CompressionStream 壓縮存檔「解壓後」的 payload 雜湊；存檔 → 讀檔 → 繼續 30 天後的 stateHash（未壓縮與 gzip 兩條路徑）。**不比對壓縮後的位元組**（TEST_PLAN §6.1b）。', '');
 }
 
@@ -100,8 +101,32 @@ P('- `vm bench` 在 P1 是空殼（尚無遊戲系統），其數字**不代表�
 
 // --- static sections (kept in docs/evidence/, outside the archived evidence directory) -------------
 const NOTES = join(ROOT, 'docs', 'evidence', 'phase-01-notes.md');
-const EQUIV = join(ROOT, 'docs', 'evidence', 'phase-01-equivalent-mutants.md');
+P('## 斷言數量守護', '');
+if (has('assertions.log')) {
+  const m = read('assertions.log').match(/assertions: (\d+) in (\d+) test files[\s\S]*?(ok: [^\n]+|\d+ decrease\(s\)[^\n]*)/);
+  if (m) P(`- 目前 ${m[1]} 個斷言（${m[2]} 個測試檔）；對照基準 [docs/evidence/phase-01-assertions-baseline.json](../../docs/evidence/phase-01-assertions-baseline.json)：**${m[3]}**。減少時必須在 DEFECTS.md 或 CHANGELOG-acceptance 說明理由（TEST_PLAN §3）。`);
+}
+P('');
+// Hand-written gate documents live in docs/ (the evidence directory is archived on every gate rerun) and are copied in.
+const COPIES = [
+  ['docs/evidence/phase-01-equivalent-mutants.md', 'equivalent-mutants.md'],
+  ['docs/evidence/phase-01-review-log.md', 'review-log.md'],
+  ['docs/evidence/phase-01-adversarial.md', 'adversarial.md'],
+  ['DEFECTS.md', 'DEFECTS.md'],
+  ['test/golden/golden-hashes.json', 'golden-hashes.json'],
+  ['test/golden/dmath-golden.json', 'dmath-golden.json'],
+  ['docs/evidence/phase-01-assertions-baseline.json', 'assertions-baseline.json'],
+];
+for (const [from, to] of COPIES) copyFileSync(join(ROOT, from), join(DIR, to));
+P('## 閘門文件（TEST_PLAN §9）', '');
+P('| 文件 | 內容 |', '|---|---|');
+P('| [DEFECTS.md](DEFECTS.md) | 缺陷登記 D-01-xx：重現、根因、修正、回歸測試（G5） |');
+P('| [review-log.md](review-log.md) | 審查意見與「採納／不採納＋理由」（G3） |');
+P('| [adversarial.md](adversarial.md) | 對抗測試清單，每項附測試名稱與結果（G4） |');
+P('| [equivalent-mutants.md](equivalent-mutants.md) | 存活變異判定（E 等價／U 不可達／S 低於驗收精度／H 難以隨機命中），由 `check-mutants-doc.mjs` 對照最終報告 |');
+P('| [golden-hashes.json](golden-hashes.json) | 空世界與 toy 世界的狀態雜湊黃金值（P2 起黃金重播的基準） |');
+P('| [dmath-golden.json](dmath-golden.json) | dmath 1,168 筆位元級黃金向量（Node 與三種瀏覽器皆逐位元比對） |');
+P('| [assertions-baseline.json](assertions-baseline.json) | 斷言數量基準（P2 閘門起與之比較） |', '');
 P(readFileSync(NOTES, 'utf8'));
-copyFileSync(EQUIV, join(DIR, 'equivalent-mutants.md'));
 writeFileSync(join(DIR, 'README.md'), `${out.join('\n')}\n`);
 process.stdout.write(`wrote evidence/phase-01/README.md (${steps.length} steps, all ok: ${allOk})\n`);

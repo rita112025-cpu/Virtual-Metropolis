@@ -1,0 +1,359 @@
+{
+  "phase": "01",
+  "steps": [
+    {
+      "step": "typecheck",
+      "command": "npm run typecheck",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:19:06.486Z",
+      "endedAt": "2026-12-20T05:19:09.940Z",
+      "durationMs": 3454,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/typecheck.log"
+    },
+    {
+      "step": "lint",
+      "command": "npx eslint .",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:19:10.454Z",
+      "endedAt": "2026-12-20T05:19:13.824Z",
+      "durationMs": 3370,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/lint.log"
+    },
+    {
+      "step": "check-deps",
+      "command": "node scripts/check-deps.mjs",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:19:14.244Z",
+      "endedAt": "2026-12-20T05:19:14.961Z",
+      "durationMs": 717,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/check-deps.log"
+    },
+    {
+      "step": "unit-commit-tier",
+      "command": "npx vitest run",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:19:15.379Z",
+      "endedAt": "2026-12-20T05:19:27.984Z",
+      "durationMs": 12605,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/unit-commit-tier.log"
+    },
+    {
+      "step": "slow-tests",
+      "command": "node scripts/slow-tests.mjs",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:19:28.398Z",
+      "endedAt": "2026-12-20T05:19:40.970Z",
+      "durationMs": 12572,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/slow-tests.log"
+    },
+    {
+      "step": "unit-gate-tier",
+      "command": "npx vitest run",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:19:41.399Z",
+      "endedAt": "2026-12-20T05:20:07.327Z",
+      "durationMs": 25928,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": "gate",
+        "extra": {
+          "VM_TEST_TIER": "gate"
+        },
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/unit-gate-tier.log"
+    },
+    {
+      "step": "coverage",
+      "command": "npx vitest run --coverage",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:20:07.750Z",
+      "endedAt": "2026-12-20T05:20:20.841Z",
+      "durationMs": 13091,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/coverage.log"
+    },
+    {
+      "step": "mutation",
+      "command": "npx stryker run",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:20:21.270Z",
+      "endedAt": "2026-12-20T05:38:16.853Z",
+      "durationMs": 1075583,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/mutation.log"
+    },
+    {
+      "step": "mutation-summary",
+      "command": "node scripts/mutation-summary.mjs reports/mutation/mutation.json --out evidence/phase-01/mutation-summary.md",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:17.345Z",
+      "endedAt": "2026-12-20T05:38:17.516Z",
+      "durationMs": 171,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/mutation-summary.log"
+    },
+    {
+      "step": "mutants-documented",
+      "command": "node scripts/check-mutants-doc.mjs reports/mutation/mutation.json docs/evidence/phase-01-equivalent-mutants.md",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:17.931Z",
+      "endedAt": "2026-12-20T05:38:18.078Z",
+      "durationMs": 147,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/mutants-documented.log"
+    },
+    {
+      "step": "assertions",
+      "command": "node scripts/count-assertions.mjs --baseline docs/evidence/phase-01-assertions-baseline.json",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:18.500Z",
+      "endedAt": "2026-12-20T05:38:19.159Z",
+      "durationMs": 659,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/assertions.log"
+    },
+    {
+      "step": "e2e-determinism",
+      "command": "npx playwright test",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:19.593Z",
+      "endedAt": "2026-12-20T05:38:23.943Z",
+      "durationMs": 4350,
+      "exitCode": 1,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/e2e-determinism.log"
+    },
+    {
+      "step": "build-cli",
+      "command": "npm run build:cli",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:24.386Z",
+      "endedAt": "2026-12-20T05:38:27.550Z",
+      "durationMs": 3164,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/build-cli.log"
+    },
+    {
+      "step": "cli-run-a",
+      "command": "node packages/sim-headless/build/bin.js run --seed 1 --days 3650",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:27.984Z",
+      "endedAt": "2026-12-20T05:38:28.174Z",
+      "durationMs": 190,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/cli-run-a.log"
+    },
+    {
+      "step": "cli-run-b",
+      "command": "node packages/sim-headless/build/bin.js run --seed 1 --days 3650",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:28.624Z",
+      "endedAt": "2026-12-20T05:38:28.817Z",
+      "durationMs": 193,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/cli-run-b.log"
+    },
+    {
+      "step": "cli-bench",
+      "command": "node packages/sim-headless/build/bin.js bench --days 360 --repeat 5",
+      "cwd": ".",
+      "startedAt": "2026-12-20T05:38:29.248Z",
+      "endedAt": "2026-12-20T05:38:29.444Z",
+      "durationMs": 196,
+      "exitCode": 0,
+      "head": "9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244",
+      "worktree": {
+        "clean": false,
+        "sha256": "4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f",
+        "untrackedFiles": 20
+      },
+      "env": {
+        "VM_TEST_TIER": null,
+        "extra": {},
+        "node": "v26.13.1",
+        "platform": "win32-x64"
+      },
+      "log": "evidence/phase-01/cli-bench.log"
+    }
+  ]
+}

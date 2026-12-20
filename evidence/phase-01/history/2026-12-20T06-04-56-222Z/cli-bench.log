@@ -1,0 +1,6 @@
+$ node packages/sim-headless/build/bin.js bench --days 360 --repeat 5
+# started 2026-12-20T06:00:42.368Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 9b89809f2b8d5baaa02801db0f9bac49fba9b202f650a7b0bef5e9a877bdc69c
+
+{"command":"bench","systems":[],"days":360,"repeat":5,"msPerDayMedian":0.0049,"coefficientOfVariation":1.1825,"stateHash":"43843687","node":"v26.13.1","platform":"win32-x64"}
+
+# ended 2026-12-20T06:00:42.596Z  exit 0

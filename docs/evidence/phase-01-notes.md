@@ -20,6 +20,7 @@
 
 1. **Stryker 第一次執行在 91% 崩潰**：預設建立 31 個 test runner，加上同時執行 Playwright，耗盡 Windows 資源（子行程 exit 0xC000026B）。處理：`stryker.conf.mjs` 設 `concurrency: 8`，mutation 執行期間不並行其他重負載工作。
 2. **WebKit 啟動失敗（exit 0xC0E90002）**：與上一項同時發生；單獨的 WebKit 啟動探針在資源釋放後成功，決定性測試連續 3 次通過。失敗發生在瀏覽器啟動階段，從未產生比對結果，**沒有任何一次「結果不一致」**。
+   - **獨立重現狀態（2026-12-18，審查 session）**：審查端在乾淨複製（HEAD 9aa9d4d）重跑 Playwright：Chromium、Firefox 通過且與 Node 逐位元一致；**WebKit 啟動即失敗**（同一錯誤碼 0xC0E90002），最小探針（只啟動並開空白頁）連續 4 次 chromium OK、firefox OK、webkit FAIL。因此 **WebKit 的通過結果為「實作端 3/3 通過，審查端未能獨立重現（採信但未重現）」**；這台機器上 WebKit 的啟動穩定度不可靠（原因未查明，屬環境，不是程式碼；沒有觀察到任何比對不一致）。使用者需知悉此點；P1 的跨引擎證據中，WebKit 部分在能穩定啟動 WebKit 的環境（例如 CI）重跑前，視為「未獨立驗證」。
 3. **Vite dev-server 鎖殘留**：崩潰的伺服器留下 `node_modules/.vite/lock/*.json`，其 PID 已被 Windows 重新分配給系統行程 smss.exe。未結束該系統行程、也未修改 `node_modules`；改在 `playwright.config.ts` 的伺服器命令加上 Vite 官方 `--bypass-lock`，`--strictPort` 仍保證連接埠衝突會失敗。
 4. **Stryker 初次 dry run 逾時**：卡方均勻性測試（5 × 10⁶ 樣本）在覆蓋率插樁下超過 60 秒。處理：依 TEST_PLAN §2 分層，gate 層維持驗收規格（10⁶ 樣本），commit 層改為標明「非驗收」的 10⁵ 樣本煙霧測試。
 5. **第一輪 mutation 分數未達標**（sim-core 78.74%；math 82.56%、ledger 71.76%、save 76.17%，皆 < 85%）：未調整門檻，改為補強測試（F-table 契約、每項快照檢查的專屬訊息、不變量白箱測試、LedgerPort 白名單、存檔邊界與錯誤對應、math 的錯誤訊息／邊界／獨立向量／黃金序列、錯誤代碼契約），並刪除 `reducePio2` 中一行從未被使用的計算（第二輪尾項會被第三輪覆蓋）。

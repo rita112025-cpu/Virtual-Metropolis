@@ -1,0 +1,9 @@
+$ npm run build:cli
+# started 2026-12-20T06:00:37.779Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 9b89809f2b8d5baaa02801db0f9bac49fba9b202f650a7b0bef5e9a877bdc69c
+
+
+> virtual-metropolis@0.1.0 build:cli
+> tsc -p packages/sim-core/tsconfig.build.json && tsc -b packages/sim-headless/tsconfig.build.json
+
+
+# ended 2026-12-20T06:00:40.139Z  exit 0

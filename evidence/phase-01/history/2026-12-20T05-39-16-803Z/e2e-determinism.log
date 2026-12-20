@@ -1,0 +1,13 @@
+$ npx playwright test
+# started 2026-12-20T05:38:19.593Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f
+
+[WebServer] (node:26664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+TypeError: Module "file:///D:/github/Virtual%20Metropolis/test/golden/dmath-golden.json" needs an import attribute of "type: json"
+    at eval (<anonymous>:1:1)
+Error: No tests found
+
+
+# ended 2026-12-20T05:38:23.943Z  exit 1

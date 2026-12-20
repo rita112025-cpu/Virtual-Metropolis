@@ -1,0 +1,9 @@
+$ node scripts/slow-tests.mjs
+# started 2026-12-20T05:19:28.398Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 4c46a5176132dee99781962314085a64f5b79574aa1abe524d5224c1a09f608f
+
+slow-tests: 582 tests measured; limits: sim-core 1000 ms, others 5000 ms
+ok: no commit-tier test exceeds its limit
+(node:26848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+# ended 2026-12-20T05:19:40.970Z  exit 0

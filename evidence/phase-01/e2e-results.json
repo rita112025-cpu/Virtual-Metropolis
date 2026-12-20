@@ -188,7 +188,7 @@
               "annotations": [
                 {
                   "type": "result",
-                  "description": "{\"browserName\":\"chromium\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                  "description": "{\"browserName\":\"chromium\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"goldenMismatches\":[],\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
                 }
               ],
               "expectedStatus": "passed",
@@ -199,16 +199,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 355,
+                  "duration": 633,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T06:28:29.985Z",
+                  "startTime": "2026-12-20T06:27:43.910Z",
                   "annotations": [
                     {
                       "type": "result",
-                      "description": "{\"browserName\":\"chromium\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                      "description": "{\"browserName\":\"chromium\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"goldenMismatches\":[],\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
                     }
                   ],
                   "attachments": []
@@ -221,7 +221,7 @@
               "annotations": [
                 {
                   "type": "result",
-                  "description": "{\"browserName\":\"firefox\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                  "description": "{\"browserName\":\"firefox\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"goldenMismatches\":[],\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
                 }
               ],
               "expectedStatus": "passed",
@@ -232,16 +232,16 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2283,
+                  "duration": 2591,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T06:28:37.963Z",
+                  "startTime": "2026-12-20T06:27:46.307Z",
                   "annotations": [
                     {
                       "type": "result",
-                      "description": "{\"browserName\":\"firefox\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                      "description": "{\"browserName\":\"firefox\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"goldenMismatches\":[],\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
                     }
                   ],
                   "attachments": []
@@ -254,7 +254,7 @@
               "annotations": [
                 {
                   "type": "result",
-                  "description": "{\"browserName\":\"webkit\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                  "description": "{\"browserName\":\"webkit\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"goldenMismatches\":[],\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
                 }
               ],
               "expectedStatus": "passed",
@@ -265,16 +265,16 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3672,
+                  "duration": 751,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T06:28:56.923Z",
+                  "startTime": "2026-12-20T06:27:53.010Z",
                   "annotations": [
                     {
                       "type": "result",
-                      "description": "{\"browserName\":\"webkit\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
+                      "description": "{\"browserName\":\"webkit\",\"rngU32\":\"b2e017ca\",\"rngFloat\":\"76bdda5b\",\"dmath\":{\"exp\":\"5fd0a468\",\"log\":\"ca5c37a6\",\"sin\":\"694622e8\",\"cos\":\"a46ad398\",\"tanh\":\"d3e2be70\",\"sigmoid\":\"be14fd2b\",\"pow\":\"a7bded52\"},\"goldenMismatches\":[],\"kernelHash\":\"95124e22\",\"rawPayloadHash\":\"1172e892\",\"resumedRawHash\":\"6d13d746\",\"resumedGzipHash\":\"6d13d746\",\"gzipPayloadHash\":\"1172e892\",\"samples\":10000}"
                     }
                   ],
                   "attachments": []
@@ -285,7 +285,7 @@
           ],
           "id": "7129d97822911463dd20-fe6addecc91ccb303a70",
           "file": "determinism.spec.ts",
-          "line": 11,
+          "line": 12,
           "column": 1
         }
       ]
@@ -293,8 +293,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T06:28:26.033Z",
-    "duration": 38029.124,
+    "startTime": "2026-12-20T06:27:40.058Z",
+    "duration": 14944.366,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

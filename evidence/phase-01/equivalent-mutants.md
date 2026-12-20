@@ -29,17 +29,48 @@
 
 已殺死的原存活變異：`ledger.ts:375` 錯誤訊息的 `'; '` 分隔符（`error-contracts.test.ts` 現在釘住含兩個違規的完整訊息）。
 
+## A2. kernel/ 其餘檔案（canonical、calendar、kernel、schedule；逐一列出）
+
+審查 round 10 指出 world.ts 67.95%、kernel.ts 79.73%、canonical.ts 81.95% 沒有被逐一判定。補測試後（world.test.ts、kernel-contracts.test.ts、canonical-contracts.test.ts、hash-oracle.test.ts、calendar-schedule-contracts.test.ts），`world.ts` 為 100%、`hash.ts` 為 100%，其餘如下；下表是**每一個**仍存活的變異。
+
+| 位置 | 變異 | 類別 | 理由 |
+|---|---|---|---|
+| kernel/canonical.ts:57 | `length + n <= buf.length` → `<` | E | 只是提早一個位元組擴容，輸出位元組完全相同。 |
+| kernel/canonical.ts:58 | `cap = buf.length * 2` → `/ 2` | E | 擴容後的 `while` 迴圈會繼續加倍到足夠為止；最終的緩衝區容量不影響輸出位元組。 |
+| kernel/canonical.ts:59 | `while (cap < length + n)` 的條件、`cap *= 2` 的算術與整個迴圈（含 `cap /= 2` 的 NoCoverage） | E | 每一次 `ensure(n)` 的 n ≤ 8，初始容量 256，所以加倍一次永遠足夠，迴圈的第二圈不可達；改動只影響內部容量。 |
+| kernel/canonical.ts:115,122,128,138 | 編碼端 `case 1/4/6/10:` 子句被移除（落入相鄰型別的 case） | E | 被移除的子句只是顯式的遮罩（`& 0xff`、`& 0xffff`、`>>> 0`、BigInt 有號寫入）；相鄰的 `setUint8/16/32`、`setBigUint64` 對負數本來就做模數換算，得到相同位元組（`canonical-contracts.test.ts › round-trips every typed-array kind …` 以負值、極值逐位元驗證）。 |
+| kernel/canonical.ts:288,295,301,316 | 解碼端 `case 1/4/6/10:` 被移除 | E | `Int8Array`／`Int16Array`／`Int32Array`／`BigInt64Array` 的元素賦值本來就是模數換算，與顯式的符號轉換結果相同。 |
+| kernel/canonical.ts:206 | `write(sink, value, [])` 的初始 stack 陣列 | E | 初始內容永遠不是被比對的物件；`includes` 只在循環時為真。 |
+| kernel/canonical.ts:229 | `n < 0` → `false`／`n <= 0` | E | 所有呼叫端的 n 都是非負常數或已驗證的計數，`n < 0` 永遠為假；`n <= 0` 時 `pos + 0 > length` 也不可能為真。 |
+| kernel/canonical.ts:236,254,260 | `need(2)`／`need(8)` 被移除 | E | 這三處（`u16`、`i64`、`u64`）都在 `count()` 已用「元素數 × 最小位元組數 ≤ 剩餘長度」檢查過之後才被呼叫，所以 `need` 是重複檢查。 |
+| kernel/calendar.ts:46 | `i < BAND_START_HOURS.length` → `<=` | E | 多讀 `BAND_START_HOURS[6]`（`undefined`），`hour >= undefined` 為 false，不會改變 band。 |
+| kernel/kernel.ts:124 | `e instanceof WorldError` → `true` | E | `applyMeta` 的 try 區塊只會拋 `WorldError`；重新拋出其他錯誤的分支不可達。 |
+| kernel/kernel.ts:153 | `e instanceof LedgerError` → `true` | E | `Ledger.restore` 只拋 `LedgerError`（長度已先驗證）；其他錯誤的分支不可達。 |
+| kernel/schedule.ts:96 | `orderOf(writer) >= orderOf(reader)` → `>` | E | 兩個 order 相等只可能是同一個系統，而同一個系統在前一行已拋出「不可讀自己」的錯誤。 |
+| kernel/schedule.ts:144 | `bySystem.get(...) ?? []` 的 `[]` | E | 該陣列的內容只在 `some()` 與 `sort()` 中被讀，初始元素若是字串，`.cadence` 為 `undefined`、不會被排程，也不影響後續註冊。 |
+
+已殺死並以測試固定（原存活，本輪補強）：`kernel.ts:66`（`sameKeys` 的長度檢查：前綴快照會被誤收）、`kernel.ts:119`／`:166`（多筆訊息的 `', '` 分隔符）、`kernel.ts:145`（16 位數字的 `seedHex` 被 `regex.test` 轉型接受）、`canonical.ts:370`（Map 鍵不計巢狀深度）、`world.ts` 全部。
+
 ## B. math/（依成因分組）
+
+`bits.ts`、`dmath.ts` 的分組依據除程式閱讀外，邊界類的列另以探針實測（在邊界輸入上比較原始與變異版本的輸出位元）。
 
 | 成因 | 行 | 理由 |
 |---|---|---|
-| 邊界比較 `<` ↔ `<=`、`>` ↔ `>=`（兩側分支在邊界點結果相同） | bits.ts:40,41,44,45；dmath.ts:64,65,66,67,79,87,114,117,131,132,140,305,307,309,311,317,323,324；money.ts:67,83,102 | 在恰好等於邊界的輸入上，兩條分支算出同一個值（例如 `a <= 0.3466` 與 `a <` 兩邊在該點的級數與還原式都準確；`x <= 0` 與 `x < 0` 在 0 上都得 0）。 |
-| 提早返回等同一般路徑 | dmath.ts:47（`exp(0)`）、97（`log` 的 e = 0）、122（`pow(1, y)`）、130（`powInt(x, 0)`）、46（下溢邊界）、309 | 刪掉提早返回後，一般路徑在該輸入上得到完全相同的位元（例如 `exp(0)` 的 kernel 在 r = 0 時回傳 1）。 |
-| 被浮點吸收的 ±1 | dmath.ts:66（`exp(x) - 1` → `+ 1`） | x > 700 時 `exp(x)` ≈ 1e304，加減 1 在 float64 中完全被吸收。 |
-| 低於驗收精度的項（S） | dmath.ts:170、172、181、188、202、203、280、290；bits.ts:15 | 補償算術的修正項、Taylor 級數第 19 項的符號（|y| ≤ π/4 時該項 < 10⁻¹⁹）、range reduction 的尾項。這些變異造成的差異低於「2 ULP ＋ 2⁻⁶⁰」界限，或被緊接的補償步驟自行抵消（`r = t − w` 與其補償項互為誤差修正，改符號後 `y = r − w` 仍得到相同結果）。A-001／A-004 的驗收界限即以此為準。 |
-| 其他等價 | dmath.ts:18（`INV_FACT` 的初始 `[]` 內容在 n ≥ 1 的迴圈中被覆寫）、33（`roundToInt` 在 `x = 0` 兩側得同值） | 初始陣列的內容不會被讀取；`x = 0` 時兩個分支都回傳 0。 |
-| 機率為 0 的相等判斷（E） | rng.ts:124（`nextFloat() < p` → `<=`）、136（`s >= 1`／`s === 0`）、150（`p > threshold` → `>=`）、114／116（`v >= limit` → `>`） | 需要 53 位元亂數恰好等於 p、或 u² + v² 恰好等於 1，機率約 2⁻⁵³ 以下。`v >= limit` 的對應只影響單一一個 32 位元值（偏差 2⁻³²），無法由黑箱測試構造；已由程式審查確認拒絕採樣的上限是「最大的 span 倍數」。 |
-| 其他等價 | rng.ts:113（`span === TWO32` 的快速路徑與一般路徑同值同耗用）、146（`remaining > 30` → `>=`，λ = 30 時 chunk 相同） | 在邊界點結果相同。 |
+| 邊界比較 `<` ↔ `<=`、`>` ↔ `>=`（兩側分支在邊界點結果相同） | bits.ts:40,44,45；dmath.ts:64,65,67,79,114,117,131,132,140,305,307,309,311,317,323,324；money.ts:67,83,102 | 在恰好等於邊界的輸入上，兩條分支算出同一個值（65、79、307、309、311、323 已以探針實測位元相同；`x <= 0` 與 `x < 0` 在 0 上都得 0；`bits.ts:44,45` 分段縮放與一次縮放在該 k 值都只做一次捨入）。 |
+| 提早返回等同一般路徑 | dmath.ts:47（`exp(0)`）、65（`a <= 0.3466` → `false`：小引數改走縮放路徑，k = 0，結果相同）、97（`log` 的 e = 0）、130（`powInt(x, 0)`）、309 | 刪掉提早返回後，一般路徑在該輸入上得到完全相同的位元。 |
+| 被浮點吸收的 ±1 | dmath.ts:66（`exp(x) - 1` → `+ 1`、`x > 700` → `>=`） | x ≥ 700 時 `exp(x)` ≈ 1e304，加減 1 在 float64 中完全被吸收。 |
+| 補償項的符號（輸出位元相同） | dmath.ts:170、172、181 | `r = t − w` 與緊接的補償項互為誤差修正，改符號後 `y = r − w` 仍得到相同結果；181 是 Taylor 級數第 19 項（\|y\| ≤ π/4 時 < 10⁻¹⁹）。審查端以大量輸入實測三者輸出位元相同；另有 1,168 筆位元黃金向量比對。 |
+| 只在恰好 .5 平手時不同 | dmath.ts:33（`roundToInt` 的 `x >= 0` → `true`／`false`／`>`／`<`） | 兩個分支只在「x 恰為半整數」時給出不同整數（`x = 0` 時相同）。呼叫端傳入的是 `x * INV_LN2`、`x * INV_PIO2`，黃金向量與精度測試中沒有任何平手輸入；理論上存在平手時，兩個取整都仍在驗收精度內。 |
+| 其他等價 | dmath.ts:18（`INV_FACT` 的初始 `[]` 內容在 n ≥ 1 的迴圈中只寫入索引 1..20，索引 0 從未被讀） | 初始陣列的內容不會被讀取。 |
+| 機率為 0 或黑箱無法構造的相等判斷 | rng.ts:113（`span === TWO32` 快速路徑與一般路徑同值同耗用）、146（`remaining > 30` → `>=`，λ = 30 時 chunk 相同） | 在邊界點結果相同。 |
 | 數值等價 | money.ts:84、103（`amount * sign` → `amount / sign`，sign 只會是 ±1）、118（`a.i - b.i` → `a.i + b.i`，只有在 `b.r - a.r === 0` 時才執行，已有 11 種大小的全平手測試涵蓋；V8 的穩定排序在這些輸入上給出相同順序） | |
 
-> 已殺死並以測試固定的重要類別：`chance(p)` 在 p ≤ 0 或 p ≥ 1 時不消耗亂數（會移位後續整條亂數流，屬於決定性契約），見 `math-contracts.test.ts`。
+### 原本誤判、現在已用測試殺掉的（審查 round 10 與其後續核對）
+
+先前版本把下列變異列為「等價」或「低於驗收精度」，實際上可以殺掉，現已移除並有回歸測試：
+
+- `dmath.ts:46`（`x < EXP_UNDERFLOW` → `false` 會讓 `exp(-2000)`、`exp(-Infinity)` 拋 `RangeError`；→ `<=` 會在門檻值回傳 0 而非最小次正規數）、`dmath.ts:122`（`pow(1, ±Infinity)` 會拋 `DomainError`）、`bits.ts:15`（`lowWord` 不寫入緩衝區會讀到上一次的值）、`bits.ts:41`（`scaleByPow2` 拒絕合法的端點 2⁻²⁰、2²⁰）：`math-contracts.test.ts › math: exact behaviour at domain edges`。
+- `dmath.ts:188,202,203,280,290`（原列為低於精度）：會改變約 2%–8% 輸出的位元，由 `dmath-golden.test.ts` 的位元黃金向量殺掉。
+- 拒絕採樣上限、`p > threshold`、`s >= 1`、`s === 0`（原列為機率約 0）：以 spy 固定亂數即可構造，`rng-boundaries.test.ts` 已殺掉。
+- `chance(p)` 在 p ≤ 0 或 p ≥ 1 時不消耗亂數（會移位後續整條亂數流，屬於決定性契約）：`math-contracts.test.ts`。

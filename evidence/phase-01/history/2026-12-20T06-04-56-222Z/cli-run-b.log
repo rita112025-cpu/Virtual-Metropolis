@@ -1,0 +1,6 @@
+$ node packages/sim-headless/build/bin.js run --seed 1 --days 3650
+# started 2026-12-20T06:00:41.582Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 9b89809f2b8d5baaa02801db0f9bac49fba9b202f650a7b0bef5e9a877bdc69c
+
+{"command":"run","seed":"0x1","days":3650,"ticks":87600,"stateHash":"18ee6602","ms":32.05}
+
+# ended 2026-12-20T06:00:41.813Z  exit 0

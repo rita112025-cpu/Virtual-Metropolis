@@ -18,11 +18,13 @@ export const STEPS = [
   ['lint', [], 'npx eslint .'],
   ['check-deps', [], 'node scripts/check-deps.mjs'],
   ['unit-commit-tier', [], 'npx vitest run'],
+  ['slow-tests', [], 'node scripts/slow-tests.mjs'],
   ['unit-gate-tier', ['VM_TEST_TIER=gate'], 'npx vitest run'],
   ['coverage', [], 'npx vitest run --coverage'],
   ['mutation', [], 'npx stryker run'],
   ['mutation-summary', [], 'node scripts/mutation-summary.mjs reports/mutation/mutation.json --out evidence/phase-01/mutation-summary.md'],
   ['mutants-documented', [], 'node scripts/check-mutants-doc.mjs reports/mutation/mutation.json docs/evidence/phase-01-equivalent-mutants.md'],
+  ['assertions', [], 'node scripts/count-assertions.mjs --baseline docs/evidence/phase-01-assertions-baseline.json'],
   ['e2e-determinism', [], 'npx playwright test'],
   ['build-cli', [], 'npm run build:cli'],
   ['cli-run-a', [], `${CLI} run --seed 1 --days 3650`],
@@ -30,8 +32,18 @@ export const STEPS = [
   ['cli-bench', [], `${CLI} bench --days 360 --repeat 5`],
 ];
 
+/** Why the gate must not start in this environment, or null. Golden update mode rewrites the tables it checks. */
+export function gateEnvProblem(env) {
+  if (env.VM_GOLDEN_UPDATE) return 'VM_GOLDEN_UPDATE is set: golden tables would be rewritten instead of checked. Unset it and rerun.';
+  return null;
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) {
+const envProblem = isMain ? gateEnvProblem(process.env) : null;
+if (envProblem) {
+  process.stderr.write(`gate-p1: ${envProblem}\n`);
+  process.exitCode = 1;
+} else if (isMain) {
   if (existsSync(DIR) && readdirSync(DIR).some((n) => n !== 'history')) {
     const archive = join(DIR, 'history', new Date().toISOString().replace(/[:.]/g, '-'));
     mkdirSync(archive, { recursive: true });

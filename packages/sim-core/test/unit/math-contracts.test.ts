@@ -2,7 +2,7 @@
 // specific error messages (so a removed guard cannot hide behind a later throw), boundary values,
 // independent vectors and golden sequences (the RNG streams are part of the determinism contract).
 import { describe, expect, it } from 'vitest';
-import { fromWords, highWord, pow2, scaleByPow2 } from '../../src/math/bits.js';
+import { fromWords, highWord, lowWord, pow2, scaleByPow2 } from '../../src/math/bits.js';
 import { DomainError, TRIG_MAX_ARG, cos, exp, expm1, log, phase, pow, powInt, sigmoid, sin, tanh } from '../../src/math/dmath.js';
 import { MoneyError, cents, mulRate, mulRateBp, roundHalfEven, splitByWeights, splitEven } from '../../src/math/money.js';
 import { Pcg32, fnv1a64 } from '../../src/math/rng.js';
@@ -98,6 +98,32 @@ describe('dmath: boundaries and branches', () => {
     expect(pow(1, 12345.678)).toBe(1);
     expect(pow(1, -1e300)).toBe(1);
     expect(pow(7, 0)).toBe(1);
+  });
+});
+
+describe('math: exact behaviour at domain edges (mutants once mislabelled as equivalent)', () => {
+  it('lowWord and highWord read the value they are given, not whatever was read last', () => {
+    expect(highWord(1)).toBe(0x3ff00000);
+    expect(lowWord(1 + 2 ** -52)).toBe(1);
+    expect(highWord(-2)).toBe(0xc0000000);
+    expect(lowWord(-2)).toBe(0);
+  });
+
+  it('scaleByPow2 accepts both ends of its |x| range', () => {
+    expect(scaleByPow2(2 ** -20, 1)).toBe(2 ** -19);
+    expect(scaleByPow2(2 ** 20, 1)).toBe(2 ** 21);
+    expect(scaleByPow2(-(2 ** 20), -1)).toBe(-(2 ** 19));
+  });
+
+  it('exp underflows to 0 far below the threshold and keeps the smallest subnormal at it', () => {
+    expect(exp(-2000)).toBe(0);
+    expect(exp(Number.NEGATIVE_INFINITY)).toBe(0);
+    expect(exp(-7.45133219101941108420e2)).toBe(Number.MIN_VALUE);
+  });
+
+  it('pow(1, y) is 1 even for infinite y', () => {
+    expect(pow(1, Number.POSITIVE_INFINITY)).toBe(1);
+    expect(pow(1, Number.NEGATIVE_INFINITY)).toBe(1);
   });
 });
 

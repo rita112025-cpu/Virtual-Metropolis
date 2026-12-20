@@ -6,6 +6,7 @@ let reference: DeterminismResult;
 
 test.beforeAll(async () => {
   reference = await computeDeterminism(); // Node (uses Node's built-in CompressionStream)
+  expect(reference.goldenMismatches, 'Node differs from test/golden/dmath-golden.json').toEqual([]);
 });
 
 test('RNG, dmath, kernel and save -> load -> continue match the Node reference bit for bit', async ({ page, browserName }) => {
@@ -21,5 +22,8 @@ test('RNG, dmath, kernel and save -> load -> continue match the Node reference b
   expect(error, `${browserName} threw`).toBeUndefined();
   const r = result as DeterminismResult;
   test.info().annotations.push({ type: 'result', description: JSON.stringify({ browserName, ...r }) });
+  // 1) bit-exact against the committed golden table (1,168 dmath outputs), independent of any other engine
+  expect(r.goldenMismatches, `${browserName} differs from test/golden/dmath-golden.json`).toEqual([]);
+  // 2) identical to the Node reference for everything else (RNG streams, kernel hash, save -> load -> continue)
   expect(r).toEqual(reference);
 });

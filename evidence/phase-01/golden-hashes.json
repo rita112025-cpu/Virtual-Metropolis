@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "note": "Golden state hashes (xxh32 of the canonical state, hex). Empty world = kernel + ledger with no game systems (P1). Replays from P2 on must reproduce these or record an explicit balance/algorithm change in docs/CHANGELOG-acceptance.md. Update with VM_GOLDEN_UPDATE=1 npx vitest run test/integration/golden-hashes.test.ts.",
+  "emptyWorld": [
+    {
+      "seed": "1",
+      "days": 3650,
+      "stateHash": "18ee6602"
+    },
+    {
+      "seed": "2",
+      "days": 3650,
+      "stateHash": "3c84a2ff"
+    },
+    {
+      "seed": "42",
+      "days": 3650,
+      "stateHash": "42f69732"
+    },
+    {
+      "seed": "18446744073709551615",
+      "days": 3650,
+      "stateHash": "dd70f106"
+    },
+    {
+      "seed": "1",
+      "days": 360,
+      "stateHash": "43843687"
+    }
+  ],
+  "toyWorld": [
+    {
+      "seed": "7",
+      "ticks": 240,
+      "stateHash": "91f55f00",
+      "systems": "toyWeather + toyPopulation (packages/sim-core/test/support/toy-systems.ts)"
+    },
+    {
+      "seed": "9223372036854775808",
+      "ticks": 9600,
+      "stateHash": "91d4c1d2",
+      "systems": "toyWeather + toyPopulation (packages/sim-core/test/support/toy-systems.ts)"
+    }
+  ]
+}

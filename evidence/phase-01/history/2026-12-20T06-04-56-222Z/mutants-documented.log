@@ -1,0 +1,6 @@
+$ node scripts/check-mutants-doc.mjs reports/mutation/mutation.json docs/evidence/phase-01-equivalent-mutants.md
+# started 2026-12-20T06:00:14.626Z  HEAD 9aa9d4d542aa7cb9c7d62debb2fe434bc03c1244  worktree 9b89809f2b8d5baaa02801db0f9bac49fba9b202f650a7b0bef5e9a877bdc69c
+
+check-mutants-doc: 86/86 survivors documented
+
+# ended 2026-12-20T06:00:14.828Z  exit 0

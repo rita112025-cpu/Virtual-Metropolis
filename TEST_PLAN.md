@@ -31,6 +31,10 @@
 - 不允許 `test.skip` / `it.only` 留在主幹（lint 規則）。
 - **宣稱規模的 property 測試**：只要測試名稱、註解或 ROADMAP 驗收條件宣稱了規模（步數、序列長度、樣本數、runs），就必須：(1) 明寫 `numRuns`；(2) 明寫 `minLength`（或明確的 `size`），因為 fast-check 預設的 size 會把陣列壓到約 10 個元素；(3) 在測試內**實測並斷言**達到的規模（例如 `longestRun ≥ 10⁴`）。這條規則納入 G6 的「斷言不得放寬」檢查：規模斷言被刪除或調低，一律視同放寬驗收條件。
 - 測試分層：`commit`（預設，也是 Stryker 使用的層）與 `gate`（`VM_TEST_TIER=gate`，閘門與夜間）。驗收條件本身一律在 gate 層判定；commit 層的縮小版必須在名稱或註解中標明是煙霧測試。
+- **commit 層測試的耗時上限（Flaky 測試 = 0 的前提）**：Stryker 在變異之前先把所有測試在覆蓋率插樁下跑一遍（dry run），逾時（vitest `testTimeout` = 60 s）就整個閘門失敗。CPU 密集、在行程內執行 sim-core 原始碼的測試，在插樁下會慢 25 倍以上（實例：commit 層「子串流不相關」測試平常約 2 s，插樁下超過 60 s，造成閘門失敗；審查端獨立重跑時重現）。因此：
+  - `packages/sim-core/test/**` 的 commit 層測試，在**空閒機器**上的一般執行必須 ≤ **1,000 ms**（60 s 的 50% ÷ 約 30 倍慢速）；只啟動子行程、不受插樁影響的測試（`test/integration/**` 等）上限為 5,000 ms。
+  - `node scripts/slow-tests.mjs` 量測並列出超限者（最慢者在前），閘門中的 `slow-tests` 步驟在有任何超限時失敗。
+  - 需要大樣本的統計測試依 TEST_PLAN §2 分層：commit 層縮小並**依樣本數重算容忍度**（σ ＝ 估計量的標準差，容忍 ≥ 5σ），gate 層維持驗收規格。
 
 ---
 
