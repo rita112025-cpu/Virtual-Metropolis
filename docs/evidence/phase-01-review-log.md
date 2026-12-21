@@ -47,4 +47,6 @@
 ## 尚未完成（誠實列出）
 
 - 審查端已在乾淨複製上獨立重跑 `9aa9d4d` 的閘門步驟，mutation 數字重現，WebKit 啟動失敗未能重現；round 10 之後的新增內容只做了唯讀複驗（未重跑 Stryker／Playwright）。
-- G4 對抗測試清單見 [phase-01-adversarial.md](phase-01-adversarial.md)；G6 複驗與 G8 使用者放行尚未完成，**P1 尚未放行**。
+- G4 對抗測試清單見 [phase-01-adversarial.md](phase-01-adversarial.md)。
+- G6：審查端複驗 `6749a60` 無未結意見（唯讀，未重跑 Stryker／Playwright）。G8：使用者 2026-12-20「放行 P1」，**P1 已放行**。
+- 放行後仍未結：WebKit 跨引擎結果待在能穩定啟動 WebKit 的環境獨立重跑（TASKS.md T2.0）。

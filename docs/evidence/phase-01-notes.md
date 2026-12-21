@@ -15,6 +15,8 @@
 | 2026-12-03 | 暫停 commit：不 commit、不 push、不 merge | 「對，不 commit」 |
 | 2026-12-11 | 恢復：確認沒問題後 commit 並 push | 「確認沒問題就commit、push」 |
 | 2026-12-13 | 同上（P1 閘門完成後 commit、push） | 「繼續，完成後 commit、push」 |
+| 2026-12-20 | commit `6749a60`（round 10 後續批次）並 push | 「commit 並 push」 |
+| 2026-12-20 | **G8：放行 P1**（放行時已告知：WebKit 通過未由審查端獨立重現） | 「放行 P1」 |
 
 ## 執行過程中的偏差與處理（完整保留，不隱藏）
 
